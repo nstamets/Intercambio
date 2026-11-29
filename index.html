@@ -397,6 +397,13 @@ select{border:2px solid var(--line);border-radius:12px;padding:8px 10px;backgrou
 .tip-btns{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tip-dots{display:flex;gap:5px;justify-content:center;flex:1}.tip-dots i{width:7px;height:7px;border-radius:50%;background:var(--track)}.tip-dots i.on{background:var(--pink);width:18px;border-radius:99px}
 .truco{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}.truco p{margin:2px 0 0;font-size:.9rem}.tr-ic{flex:none}
+.choice-card.locked{opacity:.55;border-style:dashed;cursor:default}
+.choice-card.primary-card{border:2px solid var(--marigold);background:var(--mari-soft)}
+.daily-head{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.daily-head .ring{flex:none}.daily-head small{display:block;color:var(--muted)}
+.daily-ok{font-weight:800;color:var(--teal);margin:0 0 6px}
+.notif.express{background:#e6f6f4;border-color:#9fd9d1}
+.plus-one{margin-top:8px}
 .correct.gist ins{background:#c9f2e9;text-decoration:none;border-bottom:2px solid var(--teal);padding:0 2px;border-radius:3px}
 .correct.gist mark{background:#ffe08a;padding:0 2px;border-radius:3px}
 .notif.lesson-card{background:#efe8fb;border-color:#cdbbef}
@@ -1252,7 +1259,47 @@ const NOTES = {
 <h3>Conmigo / contigo</h3><p>with me = <b>conmigo</b> · with you = <b>contigo</b> (one word each).</p>`
 };
 
-const CONTENT = { CHARS, UNITS, ITEMS, VERBS, PERSONS, SCENES, MYSTERY, READINGS, WRITING, FOTOS, SLANG, NOTES };
+/* ---------------- Spanish-first: characters ask, you reply (any true answer works) ---------------- */
+const YN = v => `^(si|no)( (yo )?(no )?${v})?`;
+const QA = [
+  { u: 1, f: "gaby", q: "¿Cómo te llamas?", tr: "What's your name?", rx: ["^(yo )?me llamo \\w+", "^mi nombre es \\w+", "^soy \\w+"], model: "Me llamo {name}." },
+  { u: 1, f: "vale", q: "¿Cómo estás?", tr: "How are you?", rx: ["^(yo )?(estoy )?(muy |super |bastante )?(bien|mal|regular|mas o menos|asi asi|cansad[oa]|feliz|excelente|fatal|genial)"], model: "Estoy bien, gracias. ¿Y tú?" },
+  { u: 1, f: "gaby", q: "¿De dónde eres?", tr: "Where are you from?", rx: ["^(yo )?soy de \\w+"], model: "Soy de los Estados Unidos." },
+  { u: 1, f: "diego", q: "¿Hablas español?", tr: "Do you speak Spanish?", rx: [YN("hablo( un poco de| poco| mucho)?( espanol)?"), "^(un poco|si un poco|mas o menos)"], model: "Sí, hablo un poco de español." },
+  { u: 2, f: "vale", q: "¿Qué hora es?", tr: "What time is it?", rx: ["^(es la una|son las \\w+)", "^(es )?mediodia", "^(es )?medianoche"], model: "Son las tres y media." },
+  { u: 2, f: "diego", q: "¿Cuántos años tienes?", tr: "How old are you?", rx: ["^(yo )?tengo \\w+( y \\w+)? anos"], model: "Tengo quince años." },
+  { u: 2, f: "gaby", q: "¿Cuándo es tu cumpleaños?", tr: "When is your birthday?", rx: ["^(mi cumpleanos es |es )?el (\\w+|\\d+)( y \\w+)? de \\w+"], model: "Mi cumpleaños es el dos de mayo." },
+  { u: 2, f: "vale", q: "¿Qué día es hoy?", tr: "What day is today?", rx: ["^(hoy es )?(el )?(lunes|martes|miercoles|jueves|viernes|sabado|domingo)"], model: "Hoy es lunes." },
+  { u: 2, f: "profe", q: "¿A qué hora es tu clase de español?", tr: "What time is your Spanish class?", rx: ["^(mi clase( de espanol)? es |es )?a las? \\w+"], model: "Es a las ocho." },
+  { u: 3, f: "mateo", q: "¿Qué estudias?", tr: "What do you study?", rx: ["^(yo )?estudio \\w+"], model: "Estudio español y arte." },
+  { u: 3, f: "lucia", q: "¿Cuál es tu clase favorita?", tr: "What's your favorite class?", rx: ["^(mi clase favorita es |es )?(el |la |los |las )?(espanol|ingles|matematicas|ciencias|arte|historia|musica|educacion fisica|quimica|biologia|fisica|geografia|literatura|computacion|tecnologia|frances|teatro|coro|banda|salud)"], model: "Mi clase favorita es arte." },
+  { u: 3, f: "mateo", q: "¿Trabajas después de clases?", tr: "Do you work after school?", rx: [YN("trabajo( mucho)?")], model: "No, no trabajo." },
+  { u: 3, f: "lucia", q: "¿Necesitas un lápiz?", tr: "Do you need a pencil?", rx: [YN("necesito( un lapiz)?"), "^(si|no) gracias"], model: "Sí, necesito un lápiz, gracias." },
+  { u: 3, f: "vale", q: "¿Escuchas música cuando estudias?", tr: "Do you listen to music when you study?", rx: [YN("escucho( musica)?")], model: "Sí, escucho música." },
+  { u: 4, f: "gaby", q: "¿Cuántos hermanos tienes?", tr: "How many brothers and sisters do you have?", rx: ["^(yo )?(no )?tengo (\\w+ )?herman[oa]s?", "^(uno|una|dos|tres|cuatro|cinco|ninguno|cero)"], model: "Tengo una hermana." },
+  { u: 4, f: "diego", q: "¿Cómo es tu familia?", tr: "What's your family like?", rx: ["^(mi familia )?es \\w+"], model: "Mi familia es grande y simpática." },
+  { u: 4, f: "vale", q: "¿Tienes mascotas?", tr: "Do you have pets?", rx: [YN("tengo( \\w+)*")], model: "Sí, tengo un perro." },
+  { u: 4, f: "lucia", q: "¿Cómo eres?", tr: "What are you like?", rx: ["^(yo )?soy \\w+"], model: "Soy simpática y un poco tímida." },
+  { u: 4, f: "gaby", q: "¿Cómo se llama tu mamá?", tr: "What's your mom's name?", rx: ["^(mi mama )?se llama \\w+", "^(ella )?es \\w+"], model: "Se llama Ana." },
+  { u: 5, f: "vale", q: "¿Cómo estás hoy?", tr: "How are you today?", rx: ["^(yo )?(hoy )?estoy \\w+", "^(muy )?(bien|mal|regular|asi asi|mas o menos)"], model: "Estoy cansada pero feliz." },
+  { u: 5, f: "diego", q: "¿Dónde estás?", tr: "Where are you?", rx: ["^(yo )?estoy en \\w+", "^en (la |el |mi )?\\w+"], model: "Estoy en casa." },
+  { u: 5, f: "gaby", q: "¿Dónde está la biblioteca?", tr: "Where is the library?", rx: ["^(la biblioteca )?esta (en|cerca|lejos|al lado|enfrente|detras|delante|a la|al|entre|aqui|alli)"], model: "Está cerca de la escuela." },
+  { u: 5, f: "mateo", q: "¿Estás nervioso por el examen?", tr: "Are you nervous about the test?", rx: [YN("estoy( muy| un poco| super)? \\w+"), "^(un poco|mucho|nada)"], model: "Sí, estoy un poco nerviosa." },
+  { u: 5, f: "lucia", q: "¿Dónde estudias normalmente?", tr: "Where do you usually study?", rx: ["^(yo )?(normalmente )?estudio en \\w+", "^en (la |el |mi )?\\w+"], model: "Estudio en la biblioteca." },
+  { u: 6, f: "mateo", q: "¿Qué te gusta hacer?", tr: "What do you like to do?", rx: ["^(a mi )?me (gusta|encanta) \\w+"], model: "Me gusta escuchar música." },
+  { u: 6, f: "vale", q: "¿Te gusta bailar?", tr: "Do you like to dance?", rx: [YN("me (gusta|encanta)( bailar)?( mucho| nada| un poco)?"), "^(si|no) (a mi )?(no )?me gusta"], model: "Sí, me gusta bailar." },
+  { u: 6, f: "diego", q: "¿Qué comes en el desayuno?", tr: "What do you eat for breakfast?", rx: ["^(yo )?(en el desayuno )?como \\w+"], model: "Como huevos y pan." },
+  { u: 6, f: "lucia", q: "¿Dónde vives?", tr: "Where do you live?", rx: ["^(yo )?vivo en \\w+", "^en \\w+"], model: "Vivo en Oregón." },
+  { u: 6, f: "mateo", q: "¿Qué música te gusta?", tr: "What music do you like?", rx: ["^(a mi )?me (gusta|gustan|encanta|encantan) \\w+"], model: "Me gusta la música pop." },
+  { u: 7, f: "vale", q: "¿Qué vas a hacer este fin de semana?", tr: "What are you going to do this weekend?", rx: ["^(yo )?(este fin de semana )?voy (a|al) \\w+"], model: "Voy a ir al cine." },
+  { u: 7, f: "diego", q: "¿Quieres jugar al fútbol?", tr: "Do you want to play soccer?", rx: [YN("(quiero|puedo)( jugar)?"), "^(si|no) gracias", "^claro"], model: "Sí, quiero jugar." },
+  { u: 7, f: "mateo", q: "¿Puedes venir a mi casa hoy?", tr: "Can you come to my house today?", rx: [YN("puedo( ir| venir)?"), "^claro"], model: "No, no puedo. Tengo que estudiar." },
+  { u: 7, f: "gaby", q: "¿Cuántas horas duermes?", tr: "How many hours do you sleep?", rx: ["^(yo )?duermo \\w+", "^(\\w+ )?horas"], model: "Duermo ocho horas." },
+  { u: 7, f: "vale", q: "¿Qué pides en un restaurante mexicano?", tr: "What do you order at a Mexican restaurant?", rx: ["^(yo )?(siempre )?pido \\w+"], model: "Pido tacos al pastor." },
+  { u: 7, f: "lucia", q: "¿Qué tienes que hacer mañana?", tr: "What do you have to do tomorrow?", rx: ["^(yo )?(manana )?tengo que \\w+"], model: "Tengo que estudiar." }
+];
+
+const CONTENT = { CHARS, UNITS, ITEMS, VERBS, PERSONS, SCENES, MYSTERY, READINGS, WRITING, FOTOS, SLANG, NOTES, QA };
 if (typeof module !== "undefined") module.exports = CONTENT;
 
 /* ============================================================
@@ -1263,6 +1310,10 @@ if (typeof module !== "undefined") module.exports = CONTENT;
   C.CHARS.churro = { name: "Churro", art: "churro", color: "#f8ac5a", role: "your tutor (via MichiTraductor)" };
   C.CHARS.lucia.role = "classmate";
   C.CHARS.coco = { name: "Coco", art: "coyote", color: "#c99a6e", role: "a shy coyote" };
+  C.CHARS.palomita = { name: "Paloma", art: "paloma", color: "#b0bec5", role: "a bold pigeon" };
+  C.CHARS.xochi = { name: "Xochi", art: "xolo", color: "#8d6e63", role: "a xolo dog" };
+  C.CHARS.brinco = { name: "Brinco", art: "chapulin", color: "#7cb342", role: "a grasshopper" };
+  C.CHARS.lola = { name: "Lola", art: "loro", color: "#43a047", role: "a parrot" };
   C.CHARS.tamal = { name: "Tamal", art: "perro", color: "#f6dcb3", role: "the market dog" };
   C.CHARS.chucho = { name: "Don Chucho", av: "🍉", color: "#2e7d32", role: "fruit vendor" };
   C.CHARS.paz = { name: "Doña Paz", av: "👵🏽", color: "#6d4c41", role: "the neighbor" };
@@ -1274,13 +1325,13 @@ if (typeof module !== "undefined") module.exports = CONTENT;
   C.LOCS = [
     { id: 1, n: 1, u: 1, name: "Casa Ortega", area: "Coyoacán", short: "Casa Ortega", x: 120, y: 322, animal: "coyote" },
     { id: 2, n: 2, u: 2, name: "Mercado de Coyoacán", area: "Coyoacán", short: "Mercado", x: 232, y: 350, animal: "perro" },
-    { id: 3, n: 3, u: 3, name: "La prepa", area: "Coyoacán", short: "La prepa", x: 96, y: 398, animal: "paloma" },
+    { id: 3, n: 3, u: 3, name: "La prepa", area: "Coyoacán", short: "La prepa", x: 70, y: 410, animal: "paloma" },
     { id: 4, n: 4, u: 4, name: "La Casa Azul", area: "Coyoacán", short: "Casa Azul", x: 196, y: 276, animal: "xolo" },
     { id: 5, n: 5, u: 5, name: "Bosque de Chapultepec", area: "Chapultepec", short: "Chapultepec", x: 96, y: 200, animal: "chapulin" },
     { id: 6, n: 6, u: 6, name: "Plaza Garibaldi", area: "Centro", short: "Garibaldi", x: 200, y: 98, animal: "loro" },
-    { id: 7, n: 7, u: 7, name: "Xochimilco", area: "Xochimilco", short: "Xochimilco", x: 258, y: 414, animal: "ajolote" },
-    { id: 8, n: 8, u: null, name: "Teotihuacán", area: "Estado de México", short: "Teotihuacán", x: 300, y: 70, animal: "serpiente", soon: true, s2: true },
-    { id: 9, n: 9, u: null, name: "El Zócalo", area: "Centro", short: "Zócalo", x: 236, y: 168, animal: "colibri", soon: true, s2: true }
+    { id: 7, n: 7, u: 7, name: "Xochimilco", area: "Xochimilco", short: "Xochimilco", x: 258, y: 414, animal: "ajolote", via: [328, 228] },
+    { id: 8, n: 8, u: null, name: "Teotihuacán", area: "Estado de México", short: "Teotihuacán", x: 300, y: 70, animal: "serpiente", soon: true, s2: true, via: [350, 236] },
+    { id: 9, n: 9, u: null, name: "El Zócalo", area: "Centro", short: "Zócalo", x: 190, y: 172, animal: "colibri", soon: true, s2: true }
   ];
 
   C.LISTA = [
@@ -1477,7 +1528,95 @@ if (typeof module !== "undefined") module.exports = CONTENT;
       { piece: 2 },
       { animal: "perro" },
       { f: "churro", en: "two pieces of Ana's map. 🗺️ to finish item #2, Don Chucho wants to see if you really know your numbers. 🍉" }
+    ] }    ,3: { title: "El casillero de Ana", sub: "Ana's locker", unlockAt: 0.2, steps: [
+      { f: "churro", en: "Ana's old locker at la prepa 🎒 Profe Ramírez says the combination is hidden in her class schedule." },
+      { letter: "El horario de Ana", lines: [["A las ocho tengo matemáticas.", "At eight I have math."], ["A las nueve tengo inglés.", "At nine I have English."], ["A las diez tengo arte. ¡Mi favorita! 🎨", "At ten I have art. My favorite!"], ["A las once tengo historia.", "At eleven I have history."], ["La combinación: la hora de arte, la hora de inglés y la hora de historia.", "The combination: the time of art, the time of English and the time of history."]] },
+      { type: 1, ask: "First number (la hora de arte):", accept: ["10", "diez"], hint: "Arte is a las ___." },
+      { type: 1, ask: "Second number (la hora de inglés):", accept: ["9", "nueve"], hint: "Inglés is a las ___." },
+      { type: 1, ask: "Third number (la hora de historia):", accept: ["11", "once"], hint: "once = 11 (not 'one time'!)." },
+      { sys: "🔓 The locker opens. Inside: Ana's notebook… with a pigeon sitting on it?!" },
+      { animalIntro: "paloma", text: "A plump pigeon is sitting on Ana's notebook like she pays rent here." },
+      { f: "churro", en: "she won't move until you prove you know your school stuff. el or la? 👀" },
+      { type: 1, ask: "___ mochila (the backpack) — el or la?", accept: ["la"], hint: "mochila ends in -a." },
+      { type: 1, ask: "___ lápiz (the pencil) — el or la?", accept: ["el"], hint: "lápiz is masculine." },
+      { f: "palomita", es: "¡Muy bien! Yo estudio aquí todos los días. 🐦", tr: "Very good! I study here every day." },
+      { type: 1, ask: "Tell Paloma you study Spanish:", accept: ["[Yo |]estudio español"], hint: "estudiar → yo estudio." },
+      { f: "palomita", es: "¡Qué bien! Toma, es de Ana. 📄", tr: "How nice! Here, it's from Ana." },
+      { piece: 3 },
+      { animal: "paloma" },
+      { f: "churro", en: "three map pieces 🗺️ to finish item #3, beat the boss here. you've got this." }
+    ] },
+    4: { title: "La foto de familia", sub: "The family photo", unlockAt: 0.2, steps: [
+      { f: "churro", en: "the Casa Azul gift shop is holding an envelope: «Para {name}, de Ana». inside: a family photo and riddles 📸" },
+      { letter: "La familia de Ana", lines: [["Mi papá es alto y tiene el pelo negro.", "My dad is tall and has black hair."], ["Mi mamá es baja y tiene el pelo rojo.", "My mom is short and has red hair."], ["Mi hermano tiene diez años. Es muy cómico.", "My brother is ten. He's very funny."], ["¿Y yo? Tengo dieciséis años y soy artista. 🎨", "And me? I'm sixteen and I'm an artist."]] },
+      { type: 1, ask: "Who is short with red hair? (answer in Spanish)", accept: ["[la |su |]mamá", "[la |su |]madre"], hint: "Mi ___ es baja y tiene el pelo rojo." },
+      { type: 1, ask: "How old is Ana's brother?", accept: ["10", "diez", "[tiene |]diez años"], hint: "Mi hermano tiene ___ años." },
+      { type: 1, ask: "Complete: “Ana ___ dieciséis años.” (tener)", accept: ["tiene"], hint: "tener → él / ella tiene." },
+      { sys: "🐕 Something hairless and very wrinkly is sniffing your shoes…" },
+      { animalIntro: "xolo", text: "A xoloitzcuintle — an ancient hairless Mexican dog — wags at you. She's wearing a tiny flower crown, Frida-style. 🌺" },
+      { f: "xochi", es: "¡Hola! Soy Xochi. Soy de aquí. ¿Cómo eres tú?", tr: "Hi! I'm Xochi. I'm from here. What are you like?" },
+      { choice: [
+        { es: "Soy inteligente y muy paciente. 😊", ok: 1, r: { f: "xochi", es: "¡Yo también! Bueno… soy inteligente. Paciente, no. 🐾", tr: "Me too! Well… I'm smart. Patient, no." } },
+        { es: "Estoy inteligente.", r: { f: "churro", en: "what you're LIKE = ser, not estar. try again" } },
+        { es: "Tengo inteligente.", r: { f: "churro", en: "tener = to have. you don't HAVE smart. you ARE smart. try again" } }
+      ] },
+      { f: "xochi", es: "Ana es mi amiga. Esto es para ti. 💙", tr: "Ana is my friend. This is for you." },
+      { piece: 4 },
+      { animal: "xolo" },
+      { f: "churro", en: "four pieces. Ana's map is starting to look like… a route? 👀 beat the boss here to finish item #4." }
+    ] },
+    5: { title: "El tesoro del bosque", sub: "The treasure in the woods", unlockAt: 0.2, steps: [
+      { f: "churro", en: "Ana hid something in the Bosque de Chapultepec 🌳 her clue is all location words. estar + where." },
+      { letter: "Pista de Ana", lines: [["El regalo está cerca del lago.", "The gift is near the lake."], ["No está en el castillo.", "It isn't in the castle."], ["Está debajo de un árbol, al lado de una banca.", "It's under a tree, next to a bench."]] },
+      { choice: [
+        { es: "Debajo del árbol, al lado de la banca 🌳", ok: 1, r: { f: "churro", en: "debajo de = under, al lado de = next to. look — a little tin box! 📦" } },
+        { es: "Dentro del castillo 🏰", r: { f: "churro", en: "the note says NO está en el castillo. try again" } },
+        { es: "Encima del lago 🌊", r: { f: "churro", en: "encima de = on top of. on top of the LAKE? try again" } }
+      ] },
+      { sys: "📦 Inside the tin: a map piece… and something jumps out!" },
+      { animalIntro: "chapulin", text: "A bright green grasshopper lands on your hand. He looks extremely stressed." },
+      { f: "brinco", es: "¡Ay! Estoy muy nervioso. ¡Hay muchos pájaros aquí! 😰", tr: "Oh! I'm very nervous. There are lots of birds here!" },
+      { type: 1, ask: "Ask Brinco how he is (estar, tú form):", accept: ["¿Cómo estás[ ahora|]?", "¿Estás bien[ ahora|]?"], hint: "¿Cómo ___? — estar for tú has an accent." },
+      { f: "brinco", es: "Ahora estoy tranquilo. Gracias. 💚", tr: "Now I'm calm. Thanks." },
+      { type: 1, ask: "Ser or estar? “Brinco ___ verde.” (what he's like, always)", accept: ["es"], hint: "Permanent description → ser." },
+      { type: 1, ask: "Ser or estar? “Brinco ___ en el parque.” (where he is)", accept: ["está"], hint: "Location → estar." },
+      { piece: 5 },
+      { animal: "chapulin" },
+      { f: "churro", en: "five pieces 🗺️ Brinco says the next clue is wherever the music is loudest. that's Garibaldi. 🎺" }
+    ] },
+    6: { title: "La canción de Lola", sub: "Lola's song", unlockAt: 0.2, steps: [
+      { f: "churro", en: "Plaza Garibaldi = mariachis everywhere 🎺 a parrot keeps singing a song Ana taught her. it has blanks." },
+      { animalIntro: "loro", text: "A green parrot on a mariachi's sombrero bobs her head to the music." },
+      { f: "lola", es: "¡Hola! Ana me enseñó una canción. ¿Me ayudas? 🦜", tr: "Hi! Ana taught me a song. Will you help me?" },
+      { letter: "La canción de Ana (por Lola 🦜)", lines: [["A mí me ___ la música.", "I like music."], ["A mis amigos les ___ los tacos.", "My friends like tacos."], ["Yo ___ en la Ciudad de México.", "I live in Mexico City."], ["Nosotros ___ y bebemos juntos.", "We eat and drink together."]] },
+      { type: 1, ask: "1st blank: “A mí me ___ la música.”", accept: ["gusta", "encanta"], hint: "One thing (la música) → gusta." },
+      { type: 1, ask: "2nd blank: “A mis amigos les ___ los tacos.”", accept: ["gustan", "encantan"], hint: "More than one thing (los tacos) → gustan." },
+      { type: 1, ask: "3rd blank: “Yo ___ en la Ciudad de México.” (vivir)", accept: ["vivo"], hint: "-ir verb, yo → -o." },
+      { type: 1, ask: "4th blank: “Nosotros ___ y bebemos juntos.” (comer)", accept: ["comemos"], hint: "-er verb, nosotros → -emos." },
+      { f: "lola", es: "¡Bravo! 🦜 Ana dice: «la próxima parada es Xochimilco». ¡Toma!", tr: "Bravo! Ana says: 'the next stop is Xochimilco.' Here!" },
+      { piece: 6 },
+      { animal: "loro" },
+      { f: "churro", en: "six pieces. Spanish 2 is next — boats, canals, and boot verbs 🛶" }
+    ] },
+    7: { title: "Las trajineras", sub: "The boats", unlockAt: 0.2, steps: [
+      { f: "churro", en: "Ajo says Ana left something on one of the trajineras. each boat has a name painted on its arch 🛶" },
+      { letter: "Pista de Ana", lines: [["No quiero ir en la trajinera «Lupita».", "I don't want to go on the 'Lupita' boat."], ["Prefiero una trajinera con flores azules.", "I prefer a boat with blue flowers."], ["La trajinera «Rosita» tiene flores rojas.", "The 'Rosita' boat has red flowers."], ["La trajinera «Carmela» tiene flores azules. 💙", "The 'Carmela' boat has blue flowers."]] },
+      { choice: [
+        { es: "La trajinera «Carmela» 💙", ok: 1, r: { f: "ajo", es: "¡Sí! Vamos a la Carmela. 🦎", tr: "Yes! Let's go to the Carmela." } },
+        { es: "La trajinera «Lupita»", r: { f: "churro", en: "she said NO quiero for Lupita. try again" } },
+        { es: "La trajinera «Rosita»", r: { f: "churro", en: "Rosita has RED flowers. Ana prefiere azules. try again" } }
+      ] },
+      { sys: "🛶 On the Carmela, a flower crown hides a little box. Its lock asks questions…" },
+      { type: 1, ask: "The lock asks: “¿Qué ___ hacer tú?” (querer)", accept: ["quieres"], hint: "Boot verb e→ie, tú form." },
+      { type: 1, ask: "Answer the lock: “I'm going to sail.” (navegar)", accept: ["[Yo |]voy a navegar"], hint: "voy a + infinitive." },
+      { type: 1, ask: "Last one: “Nosotros ___ volver mañana.” (poder)", accept: ["podemos"], hint: "Nosotros stays outside the boot." },
+      { sys: "🔓 *click*" },
+      { f: "ajo", es: "¡Qué bien! Ana siempre vuelve aquí. Toma. 💖", tr: "Great! Ana always comes back here. Here." },
+      { piece: 7 },
+      { animal: "ajolote" },
+      { f: "churro", en: "seven pieces 🗺️ Teotihuacán is next. Ana is close. I can feel it in my whiskers. 🐾" }
     ] }
+
   };
 })(CONTENT);
 
@@ -1703,7 +1842,7 @@ const ART = (function () {
     // trees in chapultepec
     [[70, 190], [85, 205], [120, 180], [130, 210], [65, 215], [100, 225]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="7" fill="#a5d27e"/><circle cx="${x - 2}" cy="${y - 2}" r="3" fill="#c3e3a3"/>`; });
     // Reforma avenue
-    s += `<path d="M40 245 L150 190 L215 160" stroke="#eadbc0" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M40 245 L150 190 L215 160" stroke="#fff8ea" stroke-width="2" stroke-dasharray="6 6" fill="none"/>`;
+    s += `<path d="M40 245 L150 190 L168 181" stroke="#eadbc0" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M40 245 L150 190 L168 181" stroke="#fff8ea" stroke-width="2" stroke-dasharray="6 6" fill="none"/>`;
     s += `<path d="M160 60 L180 470" stroke="#eadbc0" stroke-width="6" fill="none"/>`; // tlalpan-ish
     // teotihuacán pyramids (top right)
     s += `<g transform="translate(262 14)"><path d="M0 40 L22 8 L44 40 Z" fill="#e9b97a"/><path d="M22 8 L44 40 L30 40 Z" fill="#d79e59"/><path d="M38 40 L52 20 L66 40 Z" fill="#e9b97a"/><path d="M8 32 h28 M14 24 h16" stroke="#c98b45" stroke-width="1.5"/></g>`;
@@ -1711,14 +1850,15 @@ const ART = (function () {
     // trajinera boat
     s += `<g transform="translate(288 428)"><path d="M0 6 L34 6 L30 14 L4 14 Z" fill="#e5006e"/><rect x="6" y="-4" width="22" height="10" fill="#ffc83d"/><path d="M6 -4 L17 -10 L28 -4" fill="#00a99d"/></g>`;
     // compass
-    s += `<g transform="translate(330 250)"><circle r="14" fill="#fff" stroke="#eadbc0" stroke-width="2"/><path d="M0 -10 L4 0 L0 10 L-4 0 Z" fill="#e5006e"/><text y="-17" text-anchor="middle" class="map-note">N</text></g>`;
+    s += `<g transform="translate(28 292)"><circle r="14" fill="#fff" stroke="#eadbc0" stroke-width="2"/><path d="M0 -10 L4 0 L0 10 L-4 0 Z" fill="#e5006e"/><text y="-17" text-anchor="middle" class="map-note">N</text></g>`;
     // route
     const pts = locs.map(l => [l.x, l.y]);
     let d = `M${pts[0][0]} ${pts[0][1]}`;
-    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const cx = (x0 + x1) / 2 + (y1 - y0) * 0.18, cy = (y0 + y1) / 2 - (x1 - x0) * 0.18; d += ` Q${cx.toFixed(0)} ${cy.toFixed(0)} ${x1} ${y1}`; }
+    const ctrl = i => { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return locs[i].via || [(x0 + x1) / 2 + (y1 - y0) * 0.18, (y0 + y1) / 2 - (x1 - x0) * 0.18]; };
+    for (let i = 1; i < pts.length; i++) { const [cx, cy] = ctrl(i), [x1, y1] = pts[i]; d += ` Q${cx.toFixed(0)} ${cy.toFixed(0)} ${x1} ${y1}`; }
     s += `<path d="${d}" stroke="#cdb894" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>`;
     let dd = `M${pts[0][0]} ${pts[0][1]}`;
-    for (let i = 1; i < pts.length && st.done.has(locs[i - 1].id); i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const cx = (x0 + x1) / 2 + (y1 - y0) * 0.18, cy = (y0 + y1) / 2 - (x1 - x0) * 0.18; dd += ` Q${cx.toFixed(0)} ${cy.toFixed(0)} ${x1} ${y1}`; }
+    for (let i = 1; i < pts.length && st.done.has(locs[i - 1].id); i++) { const [cx, cy] = ctrl(i), [x1, y1] = pts[i]; dd += ` Q${cx.toFixed(0)} ${cy.toFixed(0)} ${x1} ${y1}`; }
     s += `<path d="${dd}" stroke="#e5006e" stroke-width="4" stroke-linecap="round" fill="none"/>`;
     // pins
     locs.forEach((l, i) => {
@@ -1727,7 +1867,7 @@ const ART = (function () {
       if (cur) s += `<circle cx="${l.x}" cy="${l.y}" r="22" fill="#e5006e" opacity=".18" class="pulse"/>`;
       s += `<circle cx="${l.x}" cy="${l.y}" r="15" fill="${fill}" stroke="${stroke}" stroke-width="2.5" ${soon ? 'stroke-dasharray="3 3"' : ""}/>`;
       if (done && st.animals.has(l.animal)) s += `<g transform="translate(${l.x - 13} ${l.y - 13}) scale(.216)"><circle cx="60" cy="60" r="58" fill="#fff"/>${FN[l.animal]("happy")}</g>`;
-      else s += `<text x="${l.x}" y="${l.y + 5}" text-anchor="middle" class="pin-n" fill="${done || cur ? "#fff" : "#a8977a"}">${done ? "✓" : soon ? "?" : l.n}</text>`;
+      else s += `<text x="${l.x}" y="${l.y + 5}" text-anchor="middle" class="pin-n" fill="${done || cur ? "#fff" : "#a8977a"}">${done ? "✓" : l.n}</text>`;
       s += `<text x="${l.x}" y="${l.y + 29}" text-anchor="middle" class="pin-label">${l.short}</text>`;
     });
     // player marker
@@ -2099,6 +2239,7 @@ function expand(p) {
 
 /* ---------- content preparation ---------- */
 const ITEM = {};          // id -> item
+const QA_IDS = [];        // Spanish-first reply prompts
 const UNIT_BASE = {};     // unit -> [base item ids] in order
 const DERIVED = {};       // base id -> derived listening id
 function prepContent() {
@@ -2115,6 +2256,12 @@ function prepContent() {
     }
   });
   derived.forEach(d => ITEM[d.id] = d);
+  // Spanish-first conversation prompts: kept out of the chapter counts; they open up as a chapter gets learned
+  (CONTENT.QA || []).forEach(q => {
+    const id = "q" + q.u + "-" + strip(q.q.toLowerCase()).replace(/[^a-z ]/g, "").trim().split(" ").slice(0, 5).join("-");
+    const it = { id, t: "qa", u: q.u, f: q.f, q: q.q, tr: q.tr, en: q.tr, a: [q.model], rx: q.rx.map(r => new RegExp(r)) };
+    it.pats = it.a.flatMap(expand); it.canonRaw = it.pats[0]; ITEM[id] = it; QA_IDS.push(id);
+  });
 }
 function canon(it) { return cap(fill(it.canonRaw)); }
 function fullSentence(it) { return it.t === "c" ? fill(it.s).replace("___", fill(it.canonRaw)) : canon(it); }
@@ -2246,6 +2393,7 @@ function check(input, it, opts) {
   opts = opts || {};
   const n = norm(input);
   if (!n) return { r: "empty" };
+  if (it.rx && it.rx.some(r => r.test(strip(n)))) return { r: "ok", match: n, punct: [] };   // a real reply in Spanish: any true answer works
   const list = acceptList(it);
   const punct = punctIssues(input, it);
   if (list.includes(n)) return punct.length ? { r: "accent", match: n, words: [], punct } : { r: "ok", match: n };
@@ -2446,6 +2594,9 @@ function buildSession(len) {
   // listening upgrades become available once a sentence is solid
   const ups = shuffle(listeningUpgrades()).slice(0, due.length > len ? 1 : 3);
   ups.forEach(id => { const s = st(id); s.intro = T; s.lv = Math.max(s.lv, 2); s.due = T; due.push(id); });
+  // Spanish-first chats open as each chapter gets learned
+  shuffle(QA_IDS.filter(id => { const u = ITEM[id].u; if (u > S.ch.unlocked || introduced(id)) return false; const us = unitStats(u); return S.ch.complete[u] || us.learned / us.total >= 0.35; })).slice(0, len >= 30 ? 2 : 1)
+    .forEach(id => { const s = st(id); s.intro = T; s.lv = 3; s.due = T; due.push(id); });
   const shakyFirst = id => status(id) === "shaky" ? 0 : 1;
   due = shuffle(due).sort((a, b) => shakyFirst(a) - shakyFirst(b) || peek(a).due - peek(b).due);
   let budget = r >= 0.92 ? 14 : r >= 0.85 ? 10 : r >= 0.75 ? 6 : 3;
@@ -2453,6 +2604,8 @@ function buildSession(len) {
   if (due.length > len * 3 * hm) budget = 0; else if (due.length > len * 2 * hm) budget = Math.min(budget, 5);
   budget = Math.round(budget * len / 18 * (honeymoon() && r >= 0.8 ? 2 : 1));
   budget = Math.min(budget, S.recent.length < 8 ? 12 : 28);   // gentle very first session
+  // keep pace with class: even with a review backlog, every session meets a few new things from the current chapter
+  if (r >= 0.75 && S.recent.length >= 8 && nextNewItems(1, [S.ch.unlocked]).length) budget = Math.max(budget, len <= 20 ? 3 : 5);
   // Spanish 1 is review: bigger batches, asked first instead of taught first
   // Spanish 2 chapters are taught; Spanish 1 review is asked first (test-first), in bigger batches
   const tf = testFirst();
@@ -2544,26 +2697,40 @@ function chartTask(dueIds) {
   return { id: dueIds[0], ids: blanks, cnt: dueIds.slice(), kind: "table", lv: 3, countable: true };
 }
 /* 🏋️ Verb charts: practice charts for verbs she has met (due / shaky first) */
-function buildCharts(n) {
+function buildCharts(n, onlyU) {
   const verbs = {};
-  Object.keys(S.items).forEach(id => { const it = ITEM[id]; if (it && it.t === "j" && introduced(id)) (verbs[it.u + ":" + it.verb] = verbs[it.u + ":" + it.verb] || []).push(id); });
+  Object.keys(S.items).forEach(id => { const it = ITEM[id]; if (it && it.t === "j" && introduced(id) && (!onlyU || it.u === onlyU)) (verbs[it.u + ":" + it.verb] = verbs[it.u + ":" + it.verb] || []).push(id); });
   const score = ids => (ids.some(isDue) ? 0 : 2) + (ids.some(id => status(id) === "shaky") ? 0 : 1) + Math.min(...ids.map(id => peek(id).box)) / 10;
   const keys = Object.keys(verbs).sort((a, b) => score(verbs[a]) - score(verbs[b]) || Math.random() - 0.5).slice(0, n || 6);
   return shuffle(keys).map(k => { const ids = verbs[k]; const due = ids.filter(isDue); return { id: ids[0], ids, cnt: due, kind: "table", lv: 3, countable: true }; });
 }
 /* ⚡ Speed round: due reviews + not-yet-solid phrases + Spanish 1 review asked cold */
-function buildSpeed(n) {
+const unitOf = id => { const it = ITEM[id]; return it.base ? ITEM[it.base].u : it.u; };
+function buildSpeed(n, onlyU) {
   n = n || 60;
-  const due = shuffle(dueList().filter(id => ITEM[id].t !== "j"));
-  const weak = shuffle(Object.keys(S.items).filter(id => ITEM[id] && introduced(id) && ITEM[id].t !== "j" && !isDue(id) && !isMastered(id)));
+  const inU = id => !onlyU || unitOf(id) === onlyU;
+  const due = shuffle(dueList().filter(id => ITEM[id].t !== "j" && inU(id)));
+  const weak = shuffle(Object.keys(S.items).filter(id => ITEM[id] && introduced(id) && ITEM[id].t !== "j" && !isDue(id) && !isMastered(id) && inU(id)));
   const fresh = [];
-  if (testFirst()) for (let u = 1; u <= S.ch.unlocked; u++) UNIT_BASE[u].forEach(id => { if (!introduced(id) && isS1(id) && ITEM[id].t !== "j") fresh.push(id); });
+  if (onlyU) { const all = shuffle(Object.keys(S.items).filter(id => ITEM[id] && introduced(id) && ITEM[id].t !== "j" && inU(id) && !due.includes(id) && !weak.includes(id))); weak.push(...all); }
+  if (testFirst() && !onlyU) for (let u = 1; u <= S.ch.unlocked; u++) UNIT_BASE[u].forEach(id => { if (!introduced(id) && isS1(id) && ITEM[id].t !== "j") fresh.push(id); });
   const out = [];
   const take = (arr, k, f) => arr.slice(0, k).forEach(id => { if (out.length < n && !out.some(x => x.id === id)) out.push(f(id)); });
   take(due, 25, id => ({ id, kind: "task", lv: null, countable: true }));
   take(fresh, n, id => ({ id, kind: "task", lv: 3, countable: true, probe: true }));
   take(weak, n, id => ({ id, kind: "task", lv: null, countable: false }));
   return shuffle(out);
+}
+/* 🔁 Review one map stop: everything she has met in that chapter — due and shaky first */
+function buildUnitReview(u, n) {
+  n = n || 22;
+  const ids = Object.keys(S.items).filter(id => ITEM[id] && introduced(id) && unitOf(id) === u);
+  const rank = id => (isDue(id) ? 0 : status(id) === "shaky" ? 1 : !isMastered(id) ? 2 : 3) + Math.random() * 0.9;
+  const pickIds = ids.sort((a, b) => rank(a) - rank(b)).slice(0, n);
+  const q = []; const byVerb = {};
+  pickIds.forEach(id => { const it = ITEM[id]; if (it.t === "j") { (byVerb[it.verb] = byVerb[it.verb] || []).push(id); return; } q.push({ id, kind: "task", lv: null, countable: isDue(id) || !isMastered(id) }); });
+  Object.values(byVerb).forEach(v => q.splice(Math.floor(Math.random() * (q.length + 1)), 0, chartTask(v.filter(isDue).length ? v.filter(isDue) : v.slice(0, 1))));
+  return shuffle(q);
 }
 function buildCheckpoint(u) {
   const ids = UNIT_BASE[u];
@@ -2580,13 +2747,63 @@ function buildCheckpoint(u) {
   shuffle(ids).forEach(id => { if (picks.size < 10) picks.add(id); });
   return shuffle([...picks].slice(0, 10)).map(id => ({ id, kind: "task", lv: 3, countable: isDue(id), cp: true }));
 }
-function buildPlacement(u) {
+function buildPlacement(u, n) {
+  n = n || 6;
   const ids = UNIT_BASE[u];
   const byType = {}; ids.forEach(id => (byType[ITEM[id].t] = byType[ITEM[id].t] || []).push(id));
   const out = [];
-  [["v", 1], ["n", 1], ["s", 2], ["c", 1], ["j", 1]].forEach(([t, k]) => out.push(...shuffle(byType[t] || []).slice(0, k)));
-  shuffle(ids).forEach(id => { if (out.length < 6 && !out.includes(id)) out.push(id); });
-  return out.slice(0, 6).map(id => ({ id, kind: "task", lv: 3, countable: false, place: true }));
+  [["v", n > 6 ? 2 : 1], ["n", 1], ["s", n > 6 ? 3 : 2], ["c", 1], ["j", 1]].forEach(([t, k]) => out.push(...shuffle(byType[t] || []).slice(0, k)));
+  shuffle(ids).forEach(id => { if (out.length < n && !out.includes(id)) out.push(id); });
+  return shuffle(out.slice(0, n)).map(id => ({ id, kind: "task", lv: 3, countable: false, place: true }));
+}
+/* ---------- tricky multiple-choice distractors: near misses of the right answer ---------- */
+const CONFUSE = [["es", "está"], ["soy", "estoy"], ["eres", "estás"], ["son", "están"], ["somos", "estamos"], ["tú", "tu"], ["él", "el"], ["mí", "mi"], ["el", "la"], ["un", "una"], ["los", "las"], ["este", "esta"], ["por", "para"], ["muy", "mucho"], ["qué", "que"], ["cómo", "como"], ["dónde", "donde"], ["cuándo", "cuando"], ["sí", "si"], ["me", "mi"], ["te", "tu"], ["del", "de"], ["al", "a"], ["buenos", "buenas"], ["bueno", "bien"], ["gusta", "gustan"], ["le", "les"], ["hay", "es"], ["tengo", "soy"], ["tiene", "es"], ["mucho", "muchos"], ["su", "sus"], ["y", "e"]];
+const SPELL = [[/ll/, "y"], [/y([aeiou])/, "ll$1"], [/v/, "b"], [/b/, "v"], [/^h/, ""], [/ce/, "se"], [/ci/, "si"], [/z/, "s"], [/ñ/, "n"], [/rr/, "r"], [/qu/, "cu"], [/gue/, "ge"], [/ie/, "e"], [/ue/, "o"], [/([aeiou])c([aeiou])/, "$1s$2"], [/ión$/, "ion"], [/s$/, ""]];
+let FORM_INDEX = null;
+function formIndex() {
+  if (FORM_INDEX) return FORM_INDEX; FORM_INDEX = {};
+  Object.entries(CONTENT.VERBS).forEach(([v, d]) => d.f.forEach((f, p) => { if (!FORM_INDEX[f]) FORM_INDEX[f] = { v, p }; }));
+  return FORM_INDEX;
+}
+const stripAcc = w => w.normalize("NFD").replace(/\u0301/g, "").normalize("NFC");
+function nearMisses(right, opts) {
+  opts = opts || {};
+  const toks = right.split(" "), out = { gram: [], spell: [], accent: [] }, FI = formIndex();
+  const core = w => w.replace(/^[¿¡"“(]+|[?!.,"”);:]+$/g, "");
+  const swap = (i, nw) => { const t = toks.slice(), w = t[i], c = core(w); const cap = c[0] && c[0] !== c[0].toLowerCase(); t[i] = w.replace(c, cap ? nw[0].toUpperCase() + nw.slice(1) : nw); return t.join(" "); };
+  toks.forEach((w, i) => {
+    const raw = core(w), c = raw.toLowerCase(); if (!c || /\d/.test(c)) return;
+    const proper = raw[0] !== c[0] && !(i === 0 || /[.?!]$/.test(toks[i - 1] || "")) ;     // a name mid-sentence: leave it alone
+    if (proper) return;
+    CONFUSE.forEach(([a, b]) => { if (c === a) out.gram.push(swap(i, b)); else if (c === b) out.gram.push(swap(i, a)); });
+    const vf = FI[c];
+    if (vf) CONTENT.VERBS[vf.v].f.forEach((f, p) => { if (p !== vf.p && f !== c) out.gram.push(swap(i, f)); });
+    else if (c.length > 3 && raw[0] === c[0]) {
+      if (/[^aeiou]os$/.test(c)) out.gram.push(swap(i, c.slice(0, -2) + "as")); else if (/[^aeiou]as$/.test(c)) out.gram.push(swap(i, c.slice(0, -2) + "os"));
+      else if (/[^aeiouí]o$/.test(c)) out.gram.push(swap(i, c.slice(0, -1) + "a")); else if (/[^aeiouí]a$/.test(c) && !/ma$|ía$/.test(c)) out.gram.push(swap(i, c.slice(0, -1) + "o"));
+    }
+    if (c.length > 2 && raw[0] === c[0]) SPELL.forEach(([re, rep]) => { if (re.test(c)) { const m = c.replace(re, rep); if (m && m !== c) out.spell.push(swap(i, m)); } });
+    if (/[áéíóú]/.test(c)) out.accent.push(swap(i, stripAcc(c)));
+  });
+  const uniq = a => [...new Set(a)].filter(x => x !== right && x.toLowerCase() !== right.toLowerCase() && x.trim());
+  const g = shuffle(uniq(out.gram)), sp = opts.listen ? [] : shuffle(uniq(out.spell)), ac = opts.listen ? [] : shuffle(uniq(out.accent));
+  const pickd = [];
+  const add = x => { if (x && !pickd.includes(x)) pickd.push(x); };
+  add(g[0]); add(sp[0]); add(Math.random() < 0.5 ? ac[0] : g[1]); add(g[1]); add(sp[1]); add(ac[0]); add(g[2]);
+  return pickd.slice(0, opts.n || 3);
+}
+/* Spanish 1 Express: credit what she proved; a passed chapter counts as one day of proof for the rest */
+const EXPRESS_N = 8, EXPRESS_PASS = 6;
+function applyExpress(u, results, pass) {
+  const T = today();
+  results.forEach(r => { if (!r.ok) return; const s = st(r.id); s.intro = s.intro || T; s.lv = 3; s.box = Math.max(s.box, 2); s.lastBox = T; s.known = T; s.solid = s.solid || T; if (!s.days.includes(T)) { s.days.push(T); s.hist.push(1); } s.due = Math.max(s.due || 0, T + 3); });
+  if (pass) UNIT_BASE[u].forEach((id, i) => {
+    const s = st(id); if (s.known) return;
+    if (s.intro && s.hist.length && s.hist[s.hist.length - 1] === 0) return;   // recently missed: leave it to normal practice
+    s.intro = s.intro || T; s.lv = 3; s.box = Math.max(s.box, 2); s.lastBox = T;
+    if (!s.days.includes(T)) { s.days.push(T); s.hist.push(1); }
+    s.due = T + 1 + (i % 4);
+  });
 }
 function applyPlacement(u, score) {
   const T = today();
@@ -2631,9 +2848,13 @@ function applyProveIt(u, results) {
 }
 
 /* ---------- streaks ---------- */
+/* Daily 10: the streak only counts days with 10+ minutes of practice */
+const DAILY_MS = 10 * 60000;
+function todayMs() { return ((S.daily || {})[today()] || {}).ms || 0; }
+function daily10() { return todayMs() >= DAILY_MS; }
 function updateStreak() {
   const T = today(), k = S.streak; let msg = "";
-  if (k.last === T) return "";
+  if (k.last === T || !daily10()) return "";
   if (k.last === null) { k.count = 1; msg = "Streak started 🌱"; }
   else {
     const gap = T - k.last - 1;
@@ -2650,7 +2871,7 @@ function weekSessions() {
   return new Set(S.sessions.filter(s => s.day >= start && s.n >= 5).map(s => s.day + ":" + s.t)).size;
 }
 
-if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: () => S, setDay: d => DAY_OVERRIDE = d, today, expand, prepContent, ITEM, UNIT_BASE, DERIVED, check, norm, acceptList, why, hintRule, letterHint, freshState, st, record, introduce, status, isMastered, unitStats, chapterReady, cpAvailable, buildSession, buildCheckpoint, buildCharts, buildSpeed, isS1, buildPlacement, applyPlacement, updateStreak, readiness, honeymoon, levelInfo, addXP, buildProveIt, applyProveIt, setS2: x => S = x, canon, fullSentence, nextNewItems, dueList };
+if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: () => S, setDay: d => DAY_OVERRIDE = d, today, expand, prepContent, ITEM, UNIT_BASE, DERIVED, check, norm, acceptList, why, hintRule, letterHint, freshState, st, record, introduce, status, isMastered, unitStats, chapterReady, cpAvailable, buildSession, buildCheckpoint, buildCharts, buildSpeed, buildUnitReview, isS1, buildPlacement, applyPlacement, updateStreak, readiness, nearMisses, daily10, todayMs, applyExpress, honeymoon, levelInfo, addXP, buildProveIt, applyProveIt, setS2: x => S = x, canon, fullSentence, nextNewItems, dueList };
 
 /* ============================================================
    INTERCAMBIO — UI layer
@@ -2716,7 +2937,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   }
   function migrate(o) { const f = freshState(); for (const k in f) if (!(k in o)) o[k] = f[k]; for (const k in f.settings) if (!(k in o.settings)) o.settings[k] = f.settings[k]; return o; }
 
-  const APP_VERSION = "2.8 (Nov 27)";
+  const APP_VERSION = "2.9 (Nov 29)";
   /* ---------------- backups (code text; works anywhere copy/paste works) ---------------- */
   const b64 = bytes => { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s); };
   const unb64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
@@ -2971,11 +3192,11 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
     return cap(`${days[d.getDay()]}, ${d.getDate()} de ${months[d.getMonth()]}`);
   }
-  function ring(frac, label) {
+  function ring(frac, label, txt) {
     const r = 26, c = 2 * Math.PI * r;
     return h("div", { class: "ring", role: "img", "aria-label": `${label}: ${pct(frac)}` },
       h("div", { html: `<svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--track)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--teal)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - frac)}" transform="rotate(-90 32 32)"/></svg>` }),
-      h("span", null, pct(frac)));
+      h("span", null, txt || pct(frac)));
   }
   /* ---------- locations / map helpers ---------- */
   const LOCS = CONTENT.LOCS, PUZZLES = CONTENT.PUZZLES, BOSSES = CONTENT.BOSSES, ANIMALS = CONTENT.ANIMALS, LISTA = CONTENT.LISTA;
@@ -3013,12 +3234,13 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
         h("div", { class: "churro-tip" }, h("div", { class: "ct-art", html: ART.svg("churro", { expr: tip[0], outfit: S.outfit, size: 58 }) }), h("div", { class: "ct-bub" }, tip[1]))),
       h("button", { class: "notif", onclick: () => sessionSheet(), autofocus: true },
         h("div", { class: "app-ic msg-ic", "aria-hidden": "true" }, "💬"),
-        h("div", { class: "nt" }, h("b", null, allDone ? "Mensajes" : `Continuar en ${loc.short}`),
+        h("div", { class: "nt" }, h("b", null, !daily10() ? `🎯 Daily 10 · ${Math.floor(todayMs() / 60000)}/10 min` : allDone ? "Mensajes" : `Continuar en ${loc.short}`),
           h("span", null, sceneNew ? `${(CHARS[(SCENES[u].find(x => x.f) || {}).f] || CHARS.churro).name} is texting you…` : cnt.due ? `${cnt.due > 40 ? "40+" : cnt.due} to review${cnt.fresh ? " + new phrases" : ""}` : cnt.fresh ? "New phrases to learn" : "All caught up ✨ bonus round?")),
         n ? h("span", { class: "badge" }, n > 99 ? "99+" : n) : null),
       pz ? h("button", { class: "notif puzzle", onclick: () => runPuzzle(pz) }, h("div", { class: "app-ic", "aria-hidden": "true" }, "🧩"), h("div", { class: "nt" }, h("b", null, `Ana's puzzle: ${PUZZLES[pz].title}`), h("span", null, `${PUZZLES[pz].sub} · ${locOf(pz).name}`))) : null,
       boss ? h("button", { class: "notif cp", onclick: checkpointIntro }, h("div", { class: "app-ic boss-ic", "aria-hidden": "true" }, boss.av), h("div", { class: "nt" }, h("b", null, `Boss: ${boss.name}`), h("span", null, `${boss.who} · win ${Math.ceil(10 * CP_PASS)} of 10 to finish ${loc.short}`))) : null,
       (() => { const lid = !S.ch.complete[u] && lessonForUnit(u); return lid ? h("button", { class: "notif lesson-card", onclick: () => playLesson(lid, () => home()) }, h("div", { class: "app-ic", "aria-hidden": "true" }, "🎓"), h("div", { class: "nt" }, h("b", null, `Clase: ${LESSONS[lid].title}`), h("span", null, `2–3 min with Profesor Churro · makes ${loc.short} easier`))) : null; })(),
+      expressReady() ? h("button", { class: "notif express", onclick: expressIntro }, h("div", { class: "app-ic", "aria-hidden": "true" }, "🚀"), h("div", { class: "nt" }, h("b", null, "Spanish 1 Express"), h("span", null, `Took Spanish 1? Test out Cap. ${expressNext()}–${s1Units().slice(-1)[0]} and jump to Spanish 2`))) : null,
       prove ? h("button", { class: "notif prove", onclick: () => proveIntro(u) }, h("div", { class: "app-ic", "aria-hidden": "true" }, "⚡"), h("div", { class: "nt" }, h("b", null, "Already know this? Prove it"), h("span", null, `${PROVE_N} typed questions · ${PROVE_PASS} right skips ${loc.short}`))) : null,
       h("div", { class: "chapter-card" },
         h("div", { class: "ch-top" }, h("span", { class: "ch-emoji", "aria-hidden": "true" }, UNITS[u - 1].emoji), h("div", null, h("div", { class: "ch-n" }, allDone ? "Every chapter in this version is done!" : `Capítulo ${u} · ${loc.name}`), h("div", { class: "ch-t" }, UNITS[u - 1].topic))),
@@ -3026,7 +3248,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
         h("div", { class: "ch-sub" }, gateTxt)),
       h("div", { class: "widgets" },
         h("div", { class: "widget" }, h("div", { class: "big" }, "🔥 " + S.streak.count), h("div", { class: "lbl" }, "day streak"), h("div", { class: "sub" }, "🧊×" + S.streak.freezes + " freezes")),
-        h("div", { class: "widget" }, h("div", { class: "big" }, `${weekSessions()}/${S.goals.weekly}`), h("div", { class: "lbl" }, "this week"), h("div", { class: "sub" }, "your goal")),
+        h("button", { class: "widget ringw", onclick: sessionSheet, "aria-label": `Today ${Math.floor(todayMs() / 60000)} of 10 minutes` }, ring(Math.min(1, todayMs() / 600000), "Daily 10", daily10() ? "✓" : Math.floor(todayMs() / 60000) + "′"), h("div", { class: "lbl" }, daily10() ? "Daily 10 ✅" : `${Math.floor(todayMs() / 60000)}/10 min today`)),
         h("button", { class: "widget ringw", onclick: progressScreen, "aria-label": "Spanish 2 readiness, open progress" }, ring(rd.frac, "Spanish 2 readiness"), h("div", { class: "lbl" }, "Spanish 2 ready"))),
       h("nav", { class: "apps", "aria-label": "Apps" },
         appIcon("🐾", "Amigos", amigosScreen), appIcon("📜", "Lista", listaScreen), appIcon("💬", "Chats", storyLog), appIcon("📒", "Apuntes", notesScreen),
@@ -3051,6 +3273,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       const us = unitStats(u), P = PUZZLES[u], B = BOSSES[u];
       tasks = h("div", { class: "loc-tasks" },
         row("📚", "Practice", S.ch.complete[u] ? "Done — reviews keep coming automatically" : `${us.learned}/${us.total} learned (boss at ${pct(GATE_FRAC)})`, u === S.ch.unlocked && !S.ch.complete[u] ? h("button", { class: "btn small-btn", onclick: go(sessionSheet) }, "Play") : null),
+        us.introduced >= 5 ? row("🔁", "Review this stop", `Just this chapter's words & phrases · ${us.mastered}/${us.total} mastered`, h("button", { class: "btn small-btn", onclick: go(() => reviewSheet(u)) }, "Review")) : null,
         P ? row("🧩", `Ana's puzzle: ${P.title}`, S.puzzles[u] ? "Solved ✓" : puzzleReady(u) ? "Ready!" : `Unlocks at ${pct(P.unlockAt)} learned`, puzzleReady(u) ? h("button", { class: "btn small-btn primary", onclick: go(() => runPuzzle(u)) }, "Solve") : null)
           : row("🧩", "Ana's puzzle", "Coming in the full version"),
         row(B.av, `Boss: ${B.name}`, S.ch.complete[u] ? "Won ✓" : cpAvailable(u) ? "Ready to fight!" : S.ch.cp[u] && S.ch.cp[u].lastFail === today() ? "Rematch tomorrow" : `Unlocks at ${pct(GATE_FRAC)} solid`, cpAvailable(u) ? h("button", { class: "btn small-btn primary", onclick: go(checkpointIntro) }, "Fight") : null),
@@ -3112,20 +3335,39 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   function appIcon(e, label, fn) { return h("button", { class: "app", onclick: fn }, h("span", { class: "app-ic", "aria-hidden": "true" }, e), h("span", null, label)); }
 
   function sessionSheet() {
-    const go = (len, mins) => { closeM(); startPlay(len, mins); };
-    const body = h("div", { class: "len-pick" },
-      h("button", { class: "choice-card", onclick: () => go(15, 5) }, h("b", null, "☕ Quick · ~5 min"), h("span", null, "A few reviews. Good for busy days.")),
-      h("button", { class: "choice-card", onclick: () => go(35, 12) }, h("b", null, "🎧 Normal · ~10–12 min"), h("span", null, "Reviews + new stuff + story.")),
-      h("button", { class: "choice-card", onclick: () => go(55, 20) }, h("b", null, "🔥 Long · ~20 min"), h("span", null, "Lock in. Max progress.")),
+    const go = (len, mins, daily) => { closeM(); startPlay(len, mins, daily); };
+    const done = daily10(), mins = Math.floor(todayMs() / 60000);
+    const locked = (title, sub) => h("div", { class: "choice-card locked", "aria-disabled": "true" }, h("b", null, "🔒 " + title), h("span", null, sub));
+    const body = done ? h("div", { class: "len-pick" },
+      h("p", { class: "daily-ok" }, "✅ Daily 10 done — streak safe. Extra practice:"),
+      h("button", { class: "choice-card", onclick: () => go(15, 5) }, h("b", null, "☕ Quick · ~5 min"), h("span", null, "A few reviews + something new.")),
       h("button", { class: "choice-card speed", onclick: () => { closeM(); startSpeed(); } }, h("b", null, "⚡ Speed round · 5 min"), h("span", null, "Rapid-fire typing. Clears review fast.")),
       h("button", { class: "choice-card charts", onclick: () => { closeM(); startCharts(); } }, h("b", null, "🏋️ Verb charts"), h("span", null, "Fill in whole conjugation charts for verbs you've met.")),
-      h("p", { class: "small" }, "You can stop anytime — progress saves after every answer."));
-    const closeM = modal("How long do you have?", body, [{ label: "Cancel" }]);
+      h("button", { class: "choice-card", onclick: () => go(35, 12) }, h("b", null, "🎧 Normal · ~10–12 min"), h("span", null, "Reviews + new stuff + story.")),
+      h("button", { class: "choice-card", onclick: () => go(55, 20) }, h("b", null, "🔥 Long · ~20 min"), h("span", null, "Lock in. Max progress.")),
+      h("p", { class: "small" }, "You can stop anytime — progress saves after every answer."))
+      : h("div", { class: "len-pick" },
+      h("div", { class: "daily-head" }, ring(Math.min(1, todayMs() / 600000), `${mins} of 10 minutes today`, mins + "′"), h("div", null, h("b", null, `Today: ${mins} / 10 min`), h("small", null, "10 minutes a day keeps your 🔥 streak and unlocks the extra modes."))),
+      h("button", { class: "choice-card primary-card", onclick: () => go(35, 0, true) }, h("b", null, mins ? `🎯 Finish your Daily 10 · ${10 - mins} min left` : "🎯 Daily 10 · 10 min"), h("span", null, "Reviews + new stuff + story. Ends when you hit 10 minutes.")),
+      h("button", { class: "choice-card", onclick: () => go(55, 20) }, h("b", null, "🔥 Long · ~20 min"), h("span", null, "Lock in. Max progress.")),
+      locked("Quick · ⚡ Speed round · 🏋️ Verb charts", "Unlock after today's 10 minutes."),
+      h("p", { class: "small" }, "Minutes add up across the day — stop anytime and pick up where you left off."));
+    const closeM = modal(done ? "Extra practice" : "Today's practice", body, [{ label: "Cancel" }]);
   }
 
   /* ================================================================
      STORY + SESSION FLOW
      ================================================================ */
+  function reviewSheet(u) {
+    const hasVerbs = Object.keys(S.items).some(id => ITEM[id] && ITEM[id].t === "j" && ITEM[id].u === u && st(id).intro);
+    const run = (q, mode, title, mins) => { closeM(); if (!q.length) { toast("Nothing to review here yet"); return; } runSession({ queue: q, mode, unit: u, mins, len: q.length, title, onDone: sessionSummary }); };
+    const body = h("div", { class: "len-pick" },
+      h("p", { class: "small" }, `Practice only Chapter ${u} · ${UNITS[u - 1].topic}. Counts toward your Daily 10 and your progress.`),
+      h("button", { class: "choice-card", onclick: () => run(buildUnitReview(u, 22), "review", `🔁 Review · ${UNITS[u - 1].ch}`) }, h("b", null, "🔁 Review · ~5–8 min"), h("span", null, "Due and shaky ones first, then the rest.")),
+      h("button", { class: "choice-card speed", onclick: () => run(buildSpeed(60, u), "speed", `⚡ Speed · ${UNITS[u - 1].ch}`, 5) }, h("b", null, "⚡ Speed round · 5 min"), h("span", null, "Rapid-fire typing, this chapter only.")),
+      hasVerbs ? h("button", { class: "choice-card charts", onclick: () => run(buildCharts(6, u), "charts", `🏋️ Verb charts · ${UNITS[u - 1].ch}`) }, h("b", null, "🏋️ Verb charts"), h("span", null, "Whole conjugation charts for this chapter's verbs.")) : null);
+    const closeM = modal(`Review: ${locOf(u) ? locOf(u).name : UNITS[u - 1].ch}`, body, [{ label: "Cancel" }]);
+  }
   function startSpeed() {
     const q = buildSpeed(60);
     if (!q.length) { toast("Nothing to speed through yet — play a normal session first"); return; }
@@ -3136,13 +3378,13 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     if (!q.length) { toast("Meet your first verb in a normal session, then come back 💪"); return; }
     runSession({ queue: q, mode: "charts", unit: S.ch.unlocked, title: "🏋️ Verb charts", onDone: sessionSummary });
   }
-  async function startPlay(len, mins) {
-    len = len || 35; mins = mins || 12;
+  async function startPlay(len, mins, daily) {
+    len = len || 35; mins = daily ? 0 : mins || 12;
     const u = S.ch.unlocked;
     if (u >= 2 && !S.locIntro[u] && locOf(u)) { await new Promise(res => INTRO.play($("#phone"), { kind: "loc", loc: locOf(u), speak, onDone: res })); S.locIntro[u] = 1; save(); }
     if (!S.ch.scenes[u]) { await playScene(u); }
     const plan = buildSession(len);
-    runSession({ queue: plan.queue, mode: plan.bonus ? "bonus" : "normal", unit: u, mins, len, title: plan.bonus ? "Bonus round" : `Cap. ${u} · ${UNITS[u - 1].ch}`, onDone: sessionSummary });
+    runSession({ queue: plan.queue, mode: plan.bonus ? "bonus" : "normal", unit: u, mins, len, daily: !!daily, title: daily ? "🎯 Daily 10" : plan.bonus ? "Bonus round" : `Cap. ${u} · ${UNITS[u - 1].ch}`, onDone: sessionSummary });
   }
 
   function chatShell(title, opts) {
@@ -3267,6 +3509,43 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   }
 
   /* ---------- prove it ---------- */
+  /* ---------------- 🚀 Spanish 1 Express: test out of Spanish 1 chapter by chapter ---------------- */
+  const s1Units = () => UNITS.filter(x => x.level === "S1").map(x => x.id);
+  const expressNext = () => s1Units().find(u => !S.ch.complete[u]);
+  const expressReady = () => { const u = expressNext(); return u && !((S.expressFail || {})[u] === today()); };
+  function expressIntro() {
+    const u = expressNext(); if (!u) return;
+    modal("🚀 Spanish 1 Express", h("div", null,
+      h("div", { class: "center", html: ART.svg("churro", { expr: "wow", outfit: S.outfit, size: 100 }) }),
+      h("p", null, "Already took Spanish 1? Test out chapter by chapter and jump to Spanish 2."),
+      h("ul", { class: "small" },
+        h("li", null, `${EXPRESS_N} typed questions per chapter — ${EXPRESS_PASS} right passes it ✅`),
+        h("li", null, "Everything you get right counts as known. Misses just go to your normal practice."),
+        h("li", null, "Keep going chapter after chapter, or stop anytime — passed chapters stay passed."),
+        h("li", null, "Counts toward your Daily 10 ⏱️")),
+      h("p", { class: "small" }, `Starts at Chapter ${u}: ${UNITS[u - 1].topic}.`)),
+      [{ label: "Not now" }, { label: "Start 🚀", primary: 1, fn: () => expressUnit(u, []) }]);
+  }
+  function expressUnit(u, passed) {
+    runSession({ queue: buildPlacement(u, EXPRESS_N), mode: "express", unit: u, title: `🚀 Express · Cap. ${u}: ${UNITS[u - 1].ch}`, onDone: res => {
+      const pass = res.correct >= EXPRESS_PASS;
+      applyExpress(u, res.results, pass);
+      if (pass) {
+        S.ch.complete[u] = S.ch.complete[u] || today(); S.ch.scenes[u] = 1; S.locIntro[u] = 1; deliverMystery(u, true);
+        if (S.ch.unlocked <= u) S.ch.unlocked = Math.min(u + 1, UNITS.length);
+        passed = passed.concat(u); gainXP(XP.prove);
+      } else { S.expressFail = S.expressFail || {}; S.expressFail[u] = today(); }
+      updateStreak(); save();
+      const nxt = expressNext();
+      const body = h("div", { class: "center" },
+        h("div", { html: ART.svg("churro", { expr: pass ? "wow" : "normal", outfit: S.outfit, size: 110 }) }),
+        h("p", { class: "lead" }, pass ? `Chapter ${u} passed ✅ (${res.correct}/${res.n})` : `Chapter ${u}: ${res.correct}/${res.n} — not quite ${EXPRESS_PASS}.`),
+        h("p", { class: "small" }, pass ? (nxt ? `Next up: Chapter ${nxt} · ${UNITS[nxt - 1].topic}` : "That's all of Spanish 1! Spanish 2 is open on the map 🛶") : `No problem — Chapter ${u} is where you'll practice. What you got right still counts. Express opens again tomorrow.`),
+        passed.length ? h("p", { class: "small" }, `Passed today: ${passed.map(x => "Cap. " + x).join(", ")}`) : null);
+      const btns = pass && nxt ? [{ label: "Stop here", fn: () => home() }, { label: `Keep going → Cap. ${nxt}`, primary: 1, fn: () => expressUnit(nxt, passed) }] : [{ label: "Back to the map 🗺️", primary: 1, fn: () => home() }];
+      modal(pass ? "¡Excelente! 🚀" : "Good try 💪", body, btns);
+    } });
+  }
   function proveIntro(u) {
     modal("⚡ Prove it", h("div", null,
       h("p", null, `Already know ${UNITS[u - 1].topic.toLowerCase()} from Spanish 1? Show it.`),
@@ -3299,8 +3578,9 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   function runSession(cfg) {
     const before = cfg.unit ? unitStats(cfg.unit) : null;
     const R = { q: cfg.queue.slice(), i: 0, n: 0, correct: 0, mode: cfg.mode, unit: cfg.unit, start: Date.now(), last: Date.now(), active: 0,
-      wrongRun: 0, rightRun: 0, requeue: {}, newIds: new Set(), leveled: new Set(), missed: [], mins: cfg.mins || 0, ended: false, xp: 0, levelUps: [], results: [], tamal: false };
-    const strict = () => R.mode === "cp" || R.mode === "place" || R.mode === "prove";
+      wrongRun: 0, rightRun: 0, requeue: {}, newIds: new Set(), leveled: new Set(), missed: [], mins: cfg.mins || 0, ended: false, xp: 0, levelUps: [], results: [], tamal: false, wasD10: daily10() };
+    const quickMode = () => R.mode === "place" || R.mode === "express";
+    const strict = () => R.mode === "cp" || quickMode() || R.mode === "prove";
     const taskTotal = () => R.q.filter(x => x.kind !== "intro").length;
     const chat = chatShell(cfg.title, {
       onHelp: () => currentItem ? itemHelp(currentItem) : generalHelp(),
@@ -3318,9 +3598,12 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     }
     const updMeter = () => { if (!meterEl) return; const M = cfg.meter; meterEl.querySelector(".meter i").style.width = (R.correct / M.total * 100) + "%"; meterEl.querySelector("small").textContent = `${M.label}: ${R.correct}/${M.total} · need ${M.need}`; meterEl.classList.toggle("won", R.correct >= M.need); };
     if (cfg.mode === "place") chat.add(bubble({ f: "churro", en: "type what you remember. “No idea” is a totally valid answer here 🤝" }));
+    if (cfg.mode === "express") chat.add(bubble({ f: "churro", en: `${EXPRESS_N} typed questions. get ${EXPRESS_PASS} right and this chapter is done ✅ “No idea” is fine — those just go to your practice.` }));
 
-    function tick() { const now = Date.now(); R.active += Math.min(now - R.last, 90000); R.last = now; }
+    // active time; it goes into today's minutes as it happens, so the Daily 10 survives a closed app
+    function tick() { const now = Date.now(), dt = Math.min(now - R.last, 90000); R.active += dt; R.last = now; if (R.mode !== "place") { const T = today(), d = S.daily[T] || (S.daily[T] = { n: 0, c: 0, ms: 0 }); d.ms += dt; } }
     function shouldStop() {
+      if (cfg.daily) { if (todayMs() < 10 * 60000) return false; return !R.q.slice(R.i).some(x => x.kind === "intro" || (x.lv === 1 && x.countable) || (x.second && R.newIds.has(x.id))); }
       if (!R.mins) return false;
       if ((Date.now() - R.start) / 60000 < R.mins) return false;
       if (R.mode === "speed") return true;
@@ -3331,6 +3614,14 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     async function next() {
       chat.setProgress(R.n / Math.max(1, taskTotal()));
       if (R.ended) return;
+      tick();
+      if (!R.d10 && !R.wasD10 && R.mode !== "place" && todayMs() >= 10 * 60000) { R.d10 = 1; toast("✅ Daily 10 done! Streak safe 🔥 · extra modes unlocked"); }
+      // daily 10: if the queue runs out before 10 minutes, keep feeding it (bonus practice counts too)
+      if (R.i >= R.q.length && cfg.daily && todayMs() < 10 * 60000 && (R.refills || 0) < 8) {
+        R.refills = (R.refills || 0) + 1;
+        const more = buildSession(20);
+        if (more.queue.length) { R.q.push(...more.queue); chat.add(bubble({ f: "churro", en: pick(["a few more to finish your 10 ⏱️", "almost there — keep going 🐾", "more practice coming up ✨"]) })); }
+      }
       // long sessions keep going: if the queue runs out early, top it up with more new phrases + reviews
       if (R.i >= R.q.length && R.mode === "normal" && (R.refills || 0) < 3 && R.n < (cfg.len || 35) && (!R.mins || (Date.now() - R.start) / 60000 < R.mins * 0.9)) {
         R.refills = (R.refills || 0) + 1;
@@ -3381,7 +3672,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       const s = st(e.id);
       let lv = e.lv || s.lv || 1;
       if (e.second && s.lv < 2) lv = 2;                         // missed the first check → word bank / letters instead of free typing
-      if (strict() || e.probe) return 3;
+      if (strict() || e.probe || ITEM[e.id].t === "qa") return 3;
       if (lv === 3 && R.wrongRun >= 2) lv = 2;                     // frustration guard: add support
       if (lv === 3 && rolling() < 0.65 && s.box < 2) lv = 2;
       return Math.max(1, Math.min(3, lv));
@@ -3401,6 +3692,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       if (t === "j") return { pre: [], ask: null, conj: true };
       if (t === "l") return { pre: [], ask: lv === 1 ? "🎧 Voice note! Which one did you hear?" : "🎧 Voice note! Type what you hear.", audio: canon(it) };
       if (t === "nl") return { pre: [], ask: "🎧 Type the number you hear (digits are fine).", audio: fill(it.canonRaw) };
+      if (t === "qa") return { pre: [{ f: it.f, es: fill(it.q), tr: fill(it.tr) }], ask: "💬 Reply in Spanish — any true answer works" };
     }
     function mcOptions(it) {
       const pool = (it.base ? UNIT_BASE[it.u].map(id => ITEM[id]).filter(x => x.t === "s") : UNIT_BASE[it.u].map(id => ITEM[id]).filter(x => x.t === it.t && x.id !== it.id));
@@ -3412,7 +3704,15 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       else wrong = shuffle(pool.filter(x => x.id !== it.base)).map(x => x.t === "s" ? canon(x) : fill(x.canonRaw));
       wrong = [...new Set(wrong.filter(w => norm(w) !== norm(right)))];
       const r = it.t === "nl" ? String(it.num) : right;
-      return shuffle([r, ...shuffle(wrong).slice(0, 3)]).map(o => ({ text: o, right: o === r }));
+      // tricky options: near misses of the right answer (a wrong verb form, ser/estar, gender, a spelling slip, a missing accent) + one other phrase
+      let opts;
+      if (it.t === "nl") opts = shuffle(wrong).slice(0, 3);
+      else if (it.t === "j") opts = [...nearMisses(r, { n: 1 }).filter(x => !wrong.includes(x)), ...shuffle(wrong)].slice(0, 3);
+      else if (it.d) opts = [...shuffle(wrong).slice(0, 2), ...nearMisses(r, { n: 1 })];
+      else { const nm = nearMisses(r, { listen: it.t === "l", n: 2 }); opts = [...nm, ...shuffle(wrong)].slice(0, 3); }
+      opts = [...new Set(opts.filter(o => o !== r))].slice(0, 3);
+      if (opts.length < 3) opts = [...new Set([...opts, ...shuffle(wrong)])].filter(o => o !== r).slice(0, 3);
+      return shuffle([r, ...opts]).map(o => ({ text: o, right: o === r }));
     }
     function bankTokens(it) {
       const words = canon(it).replace(/[¿?¡!.,]/g, "").split(" ").filter(Boolean);
@@ -3472,8 +3772,8 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
         });
         row.append(pb);
       }
-      if (!mcMode || R.mode !== "place") {
-        row.append(h("button", { class: "btn ghost", type: "button", onclick: () => resolve(e, it, lv, "idk", "", {}) }, R.mode === "place" ? "🤷 No idea" : e.probe ? "🤷 Teach me" : "🤷 No sé"));
+      if (!mcMode || !quickMode()) {
+        row.append(h("button", { class: "btn ghost", type: "button", onclick: () => resolve(e, it, lv, "idk", "", {}) }, quickMode() ? "🤷 No idea" : e.probe ? "🤷 Teach me" : "🤷 No sé"));
       }
       if (!noHelp) row.append(h("button", { class: "btn ghost", type: "button", onclick: () => itemHelp(it) }, "📒 Explain"));
       return row;
@@ -3601,9 +3901,9 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     function resolve(e, it, lv, outcome, input, res) {
       tick();
       if (e.probe) { const hit = ["ok", "accent", "retryok", "hint", "gist"].includes(outcome); logProbe(hit); if (!hit) return probeMiss(e, it, input); }
-      const countable = R.mode === "place" || R.mode === "bonus" || R.mode === "prove" ? false : R.mode === "cp" ? e.countable : e.countable !== false;
+      const countable = quickMode() || R.mode === "bonus" || R.mode === "prove" ? false : R.mode === "cp" ? e.countable : e.countable !== false;
       const correct = ["ok", "accent", "retryok", "hint", "gist"].includes(outcome) && !((outcome === "accent" || outcome === "gist") && S.settings.strict);
-      if (R.mode !== "place") {
+      if (!quickMode()) {
         const r = record(e.id, outcome, { lv, countable });
         if (r.leveled) R.leveled.add(e.id);
       }
@@ -3614,7 +3914,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       gainXP(R.mode === "bonus" ? Math.ceil(xpg / 2) : xpg, R);
       updMeter();
       save();
-      if (R.mode === "place") { chat.dock.innerHTML = ""; chat.add(bubble({ f: "me", es: input || "🤷" })); chat.add(bubble({ f: "churro", en: correct ? pick(["got it ✅", "nice ✅", "yep ✅"]) : "all good — noted 📝" })); setTimeout(next, 450); return; }
+      if (quickMode()) { chat.dock.innerHTML = ""; chat.add(bubble({ f: "me", es: input || "🤷" })); chat.add(bubble({ f: "churro", en: correct ? pick(["got it ✅", "nice ✅", "yep ✅"]) : "all good — noted 📝" })); setTimeout(next, 450); return; }
       if (input && lv > 1) chat.add(bubble({ f: "me", es: input }));
       const ans = answerText(it);
       let html, ok = correct;
@@ -3642,7 +3942,8 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       else if (outcome === "hint") html = "✅ Nice. Hints are smart — this one comes back tomorrow so you can nail it solo.";
       else {
         const reasons = why(it, res);
-        html = (outcome === "idk" ? "No stress — here it is:" : "Not quite.") + ` <div class="correct"><span lang="es">✔ ${esc(ans)}</span></div>`
+        html = it.t === "qa" ? (outcome === "idk" ? "No stress — one way to answer:" : "Hmm, I couldn't tell that was an answer. One way to say it:") + ` <div class="correct"><span lang="es">💬 ${esc(ans)}</span></div><div class="small">Tip: reuse words from the question — ${esc(fill(it.q))}</div>`
+          : (outcome === "idk" ? "No stress — here it is:" : "Not quite.") + ` <div class="correct"><span lang="es">✔ ${esc(ans)}</span></div>`
           + (it.t === "c" ? `<div class="full" lang="es">${esc(fullSentence(it))}</div>` : "")
           + (reasons.length ? `<div class="why">${reasons.map(x => "• " + x).join("<br>")}</div>` : "")
           + (strict() ? "" : `<div class="small">It'll come back in a minute.</div>`);
@@ -3655,7 +3956,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       if (R.wrongRun === 2 && R.mode === "normal") extra = pick(["this stuff is spicy 🌶️ — totally normal to miss it. hit 📒 Explain if the rule feels fuzzy. next few will have more help.", "two in a row is just your brain stretching 🧠 I'll add some help to the next ones.", "no pressure fr. the misses come back soon, that's how they stick."]);
       if (R.rightRun > 0 && R.rightRun % 6 === 0) extra = pick(["ok you're cooking 🔥", "lowkey impressive ngl", `${R.rightRun} in a row 😤`, "the brain is braining ✨", "Valeria would be proud. probably. 😂"]);
       const tipInfo = maybeTip(R, it, input, res, outcome, correct);
-      feedback({ html, ok, audio: it.t === "c" ? fullSentence(it) : (it.t === "nl" ? fill(it.canonRaw) : ans), retype: !correct && R.mode === "normal" && lv > 1 && !tipInfo ? it : null, extra: tipInfo ? null : extra }, () => tipInfo ? miniLesson(tipInfo, R, () => next()) : next());
+      feedback({ html, ok, audio: it.t === "c" ? fullSentence(it) : (it.t === "nl" ? fill(it.canonRaw) : ans), retype: !correct && R.mode === "normal" && lv > 1 && !tipInfo && it.t !== "qa" ? it : null, extra: tipInfo ? null : extra }, () => tipInfo ? miniLesson(tipInfo, R, () => next()) : next());
     }
 
     function feedback(f, cont) {
@@ -3682,7 +3983,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       tick();
       const T = today();
       if (R.mode !== "place" && R.n > 0) {
-        const d = S.daily[T] || (S.daily[T] = { n: 0, c: 0, ms: 0 }); d.ms += R.active;
+        S.daily[T] = S.daily[T] || { n: 0, c: 0, ms: 0 };
         S.sinceBackup = (S.sinceBackup || 0) + 1;
         S.sessions.push({ day: T, t: Date.now(), ms: R.active, n: R.n, c: R.correct, mode: R.mode, u: R.unit, newN: R.newIds.size });
         if (S.sessions.length > 300) S.sessions = S.sessions.slice(-300);
@@ -3857,7 +4158,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     return pick(c);
   }
   function maybeTip(R, it, input, res, outcome, correct) {
-    if (R.mode === "cp" || R.mode === "prove" || R.mode === "place") return null;
+    if (R.mode === "cp" || R.mode === "prove" || R.mode === "place" || R.mode === "express") return null;
     const flagged = outcome === "accent" && res && (res.r === "typo" || (res.words || []).length || (res.punct || []).length);
     if (correct && !flagged) return null;
     const t = classify(it, input, res);
@@ -4043,8 +4344,9 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   /* ---------------- session summary ---------------- */
   function sessionSummary(res) {
     let streakMsg = "", foto = null;
+    streakMsg = updateStreak();
+    if (!streakMsg && !daily10() && S.streak.last !== today()) { const left = Math.max(1, Math.ceil((10 * 60000 - todayMs()) / 60000)); streakMsg = `⏱️ ${left} more minute${left > 1 ? "s" : ""} today keeps your 🔥 streak going`; }
     if (res.n >= 5) {
-      streakMsg = updateStreak();
       const pool = FOTOS.filter(f => f.u <= S.ch.unlocked && !S.fotos.includes(FOTOS.indexOf(f)));
       if (res.n >= 8 && pool.length && (Math.random() < 0.7 || res.mode === "normal" && res.newN > 0)) { foto = pick(pool); S.fotos.push(FOTOS.indexOf(foto)); }
     }
@@ -4072,6 +4374,8 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       nextTxt ? h("p", { class: "next-up" }, nextTxt) : null,
       backupDue() ? h("div", { class: "card backup-nudge" }, h("div", { class: "msg them" }, avatar(CHARS.churro, "normal"), h("div", { class: "bub" }, "real quick: back up your progress 💾 tap the button, then paste the code in a text to Dad. if your phone ever acts up, nothing is lost.")),
         h("button", { class: "btn primary", onclick: e => { copyBackup(null).then(() => { e.target.textContent = "✅ Copied — paste it in a text"; }); } }, "📤 Copy backup code")) : null,
+      !daily10() ? h("button", { class: "btn big plus-one", onclick: () => startPlay(35, 0, true) }, `🎯 Finish your Daily 10 · ${Math.max(1, Math.ceil((600000 - todayMs()) / 60000))} min left`)
+        : ["normal", "bonus", "speed", "review", "charts"].includes(res.mode) && res.n >= 5 ? h("button", { class: "btn big plus-one", onclick: () => startPlay(10, 3) }, "➕ +1 round · 3 min") : null,
       h("button", { class: "btn primary big", onclick: home, autofocus: true }, "Back to the map 🗺️")));
   }
 
