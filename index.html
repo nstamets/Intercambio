@@ -397,6 +397,31 @@ select{border:2px solid var(--line);border-radius:12px;padding:8px 10px;backgrou
 .tip-btns{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tip-dots{display:flex;gap:5px;justify-content:center;flex:1}.tip-dots i{width:7px;height:7px;border-radius:50%;background:var(--track)}.tip-dots i.on{background:var(--pink);width:18px;border-radius:99px}
 .truco{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}.truco p{margin:2px 0 0;font-size:.9rem}.tr-ic{flex:none}
+.fc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.fc-lead{font-weight:800;text-align:center;margin:2px 0 8px}
+.fc{display:block;width:100%;min-height:210px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 14px;box-shadow:0 6px 18px rgba(0,0,0,.06);cursor:pointer;animation:pop .3s both;text-align:center}
+.fc.flipped{border-color:var(--teal);background:#f3fbf9;animation:flip .35s both}
+@keyframes flip{from{transform:rotateY(80deg);opacity:.3}to{transform:none;opacity:1}}
+.fc-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:170px}
+.fc-emoji{font-size:2.6rem}.fc-es{font-size:1.5rem;font-weight:800;color:var(--ink)}.fc-en{color:var(--muted);font-size:1.05rem}.fc-en.big{font-size:1.4rem;font-weight:800;color:var(--ink)}
+.fc-note{font-size:.85rem;color:var(--muted);max-width:30ch}
+.fc-btns .btn{min-width:42%}
+.toggle-row{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:.95rem}
+.tag.tag-win{color:var(--teal)}.tag.tag-cb{color:#b25b00}
+.psst{font-size:.88rem;color:var(--muted);margin-top:4px}
+.cb-win{display:inline-block;color:#b25b00;animation:pop .4s both}
+.lp-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0}
+.lp-fig{margin:0;text-align:center;width:150px}
+.lp-fig figcaption b{display:block;font-size:.92rem}.lp-fig figcaption small{color:var(--muted);font-size:.78rem}
+.lp{position:relative;width:150px;height:110px;background:#fff8ec;border-radius:14px;overflow:hidden;margin:0 auto}
+.lp i{position:absolute;display:block}
+.lp-floor{left:0;right:0;bottom:0;height:8px;background:#ead9bf}
+.lp-top{left:30px;top:54px;width:90px;height:9px;background:#8d5a2b;border-radius:3px;z-index:2}
+.lp-leg{top:62px;width:6px;height:40px;background:#a26a35;z-index:2}
+.lp-box{top:56px;width:60px;height:46px;background:#c98d4b;border-radius:5px;z-index:2;box-shadow:inset 0 6px 0 rgba(0,0,0,.12)}
+.lp-box.see{background:rgba(201,141,75,.55);border:2px solid #a26a35}
+.lp-ch{position:absolute;width:42px;height:42px;transform-origin:center bottom}
+.lp-ch svg{width:42px;height:42px}
 .choice-card.locked{opacity:.55;border-style:dashed;cursor:default}
 .choice-card.primary-card{border:2px solid var(--marigold);background:var(--mari-soft)}
 .daily-head{display:flex;align-items:center;gap:12px;margin:0 0 6px}
@@ -779,6 +804,7 @@ V(5, "on top of", ["encima de", "sobre"], "⬆️");
 V(5, "under", "debajo de", "⬇️");
 V(5, "in front of", ["delante de", "enfrente de"], "🔜");
 V(5, "behind", "detrás de", "🔙");
+V(5, "inside (of)", "dentro de", "📦");
 V(5, "at home", "en casa", "🏠");
 V(5, "the park", "el parque", "🌳", { art: 1 });
 V(5, "the mall", "el centro comercial", "🛍️", { art: 1 });
@@ -2520,7 +2546,7 @@ function record(id, outcome, ctx) {
       }
     } else if (lv === 3 && !correct) {
       if (s.lastBox !== T) s.hist.push(0);
-      s.box = Math.max(0, Math.floor(s.box / 2)); s.lastBox = T; s.lapses++; delete s.known;
+      s.box = Math.max(0, Math.floor(s.box / 2)); s.lastBox = T; s.lapses++; delete s.known; s.cb = 1;
       s.due = T + 1;
     } else {
       if (s.due <= T) s.due = T + 1;
@@ -2531,7 +2557,10 @@ function record(id, outcome, ctx) {
   S.recent.push(correct ? 1 : 0); if (S.recent.length > 40) S.recent = S.recent.slice(-40);
   const d = S.daily[T] || (S.daily[T] = { n: 0, c: 0, ms: 0 });
   d.n++; if (correct) d.c++;
-  return { leveled: s.box > before.box || s.lv > before.lv, correct };
+  // comeback: right after having missed it before
+  let comeback = false;
+  if (correct && s.cb) { delete s.cb; comeback = outcome !== "hint"; } else if (!correct) s.cb = 1;
+  return { leveled: s.box > before.box || s.lv > before.lv, correct, comeback };
 }
 function introduce(id, lv) {
   const s = st(id); const T = today();
@@ -2615,7 +2644,7 @@ function buildSession(len) {
   const groups = tf ? nextNewItems(Math.min(budget, 16), s2U) : nextNewItems(budget, allU);
   const probeGroups = tf && budget > 0 ? nextNewItems(groups.length ? 12 : Math.min(Math.round(budget * 2.5) + 4, 36), s1U) : [];
   const probes = probeGroups.map(g => g.length > 1 ? { id: g[0], kind: "table", ids: g, lv: 3, countable: true, probe: true } : { id: g[0], kind: "task", lv: 3, countable: true, probe: true });
-  const newTaskCount = groups.reduce((a, g) => a + (g.length > 1 ? 3 : 2), 0) + probes.length;
+  const newTaskCount = groups.reduce((a, g) => a + 3, 0) + probes.length;
   const reviewCount = Math.max(Math.min(due.length, 4), len - newTaskCount);
   let reviews = [], slots = 0, seenVerb = {};
   for (const id of due) {
@@ -2627,7 +2656,7 @@ function buildSession(len) {
   }
   // room left? practice phrases met earlier that aren't solid yet (typed + no help gives chapter credit)
   {
-    const planned = reviews.length + groups.reduce((x, g) => x + (g.length > 1 ? 3 : 2), 0);
+    const planned = reviews.length + groups.reduce((x, g) => x + 3, 0);
     const extra = Object.keys(S.items).filter(id => ITEM[id] && !isDerived(id) && introduced(id) && !isDue(id) && peek(id).intro !== T && !peek(id).solid && peek(id).box < 1 && !reviews.includes(id));
     var extraIds = shuffle(extra).slice(0, Math.max(0, len - planned));
     reviews = reviews.concat(extraIds);
@@ -2645,23 +2674,23 @@ function buildSession(len) {
   const task = (id, lv) => ({ id, kind: "task", lv: lv || null, countable: isDue(id) || !peek(id) || peek(id).intro === T });
   const q = [];
   // warm up with something she knows
-  const warmIdx = reviews.findIndex(id => peek(id).box >= 2);
-  if (warmIdx > 0) reviews.unshift(reviews.splice(warmIdx, 1)[0]);
+  // start on two wins: things she already knows
+  for (let k = 0; k < 2; k++) { const wi = reviews.findIndex((id, i) => i >= k && peek(id).box >= 2 && status(id) !== "shaky"); if (wi > k) reviews.splice(k, 0, reviews.splice(wi, 1)[0]); }
   reviews.splice(0, 2).forEach(id => q.push(task(id)));
   const second = [], carry = [];
   for (let i = 0; i < groups.length; i += 3) {
     const batch = groups.slice(i, i + 3);
-    batch.forEach(g => q.push({ id: g[0], kind: "intro", group: g }));
-    // quiz in a DIFFERENT order than taught, never starting with the item just shown,
-    // with other questions in between so answers come from memory, not from the screen
-    let checks = shuffle(batch.flatMap(g => g.length > 1 ? shuffle(g).slice(0, 2) : g));
-    const last = batch[batch.length - 1];
-    let guard = 0;
-    while (checks.length > 1 && last.includes(checks[0]) && guard++ < 5) checks.push(checks.shift());
-    // fillers between checks: reviews first, else the previous batch's second-round checks
+    // small batches with expanding repetition: teach one → something else → pick it (MC) → teach the next →
+    // build the previous one (word bank) → … so each new word comes back 3 times, a little harder each time
     const filler = () => reviews.length ? task(reviews.shift()) : carry.length ? carry.shift() : null;
-    let f = filler(); if (f) q.push(f);
-    checks.forEach(id => { q.push({ id, kind: "task", lv: 1, countable: true }); const f2 = filler(); if (f2) q.push(f2); });
+    const pickIds = g => g.length > 1 ? shuffle(g).slice(0, 2) : g;
+    batch.forEach((g, j) => {
+      q.push({ id: g[0], kind: "intro", group: g });
+      const f = filler(); if (f) q.push(f);
+      if (j > 0 && batch[j - 1].length === 1) q.push({ id: batch[j - 1][0], kind: "task", lv: 2, countable: true });
+      pickIds(g).forEach(id => q.push({ id, kind: "task", lv: 1, countable: true }));
+    });
+    { const lastG = batch[batch.length - 1]; const f = filler(); if (f) q.push(f); if (lastG.length === 1) q.push({ id: lastG[0], kind: "task", lv: 2, countable: true }); }
     const nextSecond = batch.flatMap(g => g.length > 1 ? [{ id: g[0], kind: "table", ids: shuffle(g).slice(0, 3), lv: 3, second: true, countable: true }] : g.map(id => ({ id, kind: "task", lv: 3, second: true, countable: true })));
     if (!reviews.length) carry.push(...nextSecond);
     else second.push(...nextSecond);
@@ -2937,7 +2966,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   }
   function migrate(o) { const f = freshState(); for (const k in f) if (!(k in o)) o[k] = f[k]; for (const k in f.settings) if (!(k in o.settings)) o.settings[k] = f.settings[k]; return o; }
 
-  const APP_VERSION = "2.9 (Nov 29)";
+  const APP_VERSION = "3.0 (Dec 3)";
   /* ---------------- backups (code text; works anywhere copy/paste works) ---------------- */
   const b64 = bytes => { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s); };
   const unb64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
@@ -3273,6 +3302,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       const us = unitStats(u), P = PUZZLES[u], B = BOSSES[u];
       tasks = h("div", { class: "loc-tasks" },
         row("📚", "Practice", S.ch.complete[u] ? "Done — reviews keep coming automatically" : `${us.learned}/${us.total} learned (boss at ${pct(GATE_FRAC)})`, u === S.ch.unlocked && !S.ch.complete[u] ? h("button", { class: "btn small-btn", onclick: go(sessionSheet) }, "Play") : null),
+        row("📇", "Flashcards", "Flip through this chapter's words — no score", h("button", { class: "btn small-btn", onclick: go(() => flashSheet(u)) }, "Cards")),
         us.introduced >= 5 ? row("🔁", "Review this stop", `Just this chapter's words & phrases · ${us.mastered}/${us.total} mastered`, h("button", { class: "btn small-btn", onclick: go(() => reviewSheet(u)) }, "Review")) : null,
         P ? row("🧩", `Ana's puzzle: ${P.title}`, S.puzzles[u] ? "Solved ✓" : puzzleReady(u) ? "Ready!" : `Unlocks at ${pct(P.unlockAt)} learned`, puzzleReady(u) ? h("button", { class: "btn small-btn primary", onclick: go(() => runPuzzle(u)) }, "Solve") : null)
           : row("🧩", "Ana's puzzle", "Coming in the full version"),
@@ -3384,6 +3414,11 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     if (u >= 2 && !S.locIntro[u] && locOf(u)) { await new Promise(res => INTRO.play($("#phone"), { kind: "loc", loc: locOf(u), speak, onDone: res })); S.locIntro[u] = 1; save(); }
     if (!S.ch.scenes[u]) { await playScene(u); }
     const plan = buildSession(len);
+    // Daily 10 opens with a short flashcard warm-up of the newest words (the 10-minute clock starts after it)
+    if (daily && S.warmDay !== today()) {
+      const cards = warmCards(plan);
+      if (cards.length) { S.warmDay = today(); save(); await new Promise(res => flashDeck(cards, { title: "🔥 Warm-up", lead: "First, a quick warm-up", maxAgain: 1, endTitle: "Warmed up ✨", endBtn: "Now let's play ⏱️", done: () => res() })); }
+    }
     runSession({ queue: plan.queue, mode: plan.bonus ? "bonus" : "normal", unit: u, mins, len, daily: !!daily, title: daily ? "🎯 Daily 10" : plan.bonus ? "Bonus round" : `Cap. ${u} · ${UNITS[u - 1].ch}`, onDone: sessionSummary });
   }
 
@@ -3578,7 +3613,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   function runSession(cfg) {
     const before = cfg.unit ? unitStats(cfg.unit) : null;
     const R = { q: cfg.queue.slice(), i: 0, n: 0, correct: 0, mode: cfg.mode, unit: cfg.unit, start: Date.now(), last: Date.now(), active: 0,
-      wrongRun: 0, rightRun: 0, requeue: {}, newIds: new Set(), leveled: new Set(), missed: [], mins: cfg.mins || 0, ended: false, xp: 0, levelUps: [], results: [], tamal: false, wasD10: daily10() };
+      wrongRun: 0, rightRun: 0, requeue: {}, newIds: new Set(), leveled: new Set(), missed: [], mins: cfg.mins || 0, ended: false, xp: 0, levelUps: [], results: [], tamal: false, wasD10: daily10(), ease: 0, win: [], comebacks: 0, braves: 0, lapDone: false };
     const quickMode = () => R.mode === "place" || R.mode === "express";
     const strict = () => R.mode === "cp" || quickMode() || R.mode === "prove";
     const taskTotal = () => R.q.filter(x => x.kind !== "intro").length;
@@ -3628,7 +3663,12 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
         const more = buildSession(Math.max(10, (cfg.len || 35) - R.n));
         if (!more.bonus && more.queue.length) { R.q.push(...more.queue); chat.add(bubble({ f: "churro", en: pick(["you're on a roll. here's more 👀", "still going? respect. new stuff incoming 🐾", "ok overachiever. more phrases, coming up ✨"]) })); }
       }
-      if (R.i >= R.q.length || shouldStop()) return finish(false);
+      if (R.i >= R.q.length || shouldStop()) {
+        // always end on a win: if the last answer was a miss, one easy victory lap
+        const lastR = R.results[R.results.length - 1];
+        if (!R.lapDone && lastR && !lastR.ok && !strict() && !quickMode() && R.mode !== "speed") { R.lapDone = true; const w = quickWin(); if (w) { R.q.splice(R.i, 0, Object.assign(w, { lap: true })); chat.add(bubble({ f: "churro", en: "one more — an easy one to finish strong 🏁" })); } else return finish(false); }
+        else return finish(false);
+      }
       const e = R.q[R.i++];
       if (e.kind === "intro") return showIntro(e);
       if (e.kind === "table") return showTable(e);
@@ -3673,7 +3713,8 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       let lv = e.lv || s.lv || 1;
       if (e.second && s.lv < 2) lv = 2;                         // missed the first check → word bank / letters instead of free typing
       if (strict() || e.probe || ITEM[e.id].t === "qa") return 3;
-      if (lv === 3 && R.wrongRun >= 2) lv = 2;                     // frustration guard: add support
+      if (R.ease > 0 && lv > 1) lv--;                               // comfort zone: a little more support for a few questions
+      else if (lv === 3 && R.wrongRun >= 2) lv = 2;                // frustration guard: add support
       if (lv === 3 && rolling() < 0.65 && s.box < 2) lv = 2;
       return Math.max(1, Math.min(3, lv));
     }
@@ -3708,8 +3749,9 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       let opts;
       if (it.t === "nl") opts = shuffle(wrong).slice(0, 3);
       else if (it.t === "j") opts = [...nearMisses(r, { n: 1 }).filter(x => !wrong.includes(x)), ...shuffle(wrong)].slice(0, 3);
-      else if (it.d) opts = [...shuffle(wrong).slice(0, 2), ...nearMisses(r, { n: 1 })];
-      else { const nm = nearMisses(r, { listen: it.t === "l", n: 2 }); opts = [...nm, ...shuffle(wrong)].slice(0, 3); }
+      else if (it.d) opts = [...shuffle(wrong).slice(0, 2), ...(R && R.ease > 0 ? [] : nearMisses(r, { n: 1 }))];
+      else if (R && (R.ease > 0 || R.wrongRun > 0)) opts = shuffle(wrong).slice(0, 3);       // comfort zone: plain options
+      else { const nm = nearMisses(r, { listen: it.t === "l", n: R && R.rightRun >= 3 ? 2 : 1 }); opts = [...nm, ...shuffle(wrong)].slice(0, 3); }
       opts = [...new Set(opts.filter(o => o !== r))].slice(0, 3);
       if (opts.length < 3) opts = [...new Set([...opts, ...shuffle(wrong)])].filter(o => o !== r).slice(0, 3);
       return shuffle([r, ...opts]).map(o => ({ text: o, right: o === r }));
@@ -3737,6 +3779,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       }
       else card = h("div", { class: "card task" }, h("div", { class: "tag" }, e.probe ? "Spanish 1 review · remember this?" : it.q || P.sp ? "Your turn" : "Say it in Spanish"), h("div", { class: "ask" }, P.ask));
       if (e.probe && card.querySelector(".tag")) card.querySelector(".tag").textContent = "Spanish 1 review · remember this?";
+      if ((e.easy || e.comeback) && card.querySelector(".tag")) { const tg = card.querySelector(".tag"); tg.textContent = e.easy ? "Quick win ✨" : "🔁 Comeback card"; tg.classList.add(e.easy ? "tag-win" : "tag-cb"); }
       const c = R.mode === "cp" ? CHARS["boss" + R.unit] : P.sp ? CHARS[P.sp] : CHARS[it.t === "l" || it.t === "nl" ? (it.u >= 3 ? "mateo" : "vale") : (P.cloze ? "profe" : P.conj ? "churro" : it.q ? speakerFor(it) : "lucia")];
       chat.add(h("div", { class: "msg them" }, avatar(c), h("div", { class: "col" }, h("div", { class: "who" }, c.name), card)));
       chat.dock.innerHTML = "";
@@ -3876,7 +3919,20 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       R.requeue[id] = (R.requeue[id] || 0) + 1;
       if (R.requeue[id] > 2 || strict()) return;
       const pos = Math.min(R.q.length, R.i + 3 + Math.floor(Math.random() * 2));
-      R.q.splice(pos, 0, { id, kind: "task", lv: Math.max(1, lv), countable: true });
+      R.q.splice(pos, 0, { id, kind: "task", lv: Math.max(1, lv), countable: true, comeback: true });
+    }
+    function quickWin() {
+      const recent = new Set(R.results.slice(-8).map(r => r.id).concat(R.q.slice(R.i, R.i + 4).map(x => x.id)));
+      const pool = Object.keys(S.items).filter(id => ITEM[id] && !ITEM[id].rx && ITEM[id].t !== "j" && introduced(id) && st(id).box >= 2 && status(id) !== "shaky" && !recent.has(id));
+      return pool.length ? { id: pick(pool), kind: "task", lv: 1, countable: false, easy: true } : null;
+    }
+    // comfort zone: aim for ~85% right. after a rough patch: easier formats + a quick win
+    function comfort(correct) {
+      R.win.push(correct ? 1 : 0); if (R.win.length > 6) R.win.shift();
+      if (strict() || quickMode() || R.mode === "speed") return;
+      if (R.ease > 0) R.ease--;
+      const rough = !correct && (R.wrongRun >= 2 || (R.win.length >= 5 && acc(R.win) < 0.7));
+      if (rough && R.ease === 0) { R.ease = 3; const w = quickWin(); if (w) R.q.splice(R.i, 0, w); }
     }
     function bumpRuns(ok) { if (ok) { R.rightRun++; R.wrongRun = 0; } else { R.wrongRun++; R.rightRun = 0; } }
     const PRAISE = ["¡Eso! ✅", "¡Perfecto! ✨", "¡Muy bien! 🙌", "Correcto ✅", "¡Exacto! 🎯", "¡Bien hecho! 💪", "¡Qué bien! ✅"];
@@ -3903,14 +3959,18 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       if (e.probe) { const hit = ["ok", "accent", "retryok", "hint", "gist"].includes(outcome); logProbe(hit); if (!hit) return probeMiss(e, it, input); }
       const countable = quickMode() || R.mode === "bonus" || R.mode === "prove" ? false : R.mode === "cp" ? e.countable : e.countable !== false;
       const correct = ["ok", "accent", "retryok", "hint", "gist"].includes(outcome) && !((outcome === "accent" || outcome === "gist") && S.settings.strict);
+      let comeback = false;
       if (!quickMode()) {
         const r = record(e.id, outcome, { lv, countable });
         if (r.leveled) R.leveled.add(e.id);
+        if (r.comeback && R.mode !== "bonus") { comeback = true; R.comebacks++; }
       }
       R.n++; if (correct) R.correct++; else R.missed.push(e.id);
       R.results.push({ id: e.id, ok: correct && outcome !== "hint" });
-      bumpRuns(correct);
-      const xpg = outcome === "gist" ? 5 : outcome === "ok" ? (lv === 3 ? XP.unaided : XP.scaffold) : outcome === "accent" ? (lv === 3 && !S.settings.strict ? XP.accent : XP.scaffold) : (outcome === "hint" || outcome === "retryok") ? XP.helped : XP.effort;
+      bumpRuns(correct); if (!e.easy) comfort(correct);
+      const brave = !correct && outcome !== "idk" && lv === 3 && !!input;
+      if (brave) R.braves++;
+      const xpg = (comeback ? 5 : 0) + (brave ? 2 : 0) + (outcome === "gist" ? 5 : outcome === "ok" ? (lv === 3 ? XP.unaided : XP.scaffold) : outcome === "accent" ? (lv === 3 && !S.settings.strict ? XP.accent : XP.scaffold) : (outcome === "hint" || outcome === "retryok") ? XP.helped : brave ? 0 : XP.effort);
       gainXP(R.mode === "bonus" ? Math.ceil(xpg / 2) : xpg, R);
       updMeter();
       save();
@@ -3936,24 +3996,27 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
         if (res.r === "typo") parts.push(`spelling → <b lang="es">${esc((res.words || []).join(", "))}</b>`);
         if (res.punct && res.punct.length) parts.push(`punctuation → Spanish ${res.punct.some(p => p === "¿" || p === "?") ? "questions" : "exclamations"} need <b>${res.punct.some(p => p === "¿" || p === "?") ? "¿ … ?" : "¡ … !"}</b> (tap ¿ ¡ in the accent bar)`);
         if (!parts.length) parts.push(`<b lang="es">${esc(ans)}</b>`);
-        html = (S.settings.strict ? "Check this ❗ " : "Counted ✅ — but check the ") + parts.join(" and ") + `<div class="correct"><span lang="es">✔ ${esc(ans)}</span></div><div class="small">Teachers usually take points off for these.</div>`;
+        html = S.settings.strict ? "Check this ❗ " + parts.join(" and ") + `<div class="correct"><span lang="es">✔ ${esc(ans)}</span></div><div class="small">Teachers usually take points off for these.</div>`
+          : `${praise()} <div class="psst">psst — ${parts.join(" · ")}</div>`;
       }
       else if (outcome === "retryok") html = "✅ Got it on the second try. It'll come back tomorrow to make sure.";
       else if (outcome === "hint") html = "✅ Nice. Hints are smart — this one comes back tomorrow so you can nail it solo.";
       else {
         const reasons = why(it, res);
         html = it.t === "qa" ? (outcome === "idk" ? "No stress — one way to answer:" : "Hmm, I couldn't tell that was an answer. One way to say it:") + ` <div class="correct"><span lang="es">💬 ${esc(ans)}</span></div><div class="small">Tip: reuse words from the question — ${esc(fill(it.q))}</div>`
-          : (outcome === "idk" ? "No stress — here it is:" : "Not quite.") + ` <div class="correct"><span lang="es">✔ ${esc(ans)}</span></div>`
+          : (outcome === "idk" ? "No stress — here it is:" : brave ? pick(["Brave try 💪 Here's the right version:", "Good attempt — so close to clicking. Here it is:", "Not this time — and that's how it sticks. Here it is:"]) : "Not quite.") + ` <div class="correct"><span lang="es">✔ ${esc(ans)}</span></div>`
           + (it.t === "c" ? `<div class="full" lang="es">${esc(fullSentence(it))}</div>` : "")
           + (reasons.length ? `<div class="why">${reasons.map(x => "• " + x).join("<br>")}</div>` : "")
-          + (strict() ? "" : `<div class="small">It'll come back in a minute.</div>`);
+          + (strict() ? "" : `<div class="small">🔁 It'll come back as a comeback card in a minute.</div>`);
         if (!strict()) requeue(e.id, lv - 1);
       }
       if ((it.t === "l" || it.t === "nl") && lv > 1) html += `<div class="small">Meaning: ${esc(fill(it.en))}</div>`;
+      if (comeback && correct) html = `<b class="cb-win">🔁 Comeback! 💪</b> ` + html;
       html += ` <span class="xp-chip">+${R.mode === "bonus" ? Math.ceil(xpg / 2) : xpg} XP</span>`;
       // encouragement + frustration guard
       let extra = null;
-      if (R.wrongRun === 2 && R.mode === "normal") extra = pick(["this stuff is spicy 🌶️ — totally normal to miss it. hit 📒 Explain if the rule feels fuzzy. next few will have more help.", "two in a row is just your brain stretching 🧠 I'll add some help to the next ones.", "no pressure fr. the misses come back soon, that's how they stick."]);
+      if (!correct && R.missed.length === 1 && !strict()) extra = pick(["mistakes are literally how your brain builds the path 🧠 this one's coming back — you'll get it.", "real talk: missing it now makes it stick better later. science says so 🧪", "first miss of the day. totally normal. even Valeria mixes these up 🙃"]);
+      if (R.wrongRun === 2 && !strict()) extra = pick(["this stuff is spicy 🌶️ — totally normal to miss it. next few have more help + a quick win 💪", "two in a row is just your brain stretching 🧠 I'm adding some help.", "no pressure fr. the misses come back soon as comeback cards — that's how they stick."]);
       if (R.rightRun > 0 && R.rightRun % 6 === 0) extra = pick(["ok you're cooking 🔥", "lowkey impressive ngl", `${R.rightRun} in a row 😤`, "the brain is braining ✨", "Valeria would be proud. probably. 😂"]);
       const tipInfo = maybeTip(R, it, input, res, outcome, correct);
       feedback({ html, ok, audio: it.t === "c" ? fullSentence(it) : (it.t === "nl" ? fill(it.canonRaw) : ans), retype: !correct && R.mode === "normal" && lv > 1 && !tipInfo && it.t !== "qa" ? it : null, extra: tipInfo ? null : extra }, () => tipInfo ? miniLesson(tipInfo, R, () => next()) : next());
@@ -3990,7 +4053,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       }
       save();
       if (early && R.n === 0) return home();
-      cfg.onDone({ correct: R.correct, n: R.n, newN: R.newIds.size, leveled: R.leveled.size, missed: R.missed, early, mode: R.mode, ms: R.active, xp: R.xp, results: R.results, levelUps: R.levelUps, before, unit: cfg.unit });
+      cfg.onDone({ correct: R.correct, n: R.n, newN: R.newIds.size, leveled: R.leveled.size, missed: R.missed, early, mode: R.mode, ms: R.active, xp: R.xp, results: R.results, levelUps: R.levelUps, before, unit: cfg.unit, comebacks: R.comebacks, braves: R.braves });
     }
     (async () => {
       if (cfg.mode === "normal" || cfg.mode === "bonus") {
@@ -4228,7 +4291,31 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
      CLASES DE CHURRO — short lessons on the big patterns
      ================================================================ */
   const LESSON_XP = 30;
+  /* picture scenes for location words: Churro + a table or a box */
+  const LOCPOS = {
+    encima: { obj: "mesa", x: 54, y: 10 }, debajo: { obj: "mesa", x: 54, y: 62 }, lado: { obj: "mesa", x: 112, y: 58 },
+    delante: { obj: "caja", x: 50, y: 58, z: 3, sc: 1.12 }, detras: { obj: "caja", x: 72, y: 36, z: 0, sc: 0.8 }, dentro: { obj: "caja", x: 54, y: 46, z: 1, inside: 1 },
+    cerca: { obj: "caja", x: 100, y: 58, ox: 40 }, lejos: { obj: "caja", x: 120, y: 66, ox: 2, sc: 0.75 }
+  };
+  function locPic(pos, cap1, cap2) {
+    const P = LOCPOS[pos], ox = P.ox == null ? 45 : P.ox;
+    const obj = P.obj === "mesa"
+      ? [h("i", { class: "lp-top" }), h("i", { class: "lp-leg", style: "left:40px" }), h("i", { class: "lp-leg", style: "left:104px" })]
+      : [h("i", { class: "lp-box" + (P.inside ? " see" : ""), style: `left:${ox}px` })];
+    const ch = h("span", { class: "lp-ch", style: `left:${P.x}px;top:${P.y}px;z-index:${P.z == null ? 2 : P.z};transform:scale(${P.sc || 1})`, html: ART.svg("churro", { expr: "happy", outfit: S.outfit, size: 42 }) });
+    return h("figure", { class: "lp-fig" }, h("div", { class: "lp", "aria-hidden": "true" }, h("i", { class: "lp-floor" }), ...obj, ch), cap1 ? h("figcaption", null, h("b", { lang: "es" }, cap1), cap2 ? h("small", null, cap2) : null) : null);
+  }
   const LESSONS = {
+    donde: { e: "📦", title: "Where is Churro? Location words", es: "¿Dónde está Churro?", units: [5], cards: [
+      { h: "Location uses estar", pics: [["encima", "encima de la mesa", "on top of the table"], ["debajo", "debajo de la mesa", "under the table"], ["lado", "al lado de la mesa", "next to the table"]], note: "Where something is → estar: Churro está encima de la mesa." },
+      { h: "In front, behind, inside", pics: [["delante", "delante de la caja", "in front of the box"], ["detras", "detrás de la caja", "behind the box"], ["dentro", "dentro de la caja", "inside the box"]], note: "They all end in de: delante de, detrás de, dentro de." },
+      { h: "Near and far", pics: [["cerca", "cerca de la caja", "near the box"], ["lejos", "lejos de la caja", "far from the box"]], note: "de + el = del → Está al lado del perro. (de + la stays de la)" },
+      { h: "Put it together", frame: ["Churro", "está", "[encima de]", "la mesa"], ex: [["¿Dónde está Churro?", "Where is Churro?"], ["Está debajo de la mesa.", "He's under the table."], ["El gato está al lado del perro.", "The cat is next to the dog."]], note: "Question: ¿Dónde está…? Answer: Está + location word + the thing." }],
+      practice: [
+        { pic: "debajo", ask: "Where is Churro?", a: ["[Churro |]está debajo de la mesa", "debajo de la mesa"] },
+        { pic: "detras", ask: "Where is Churro?", a: ["[Churro |]está detrás de la caja", "detrás de la caja"] },
+        { pic: "encima", ask: "Where is Churro?", a: ["[Churro |]está [encima de|sobre] la mesa", "[encima de|sobre] la mesa"] },
+        { pic: "dentro", ask: "Where is Churro?", a: ["[Churro |]está [dentro de|en] la caja", "[dentro de|en] la caja"] }] },
     botas: { e: "👢", title: "Boot verbs & making plans", es: "Los verbos de bota", units: [7], cards: [
       { h: "Boot verbs change their stem", table: [["quiero", "I want (e→ie)"], ["quieres", "you want"], ["quiere", "he / she wants"], ["queremos", "we want — no change!"], ["quieren", "they want"]], note: "Draw a boot around yo, tú, él and ellos — those change. Nosotros sits outside the boot and keeps the normal stem." },
       { h: "Four kinds of boots", ex: [["quiero · empiezo · prefiero", "e → ie"], ["puedo · duermo · vuelvo", "o → ue"], ["pido", "e → i"], ["juego", "u → ue (only jugar)"]], note: "The endings are the normal -ar / -er / -ir endings. Only the vowel in the middle changes." },
@@ -4300,6 +4387,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       if (k < L.cards.length) {
         const c = L.cards[k];
         add(head(k === 0 ? "happy" : "normal", `🎓 Clase · ${L.e} ${L.es}`, c.h),
+          c.pics ? h("div", { class: "lp-row" }, c.pics.map(([p, a, b]) => locPic(p, a, b))) : null,
           c.frame ? frameEl(c.frame) : null,
           c.table ? h("table", { class: "tip-conj lesson-table" }, c.table.map(([a, b], i) => h("tr", { style: `animation-delay:${0.1 * i}s` }, h("td", { lang: "es" }, h("b", null, a)), h("td", null, b)))) : null,
           c.ex ? h("div", { class: "lesson-ex" }, c.ex.map(([es, en]) => h("div", { class: "lx" }, h("div", null, h("b", { lang: "es" }, es), h("small", null, en)), audioBtn(es)))) : null,
@@ -4321,7 +4409,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
           go.textContent = k === steps - 2 ? "Finish →" : "Next →"; go.focus();
         };
         go.onclick = check1; inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check1(); } });
-        add(head("wow", `🎓 Práctica ${k - L.cards.length + 1}/${L.practice.length}`, "Say it in Spanish:"), h("div", { class: "tip-q" }, `“${q.ask}”`), inp, accentBar(inp), fb, h("div", { class: "tip-btns" }, h("span"), dots(), go));
+        add(head("wow", `🎓 Práctica ${k - L.cards.length + 1}/${L.practice.length}`, q.pic ? "Answer in Spanish:" : "Say it in Spanish:"), q.pic ? h("div", { class: "lp-row" }, locPic(q.pic)) : null, h("div", { class: "tip-q" }, q.pic ? q.ask : `“${q.ask}”`), inp, accentBar(inp), fb, h("div", { class: "tip-btns" }, h("span"), dots(), go));
         setTimeout(() => inp.focus(), 60);
       } else {
         const first = !S.lessons[id]; S.lessons[id] = today(); if (first) gainXP(LESSON_XP); save();
@@ -4334,6 +4422,67 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     function close(finished) { wrap.remove(); done && done(finished === true); }
     wrap.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
     render();
+  }
+  /* ---------------- 📇 Flashcards: see it, hear it, flip it — no score ---------------- */
+  const cardOk = id => { const it = ITEM[id]; return !!(it && !it.base && !it.rx && ["v", "n", "s"].includes(it.t)); };
+  function warmCards(plan) {
+    const T = today();
+    const shakyFirst = (a, b) => (status(a) === "shaky" ? 0 : 1) - (status(b) === "shaky" ? 0 : 1) || st(b).intro - st(a).intro;
+    const recent = Object.keys(S.items).filter(id => cardOk(id) && st(id).intro >= T - 3 && !isMastered(id)).sort(shakyFirst).slice(0, 6);
+    const upcoming = (plan.queue || []).filter(x => x.kind === "intro" && x.group.length === 1 && cardOk(x.id)).map(x => x.id).slice(0, 4);
+    let ids = [...new Set([...recent, ...upcoming])];
+    if (ids.length < 3) ids = [...new Set([...ids, ...shuffle(Object.keys(S.items).filter(id => cardOk(id) && status(id) === "shaky"))])].slice(0, 6);
+    return shuffle(ids).slice(0, 10);
+  }
+  function flashDeck(ids, opts) {
+    opts = opts || {};
+    const q = ids.map(id => ({ id, again: 0 }));
+    const wrap = h("div", { class: "tip-sheet flash", role: "dialog", "aria-label": opts.title || "Flashcards" });
+    const card = h("div", { class: "tip-card" }); const add = (...xs) => card.append(...xs.filter(x => x != null && x !== false)); wrap.append(card); $("#phone").append(wrap);
+    let i = 0, flipped = false, got = 0, shown = 0;
+    const close = fin => { wrap.remove(); opts.done && opts.done(fin); };
+    const face = id => { const it = ITEM[id]; return { es: it.t === "v" ? fill(it.canonRaw) : canon(it), en: fill(it.en), e: it.e || (it.t === "n" ? String(it.num) : ""), note: it.note }; };
+    function render() {
+      card.innerHTML = "";
+      if (i >= q.length) {
+        add(h("div", { class: "center", html: ART.svg("churro", { expr: "happy", outfit: S.outfit, size: 100 }) }),
+          h("h2", { class: "center" }, opts.endTitle || "Deck done ✨"),
+          h("p", { class: "center lead" }, `${ids.length} card${ids.length > 1 ? "s" : ""} · ${got} “got it”`),
+          h("div", { class: "tip-btns" }, opts.endBtn ? h("span") : h("button", { class: "btn ghost", onclick: () => { i = 0; got = 0; q.forEach(x => x.again = 0); q.sort(() => Math.random() - 0.5); render(); } }, "🔁 Again"), h("button", { class: "btn primary", onclick: () => close(true) }, opts.endBtn || "Done")));
+        return;
+      }
+      const c = q[i], f = face(c.id), enFirst = !!opts.enFirst;
+      const front = enFirst ? h("div", { class: "fc-side" }, f.e ? h("div", { class: "fc-emoji", "aria-hidden": "true" }, f.e) : null, h("div", { class: "fc-en big" }, f.en))
+        : h("div", { class: "fc-side" }, f.e ? h("div", { class: "fc-emoji", "aria-hidden": "true" }, f.e) : null, h("div", { class: "fc-es", lang: "es" }, f.es));
+      const back = h("div", { class: "fc-side" }, f.e ? h("div", { class: "fc-emoji", "aria-hidden": "true" }, f.e) : null, h("div", { class: "fc-es", lang: "es" }, f.es), h("div", { class: "fc-en" }, f.en), f.note ? h("div", { class: "fc-note" }, "💡 " + f.note) : null);
+      const fc = h("button", { class: "fc" + (flipped ? " flipped" : ""), "aria-label": flipped ? "Card back" : "Tap to flip", onclick: () => { if (!flipped) { flipped = true; render(); } } }, flipped ? back : front);
+      add(
+        h("div", { class: "fc-top" }, h("span", { class: "tip-kicker" }, opts.title || "📇 Flashcards"), h("span", { class: "small" }, `${Math.min(i + 1, q.length)} / ${q.length}`), h("button", { class: "icon-btn", "aria-label": "Close", onclick: () => close(false) }, "✕")),
+        shown === 0 && opts.lead ? h("p", { class: "fc-lead" }, opts.lead) : null,
+        fc, hasTTS ? h("div", { class: "center" }, audioBtn(f.es), audioBtn(f.es, "Play slowly", 0.6)) : null,
+        flipped ? h("div", { class: "tip-btns fc-btns" },
+          h("button", { class: "btn", onclick: () => { if (c.again < (opts.maxAgain == null ? 3 : opts.maxAgain)) q.splice(Math.min(q.length, i + 3), 0, { id: c.id, again: c.again + 1 }); i++; shown++; flipped = false; render(); } }, "🔁 Again"),
+          h("button", { class: "btn primary", onclick: () => { got++; i++; shown++; flipped = false; render(); } }, "✅ Got it"))
+          : h("div", { class: "tip-btns fc-btns" }, h("span"), h("button", { class: "btn primary", onclick: () => { flipped = true; render(); } }, "Flip ↻")));
+      if ((!enFirst && !flipped || enFirst && flipped) && S.settings.autoplay) setTimeout(() => speak(f.es), 250);
+    }
+    render();
+  }
+  function flashSheet(u) {
+    const all = UNIT_BASE[u].filter(cardOk), met = all.filter(id => st(id).intro);
+    let pickMet = met.length >= 8, enFirst = false;
+    const body = h("div", { class: "len-pick" },
+      h("p", { class: "small" }, "Flip through the words and phrases — see them, hear them, say them out loud. No score, nothing to lose."),
+      h("button", { class: "choice-card", onclick: () => go(met.length >= 4 ? met : all) }, h("b", null, `📇 Words I've met · ${met.length || all.length}`), h("span", null, "Shaky ones show up more.")),
+      h("button", { class: "choice-card", onclick: () => go(all) }, h("b", null, `📚 Whole chapter · ${all.length}`), h("span", null, "Preview what's coming, too.")),
+      h("label", { class: "toggle-row" }, h("input", { type: "checkbox", onchange: ev => enFirst = ev.target.checked }), h("span", null, "Show English first (harder)")));
+    const go = ids => { closeM(); const sorted = ids.slice().sort((a, b) => (status(a) === "shaky" ? 0 : 1) - (status(b) === "shaky" ? 0 : 1) || Math.random() - 0.5).slice(0, 30); flashDeck(sorted, { title: `📇 ${UNITS[u - 1].ch}`, enFirst }); };
+    const closeM = modal(`Flashcards · Cap. ${u}`, body, [{ label: "Cancel" }]);
+  }
+  function flashSection() {
+    return h("details", { class: "note-unit flashes" }, h("summary", null, "📇 Flashcards"),
+      h("p", { class: "small" }, "Drill any chapter's words with flip cards. No score."),
+      UNITS.filter(x => x.id <= S.ch.unlocked).map(x => h("button", { class: "lesson-row", onclick: () => flashSheet(x.id) }, h("span", { class: "lr-e" }, x.emoji), h("span", { class: "lr-t" }, h("b", null, `Cap. ${x.id} · ${x.ch}`), h("small", null, x.topic)), h("span", { class: "small" }, "▶"))));
   }
   function lessonsSection() {
     return h("details", { class: "note-unit clases", open: true }, h("summary", null, `🎓 Clases de Churro (${Object.keys(S.lessons || {}).length}/${Object.keys(LESSONS).length})`),
@@ -4358,8 +4507,10 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     const chProg = !S.ch.complete[u] && res.mode !== "bonus" ? h("div", { class: "card ch-prog" },
       h("b", null, `📍 ${loc.short} progress`), progBar(us),
       h("div", { class: "small" }, b4 ? `Learned ${b4.learned} → ${us.learned} of ${us.total} (+${us.learned - b4.learned})` : `${us.learned}/${us.total} learned`)) : null;
-    const lines = [["Answers", res.n], ["Accuracy", res.n ? pct(acc) : "—"], ["New phrases", res.newN], ["XP earned", "+" + (res.xp || 0)]];
-    const closer = acc >= 0.85 ? "that was clean ✨ I'm telling everyone. (I'm a cat. I'm telling no one. but I'm proud.)" : acc >= 0.6 ? "solid. the ones you missed come back soon — that's literally how it sticks 🧠" : "honestly the hard sessions do the most for your brain. tomorrow will feel easier, promise 🫶";
+    // what she gained (accuracy stays in the parent view)
+    const stronger = (res.results || []).filter(r => r.ok).length;
+    const lines = [["Got right", stronger], ["New words", res.newN], ["Comebacks 🔁", res.comebacks || 0], ["XP earned", "+" + (res.xp || 0)]];
+    const closer = (res.comebacks || 0) >= 2 ? `${res.comebacks} comebacks — words you missed before and nailed today. that's real learning 💪` : acc >= 0.85 ? "that was clean ✨ I'm telling everyone. (I'm a cat. I'm telling no one. but I'm proud.)" : acc >= 0.6 ? "solid. the ones you missed come back soon — that's literally how it sticks 🧠" : "honestly the hard sessions do the most for your brain. tomorrow will feel easier, promise 🫶";
     const card = foto ? h("button", { class: "polaroid reveal", onclick: () => fotoModal(foto) }, h("div", { class: "pic", "aria-hidden": "true" }, foto.e), h("div", { class: "cap", lang: "es" }, foto.es), h("div", { class: "small" }, "New photo! Tap for the story")) : null;
     setScreen(h("div", { class: "summary" },
       h("div", { class: "picado", "aria-hidden": "true" }),
@@ -4451,6 +4602,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     const body = h("div", { class: "pad" },
       units.map(u => h("details", { class: "note-unit", open: u.id === S.ch.unlocked ? true : null }, h("summary", null, `${u.emoji} Cap. ${u.id} · ${u.topic}`), h("div", { class: "note-embed", html: NOTES[u.id] }))),
       lessonsSection(),
+      flashSection(),
       h("details", { class: "note-unit trucos", open: tipsList().length ? true : null }, h("summary", null, `🎓 Trucos de Churro (${tipsList().length})`),
         tipsList().length ? h("div", null, h("p", { class: "small" }, "Tips Churro gave you when something kept tripping you up. Great for a quick review before a quiz."),
           tipsList().map(([k, v]) => h("div", { class: "truco" }, h("div", { class: "tr-ic", html: profSvg("happy", 44) }), h("div", null, h("b", null, tipTitle(k)), h("p", null, tipRule(k)))))) : h("p", { class: "small" }, "None yet. When you miss the same kind of thing a couple of times, Profesor Churro pops in with a quick tip — and it lands here.")),
