@@ -426,6 +426,7 @@ select{border:2px solid var(--line);border-radius:12px;padding:8px 10px;backgrou
 .choice-card.primary-card{border:2px solid var(--marigold);background:var(--mari-soft)}
 .daily-head{display:flex;align-items:center;gap:12px;margin:0 0 6px}
 .daily-head .ring{flex:none}.daily-head small{display:block;color:var(--muted)}
+.pace-note{display:block;margin-top:4px;color:var(--teal);font-weight:700}
 .daily-ok{font-weight:800;color:var(--teal);margin:0 0 6px}
 .notif.express{background:#e6f6f4;border-color:#9fd9d1}
 .plus-one{margin-top:8px}
@@ -2629,9 +2630,11 @@ function buildSession(len) {
   const shakyFirst = id => status(id) === "shaky" ? 0 : 1;
   due = shuffle(due).sort((a, b) => shakyFirst(a) - shakyFirst(b) || peek(a).due - peek(b).due);
   let budget = r >= 0.92 ? 14 : r >= 0.85 ? 10 : r >= 0.75 ? 6 : 3;
-  const hm = honeymoon() ? 1.5 : 1;
+  // adaptive pace (replaces the 2-week welcome boost): new words speed up when she's doing well, ease off when not
+  const pm = paceInfo(r, due.length, len).mult;
+  const hm = pm >= 1.5 ? 1.5 : 1;
   if (due.length > len * 3 * hm) budget = 0; else if (due.length > len * 2 * hm) budget = Math.min(budget, 5);
-  budget = Math.round(budget * len / 18 * (honeymoon() && r >= 0.8 ? 2 : 1));
+  budget = Math.round(budget * len / 18 * pm);
   budget = Math.min(budget, S.recent.length < 8 ? 12 : 28);   // gentle very first session
   // keep pace with class: even with a review backlog, every session meets a few new things from the current chapter
   if (r >= 0.75 && S.recent.length >= 8 && nextNewItems(1, [S.ch.unlocked]).length) budget = Math.max(budget, len <= 20 ? 3 : 5);
@@ -2845,6 +2848,16 @@ function applyPlacement(u, score) {
 
 /* ---------- honeymoon, XP, levels, prove-it ---------- */
 const HONEYMOON_DAYS = 14;
+/* pace: "fast" 2× new words, "steady" normal, "auto" decides from accuracy + review pile */
+function paceInfo(r, dueN, len) {
+  const set = (S.settings && S.settings.pace) || "auto";
+  if (r == null) { r = S.recent.length ? acc(S.recent.slice(-20)) : 0.8; dueN = dueList().length; len = 35; }
+  if (set === "fast") return { mult: 2, key: "fast", label: "🚀 Fast" };
+  if (set === "steady") return { mult: 1, key: "steady", label: "🐢 Steady" };
+  if (r >= 0.85 && dueN <= len * 1.5) return { mult: 2, key: "fast", label: "🚀 Fast" };
+  if (r >= 0.7) return { mult: 1.5, key: "good", label: "🙂 Good" };
+  return { mult: 1, key: "steady", label: "🐢 Steady" };
+}
 function honeymoon() { return today() - (S.created || today()) < HONEYMOON_DAYS; }
 function freezeCap() { return (S.animals || []).includes("coyote") ? 4 : 3; }
 function xpFor(L) { return 80 * L * (L - 1); }             // L2=160, L4=960, L6=2400, L9=5760, L12=10560
@@ -2900,7 +2913,7 @@ function weekSessions() {
   return new Set(S.sessions.filter(s => s.day >= start && s.n >= 5).map(s => s.day + ":" + s.t)).size;
 }
 
-if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: () => S, setDay: d => DAY_OVERRIDE = d, today, expand, prepContent, ITEM, UNIT_BASE, DERIVED, check, norm, acceptList, why, hintRule, letterHint, freshState, st, record, introduce, status, isMastered, unitStats, chapterReady, cpAvailable, buildSession, buildCheckpoint, buildCharts, buildSpeed, buildUnitReview, isS1, buildPlacement, applyPlacement, updateStreak, readiness, nearMisses, daily10, todayMs, applyExpress, honeymoon, levelInfo, addXP, buildProveIt, applyProveIt, setS2: x => S = x, canon, fullSentence, nextNewItems, dueList };
+if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: () => S, setDay: d => DAY_OVERRIDE = d, today, expand, prepContent, ITEM, UNIT_BASE, DERIVED, check, norm, acceptList, why, hintRule, letterHint, freshState, st, record, introduce, status, isMastered, unitStats, chapterReady, cpAvailable, buildSession, buildCheckpoint, buildCharts, buildSpeed, buildUnitReview, isS1, buildPlacement, applyPlacement, updateStreak, readiness, nearMisses, daily10, todayMs, applyExpress, honeymoon, paceInfo, levelInfo, addXP, buildProveIt, applyProveIt, setS2: x => S = x, canon, fullSentence, nextNewItems, dueList };
 
 /* ============================================================
    INTERCAMBIO — UI layer
@@ -2966,7 +2979,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   }
   function migrate(o) { const f = freshState(); for (const k in f) if (!(k in o)) o[k] = f[k]; for (const k in f.settings) if (!(k in o.settings)) o.settings[k] = f.settings[k]; return o; }
 
-  const APP_VERSION = "3.0 (Dec 3)";
+  const APP_VERSION = "3.1 (Dec 3)";
   /* ---------------- backups (code text; works anywhere copy/paste works) ---------------- */
   const b64 = bytes => { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s); };
   const unb64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
@@ -3256,7 +3269,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
         h("div", { class: "hello-t" }, h("h1", { tabindex: "-1" }, `Hola, ${S.name}`), h("p", { lang: "es" }, spanishDate())),
         h("button", { class: "lvl", onclick: amigosScreen, "aria-label": `Level ${L.lvl}, ${L.into} of ${L.need} XP` }, h("b", null, "Nv. " + L.lvl), h("div", { class: "xpbar" }, h("i", { style: `width:${Math.round(L.into / L.need * 100)}%` })), h("small", null, `${L.into}/${L.need} XP`))),
       !canStore ? h("div", { class: "warn" }, "⚠️ This browser isn't saving progress. Use Ajustes → Backup code to keep it.") : null,
-      honeymoon() ? h("div", { class: "honey" }, "🌟 Welcome boost: double new phrases + faster unlocks for your first 2 weeks") : null,
+      null,
       h("div", { class: "map-card" },
         h("div", { class: "map-head" }, h("b", null, "🗺️ El mapa de Ana"), h("button", { class: "linkish", onclick: listaScreen }, `Lista ${listDone}/10 · Mapa ${S.pieces.length}/9 ›`)),
         mapWrap,
@@ -3364,12 +3377,17 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
 
   function appIcon(e, label, fn) { return h("button", { class: "app", onclick: fn }, h("span", { class: "app-ic", "aria-hidden": "true" }, e), h("span", null, label)); }
 
+  function paceNote() {
+    const p = paceInfo(), auto = (S.settings.pace || "auto") === "auto";
+    const why = !auto ? "set in Ajustes" : p.key === "fast" ? "you're crushing it — more new words" : p.key === "good" ? "solid — a few extra new words" : "catching up on reviews first";
+    return h("small", { class: "pace-note" }, `New words pace: ${p.label} · ${why}`);
+  }
   function sessionSheet() {
     const go = (len, mins, daily) => { closeM(); startPlay(len, mins, daily); };
     const done = daily10(), mins = Math.floor(todayMs() / 60000);
     const locked = (title, sub) => h("div", { class: "choice-card locked", "aria-disabled": "true" }, h("b", null, "🔒 " + title), h("span", null, sub));
     const body = done ? h("div", { class: "len-pick" },
-      h("p", { class: "daily-ok" }, "✅ Daily 10 done — streak safe. Extra practice:"),
+      h("p", { class: "daily-ok" }, "✅ Daily 10 done — streak safe. Extra practice:"), paceNote(),
       h("button", { class: "choice-card", onclick: () => go(15, 5) }, h("b", null, "☕ Quick · ~5 min"), h("span", null, "A few reviews + something new.")),
       h("button", { class: "choice-card speed", onclick: () => { closeM(); startSpeed(); } }, h("b", null, "⚡ Speed round · 5 min"), h("span", null, "Rapid-fire typing. Clears review fast.")),
       h("button", { class: "choice-card charts", onclick: () => { closeM(); startCharts(); } }, h("b", null, "🏋️ Verb charts"), h("span", null, "Fill in whole conjugation charts for verbs you've met.")),
@@ -3377,7 +3395,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       h("button", { class: "choice-card", onclick: () => go(55, 20) }, h("b", null, "🔥 Long · ~20 min"), h("span", null, "Lock in. Max progress.")),
       h("p", { class: "small" }, "You can stop anytime — progress saves after every answer."))
       : h("div", { class: "len-pick" },
-      h("div", { class: "daily-head" }, ring(Math.min(1, todayMs() / 600000), `${mins} of 10 minutes today`, mins + "′"), h("div", null, h("b", null, `Today: ${mins} / 10 min`), h("small", null, "10 minutes a day keeps your 🔥 streak and unlocks the extra modes."))),
+      h("div", { class: "daily-head" }, ring(Math.min(1, todayMs() / 600000), `${mins} of 10 minutes today`, mins + "′"), h("div", null, h("b", null, `Today: ${mins} / 10 min`), h("small", null, "10 minutes a day keeps your 🔥 streak and unlocks the extra modes."), paceNote())),
       h("button", { class: "choice-card primary-card", onclick: () => go(35, 0, true) }, h("b", null, mins ? `🎯 Finish your Daily 10 · ${10 - mins} min left` : "🎯 Daily 10 · 10 min"), h("span", null, "Reviews + new stuff + story. Ends when you hit 10 minutes.")),
       h("button", { class: "choice-card", onclick: () => go(55, 20) }, h("b", null, "🔥 Long · ~20 min"), h("span", null, "Lock in. Max progress.")),
       locked("Quick · ⚡ Speed round · 🏋️ Verb charts", "Unlock after today's 10 minutes."),
@@ -4714,6 +4732,10 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       h("label", null, "Speed ", rate), esVoices.length ? h("label", null, "Voice ", vsel) : null,
       tog("autoplay", "Auto-play Spanish audio", "Messages and answers are read aloud."),
       h("p", { class: "small" }, SR ? "🎤 Speaking answers works in this browser — tap the mic when typing." : "🎤 Want to speak your answers? Use your keyboard's own mic. iPhone: add the Español (México) keyboard (Settings → General → Keyboard → Keyboards), switch to it with 🌐, then tap the keyboard's 🎤. Mac: turn on Dictation with Spanish (System Settings → Keyboard)."),
+      h("h2", null, "Pace"),
+      h("label", null, "New words per session ", h("select", { "aria-label": "New words pace", onchange: e => { S.settings.pace = e.target.value; save(); } },
+        [["auto", "Automatic (recommended)"], ["fast", "🚀 Fast — always extra new words"], ["steady", "🐢 Steady — more review, fewer new words"]].map(([v, l]) => h("option", { value: v, selected: (S.settings.pace || "auto") === v ? true : null }, l)))),
+      h("p", { class: "small" }, "Automatic gives extra new words when you're getting most answers right and reviews are under control, and eases off when they pile up."),
       h("h2", null, "Grading"),
       tog("testFirst", "Spanish 1 review: test me first", "Already took Spanish 1? You're asked first and only taught what you don't remember. Turn off to be taught everything first. (Switches off by itself if most answers are “Teach me.”)"),
       tog("strict", "Strict accents & punctuation (test mode)", "Missing accents or ¿ ¡ marks count as wrong — like a strict teacher."),
@@ -4765,7 +4787,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       h("table", { class: "ptable" }, h("tr", null, h("th", null, "Day"), h("th", null, "Min"), h("th", null, "Answers"), h("th", null, "Accuracy")),
         S.sessions.slice(-10).reverse().map(s => h("tr", null, h("td", null, fmt(s.day)), h("td", null, Math.max(1, mins(s.ms))), h("td", null, s.n), h("td", null, s.n ? pct(s.c / s.n) : "—")))),
       h("h2", null, "How mastery is measured"),
-      h("p", { class: "small" }, `An item is mastered when ${esc(S.name)} types it correctly with no hints on 2 different days (Spanish 1 items also count as mastered when typed right, unaided, the very first time they come up). A chapter is mastered at 90% of items, but that never blocks progress. New places on the map unlock after a boss challenge (${Math.ceil(10 * CP_PASS)}/10, typed, opens once ${pct(GATE_FRAC)} of the chapter's phrases have been answered right) or a Prove it challenge (${PROVE_PASS}/${PROVE_N}). Small spelling typos are accepted and flagged; grammar errors are not. Unlocking can happen quickly; “mastered” and the Spanish 2 readiness number only count multi-day proof. During the first 2 weeks a welcome boost doubles new material.`));
+      h("p", { class: "small" }, `An item is mastered when ${esc(S.name)} types it correctly with no hints on 2 different days (Spanish 1 items also count as mastered when typed right, unaided, the very first time they come up). A chapter is mastered at 90% of items, but that never blocks progress. New places on the map unlock after a boss challenge (${Math.ceil(10 * CP_PASS)}/10, typed, opens once ${pct(GATE_FRAC)} of the chapter's phrases have been answered right) or a Prove it challenge (${PROVE_PASS}/${PROVE_N}). Small spelling typos are accepted and flagged; grammar errors are not. Unlocking can happen quickly; “mastered” and the Spanish 2 readiness number only count multi-day proof. New words come faster when answers are mostly right and reviews are under control (pace: Automatic, Fast or Steady in Ajustes).`));
     setScreen(h("div", { class: "page" }, topbar("Parent view", settingsScreen), body));
   }
 
