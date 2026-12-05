@@ -423,6 +423,45 @@ table.conj tr.vos td,.notes tr.vos td{color:var(--muted);font-style:italic;font-
 .lp-box.see{background:rgba(201,141,75,.55);border:2px solid #a26a35}
 .lp-ch{position:absolute;width:42px;height:42px;transform-origin:center bottom}
 .lp-ch svg{width:42px;height:42px}
+.celebrate{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;max-width:86%;top:18%;z-index:60;background:#fff;border-radius:22px;padding:16px 22px 14px;box-shadow:0 14px 40px rgba(0,0,0,.22);text-align:center;min-width:240px;animation:pop .45s both;overflow:visible}
+.celebrate.out{opacity:0;transition:opacity .5s}
+.celebrate .cel-e{font-size:2.6rem}.celebrate b{display:block;font-size:1.25rem}.celebrate small{color:var(--muted)}
+.cel-confetti{position:absolute;inset:-30px 0 auto 0;height:0;pointer-events:none}
+.cel-confetti i{position:absolute;top:0;font-style:normal;font-size:1.3rem;animation:conf 1.4s ease-out both}
+@keyframes conf{from{transform:translateY(0) scale(.6);opacity:0}30%{opacity:1}to{transform:translateY(-60px) rotate(40deg);opacity:0}}
+.mins-ring span{font-weight:900}
+.mins-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}.mins-head small{display:block;color:var(--muted)}
+.mins-bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding:6px 2px;border-bottom:2px solid var(--line)}
+.mins-bars .mb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.mins-bars .mb i{display:block;width:70%;min-height:3px;background:var(--teal);border-radius:6px 6px 2px 2px}
+.mins-bars .mb.today i{background:#ff8f00}.mins-bars .mb.best small::after{content:" 👑"}
+.mins-bars .mb span,.mins-bars .mb small{font-size:.72rem;color:var(--muted)}
+.swipe-card{touch-action:pan-y;user-select:none;background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;margin:4px auto 8px;max-width:320px;box-shadow:0 6px 18px rgba(0,0,0,.07);transition:transform .15s,border-color .15s;cursor:grab}
+.swipe-card small{color:var(--muted)}.swipe-card .sw-es{font-size:1.5rem;font-weight:800;margin:6px 0}.swipe-card .sw-hint{color:var(--muted);font-size:.85rem}
+.swipe-card.lean-r{border-color:var(--teal)}.swipe-card.lean-l{border-color:#e57373}
+.swipe-card.fly-r{transform:translateX(140%) rotate(20deg)!important;opacity:0;transition:all .3s}.swipe-card.fly-l{transform:translateX(-140%) rotate(-20deg)!important;opacity:0;transition:all .3s}
+.swipe-card .sw-q{font-weight:800;color:var(--jac);font-size:1.05rem}
+.sw-btns{display:flex;gap:10px;justify-content:center;margin-bottom:6px}.sw-btns .btn{min-width:40%}
+.chip.undo{background:#fde7e7}
+.tag.tag-boss{color:#8e24aa}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.chip-row .chip.on{background:var(--jac);color:#fff;border-color:var(--jac)}
+.game-card{padding-bottom:14px}
+.lot-caller{display:flex;align-items:center;gap:10px;background:var(--mari-soft);border-radius:16px;padding:8px 10px;margin:4px 0 8px;min-height:64px}
+.lot-word{flex:1}.lot-word small{display:block;color:var(--muted)}.lot-word b{font-size:1.35rem}
+.lot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lot-cell{position:relative;aspect-ratio:3/4;background:#fff;border:2px solid #e8c48d;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}
+.lot-cell .lc-e{font-size:1.8rem}.lot-cell small{font-size:.62rem;color:var(--muted);line-height:1.1;text-align:center}
+.lot-cell.marked{background:#fff3d6}.lot-cell .bean{position:absolute;font-size:1.6rem;animation:pop .3s both}
+.lot-cell.shake{animation:shake .4s}.lot-cell.hint{border-color:var(--teal)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.par-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.par-card{aspect-ratio:1/1;border-radius:14px;border:2px solid var(--line);background:var(--jac);color:#fff;display:flex;align-items:center;justify-content:center;padding:4px;font-weight:800}
+.par-card .pa-face{display:none;flex-direction:column;align-items:center}.par-card .pa-back{font-size:1.6rem}
+.par-card.up,.par-card.done{background:#fff;color:var(--ink);animation:flip .3s both}.par-card.up .pa-face,.par-card.done .pa-face{display:flex}.par-card.up .pa-back,.par-card.done .pa-back{display:none}
+.par-card.done{border-color:var(--teal);background:#e6f6f4}
+.par-card .pa-face>span{display:flex;flex-direction:column;align-items:center}
+.par-card .lc-e{font-size:1.7rem}.par-card small{font-size:.66rem;color:var(--muted)}.par-card .pa-es{font-size:.95rem;text-align:center}
+.choice-card.games{border-color:#cdbbef;background:#f6f1fd}
 .choice-card.locked{opacity:.55;border-style:dashed;cursor:default}
 .choice-card.primary-card{border:2px solid var(--marigold);background:var(--mari-soft)}
 .daily-head{display:flex;align-items:center;gap:12px;margin:0 0 6px}
@@ -2884,6 +2923,11 @@ function record(id, outcome, ctx) {
         if (!s.days.includes(T)) s.days.push(T);
         s.hist.push(1);
       }
+    } else if (ctx.tap) {
+      // tapped answer (tiles / choice / swipe) on an item she could type: a lighter review — moves spacing up to box 3;
+      // the long intervals and "mastered" still need a typed answer now and then
+      if (clean && s.lastBox !== T) { if (s.box < 3) s.box++; s.lastBox = T; s.due = T + INTERVALS[s.box]; }
+      else if (!correct && s.due <= T + 1) s.due = T + 1;
     } else if (lv === 3 && !correct) {
       if (s.lastBox !== T) s.hist.push(0);
       s.box = Math.max(0, Math.floor(s.box / 2)); s.lastBox = T; s.lapses++; delete s.known; s.cb = 1;
@@ -3318,7 +3362,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   }
   function migrate(o) { const f = freshState(); for (const k in f) if (!(k in o)) o[k] = f[k]; for (const k in f.settings) if (!(k in o.settings)) o.settings[k] = f.settings[k]; return o; }
 
-  const APP_VERSION = "3.2 (Dec 4)";
+  const APP_VERSION = "3.3 (Dec 5)";
   /* ---------------- backups (code text; works anywhere copy/paste works) ---------------- */
   const b64 = bytes => { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s); };
   const unb64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
@@ -3579,6 +3623,57 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       h("div", { html: `<svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--track)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--teal)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - frac)}" transform="rotate(-90 32 32)"/></svg>` }),
       h("span", null, txt || pct(frac)));
   }
+  /* ---------- minutes: running total, stacked rings, celebrations ---------- */
+  const LAP_MS = 10 * 60000;
+  const dayMs = d => ((S.daily || {})[d] || {}).ms || 0;
+  function addMinutes(ms) { if (!(ms > 0)) return; const T = today(), d = S.daily[T] || (S.daily[T] = { n: 0, c: 0, ms: 0 }); d.ms += ms; checkLaps(); }
+  const LAPS = [null, { n: "Daily 10 ✅", e: "✅", xp: 0, msg: "streak safe 🔥 everything's unlocked" }, { n: "Doble anillo 🔥", e: "🔥", xp: 20, msg: "20 minutes. that's double. who ARE you?" }, { n: "Triple anillo 💎", e: "💎", xp: 40, msg: "30 minutes!! legendary. Churro bows. 🙇" }];
+  function checkLaps() {
+    const T = today(), laps = Math.floor(todayMs() / LAP_MS);
+    if (!S.laps || S.laps.d !== T) S.laps = { d: T, n: 0 };
+    if (laps > S.laps.n) {
+      if (laps >= 1) updateStreak();
+      const best = Math.max(0, ...Object.entries(S.daily).filter(([d]) => +d !== T).map(([, v]) => v.ms || 0));
+      for (let k = S.laps.n + 1; k <= laps; k++) { const L = LAPS[Math.min(k, 3)] || { n: `${k}× ring 👑`, e: "👑", xp: 50, msg: "okay you're unstoppable" }; if (L.xp) gainXP(L.xp); if (k >= 2) celebrate(L.e, k > 3 ? `${k}× anillo 👑` : L.n, L.msg + (L.xp ? ` · +${L.xp} XP` : "")); }
+      S.laps.n = laps;
+      if (todayMs() > best && best >= LAP_MS && !S.laps.pb) { S.laps.pb = 1; celebrate("👑", "New personal best!", `${Math.floor(todayMs() / 60000)} minutes — your most ever`); }
+      save();
+    }
+  }
+  function celebrate(emoji, title, sub) {
+    const c = h("div", { class: "celebrate", role: "status" }, h("div", { class: "cel-confetti", "aria-hidden": "true" }, ..."🎉✨🎊⭐💜🎉✨".split("").filter(x => x.trim()).map((x, i) => h("i", { style: `left:${8 + i * 13}%;animation-delay:${i * 0.07}s` }, x))), h("div", { class: "cel-e", "aria-hidden": "true" }, emoji), h("b", null, title), h("small", null, sub));
+    $("#phone").append(c); setTimeout(() => c.classList.add("out"), 3000); setTimeout(() => c.remove(), 3600);
+  }
+  // stacked rings like a fitness watch: lap 1 teal (0–10), lap 2 orange (10–20), lap 3 purple (20–30)
+  function minutesRing(ms, size) {
+    size = size || 64; const r = 26, c = 2 * Math.PI * r, laps = ["var(--teal)", "#ff8f00", "#8e24aa", "#e5006e"];
+    const k = Math.min(3, Math.floor(ms / LAP_MS)), frac = ms >= 4 * LAP_MS ? 1 : (ms % LAP_MS) / LAP_MS;
+    let arcs = `<circle cx="32" cy="32" r="${r}" fill="none" stroke="${k ? laps[k - 1] : "var(--track)"}" stroke-width="7" ${k ? 'opacity=".9"' : ""}/>`;
+    arcs += `<circle cx="32" cy="32" r="${r}" fill="none" stroke="${laps[k]}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - frac)}" transform="rotate(-90 32 32)"/>`;
+    const min = Math.floor(ms / 60000);
+    return h("div", { class: "ring mins-ring", role: "img", "aria-label": `${min} minutes today` }, h("div", { html: `<svg viewBox="0 0 64 64" width="${size}" height="${size}">${arcs}</svg>` }), h("span", null, min + "′"));
+  }
+  function minutesNudge() {
+    const T = today(), now = todayMs(), y = dayMs(T - 1), min = Math.floor(now / 60000), ym = Math.floor(y / 60000);
+    const toLap = LAP_MS - (now % LAP_MS), toMin = Math.ceil(toLap / 60000), lap = Math.floor(now / LAP_MS);
+    if (lap === 0) return min ? `${toMin} more minute${toMin > 1 ? "s" : ""} closes your Daily 10 ring 🎯` : null;
+    if (y > now && ym - min <= 15) return `${ym - min + 1} more minutes beats yesterday's ${ym} 🏆`;
+    if (lap === 1 && toMin <= 6) return `a 5-min speed round = Doble anillo 🔥`;
+    if (lap === 1) return `${toMin} more minutes = Doble anillo 🔥`;
+    if (lap === 2) return `${toMin} more for the Triple anillo 💎`;
+    return null;
+  }
+  function minutesSheet() {
+    const T = today(), days = [...Array(7)].map((_, i) => T - 6 + i), vals = days.map(dayMs), max = Math.max(LAP_MS, ...vals);
+    const best = Math.max(0, ...Object.values(S.daily).map(v => v.ms || 0));
+    const wd = d => ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"][new Date(d * 864e5 + 12 * 36e5).getUTCDay()];
+    const body = h("div", null,
+      h("div", { class: "mins-head" }, minutesRing(todayMs(), 92), h("div", null, h("b", null, `${Math.floor(todayMs() / 60000)} min today`), h("small", null, `Best day ever: ${Math.floor(best / 60000)} min`), minutesNudge() ? h("p", { class: "pace-note" }, "🐱 " + minutesNudge()) : null)),
+      h("div", { class: "mins-bars", role: "img", "aria-label": "Minutes per day, last 7 days" }, days.map((d, i) => h("div", { class: "mb" + (d === T ? " today" : "") + (vals[i] && vals[i] === best ? " best" : "") },
+        h("small", null, vals[i] ? Math.floor(vals[i] / 60000) : ""), h("i", { style: `height:${Math.round(vals[i] / max * 100)}%` }), h("span", null, d === T ? "hoy" : wd(d))))),
+      h("p", { class: "small" }, "Rings stack: 10 min ✅ · 20 min 🔥 Doble · 30 min 💎 Triple. Sessions, games and flashcards all count."));
+    modal("⏱️ Mis minutos", body, [{ label: "Close" }, { label: "Play ▶", primary: 1, fn: sessionSheet }]);
+  }
   /* ---------- locations / map helpers ---------- */
   const LOCS = CONTENT.LOCS, PUZZLES = CONTENT.PUZZLES, BOSSES = CONTENT.BOSSES, ANIMALS = CONTENT.ANIMALS, LISTA = CONTENT.LISTA;
   const locOf = u => LOCS.find(l => l.u === u);
@@ -3595,11 +3690,12 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     const n = cnt.due + (cnt.fresh ? 1 : 0) + (S.mysteryPending.length ? 1 : 0) + (sceneNew ? 1 : 0);
     const allDone = Object.keys(S.ch.complete).length >= UNITS.length;
     const done = new Set(LOCS.filter(l => l.u && S.ch.complete[l.u]).map(l => l.id));
-    const listDone = LOCS.filter(locDone).length;
+    const listDone = LOCS.filter(locDone).length + (S.anaMet ? 1 : 0);
     const pz = firstPuzzle(), boss = cnt.cp ? BOSSES[u] : null, prove = proveReady(u);
     const mapWrap = h("div", { class: "map-wrap", html: ART.map(LOCS, { done, current: allDone ? null : loc.id, animals: new Set(S.animals), avatar: S.av }) });
     LOCS.forEach(l => mapWrap.append(h("button", { class: "pin-btn", style: `left:${l.x / 3.6}%;top:${l.y / 4.6}%`, "aria-label": `${l.n}. ${l.name}${done.has(l.id) ? ", visited" : l.id === loc.id ? ", you are here" : l.soon ? ", coming soon" : ", locked"}`, onclick: () => locationSheet(l) })));
-    const tip = pz ? ["wow", "psst. Ana's puzzle is ready 👀 tap the 🧩"] : boss ? ["normal", `${boss.name} is waiting. no pressure. (some pressure.)`] : sceneNew ? ["wow", "someone's texting you. go look 📱"] : n ? ["normal", "you've got messages. I'm not reading them for you."] : ["sleepy", "all caught up. nap time? 😴"];
+    const nudge = minutesNudge();
+    const tip = nudge && !pz && !boss ? ["wow", nudge] : pz ? ["wow", "psst. Ana's puzzle is ready 👀 tap the 🧩"] : boss ? ["normal", `${boss.name} is waiting. no pressure. (some pressure.)`] : sceneNew ? ["wow", "someone's texting you. go look 📱"] : n ? ["normal", "you've got messages. I'm not reading them for you."] : ["sleepy", "all caught up. nap time? 😴"];
     const gateTxt = S.ch.complete[u] ? "Chapter complete ✅" : `${us.learned}/${us.total} learned · ${boss ? "boss unlocked!" : us.gate >= GATE_FRAC ? "meet the last few phrases to unlock the boss" : `boss at ${pct(GATE_FRAC)} learned`}`;
     const node = h("div", { class: "home" },
       h("div", { class: "picado", "aria-hidden": "true" }),
@@ -3629,10 +3725,10 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
         h("div", { class: "ch-sub" }, gateTxt)),
       h("div", { class: "widgets" },
         h("div", { class: "widget" }, h("div", { class: "big" }, "🔥 " + S.streak.count), h("div", { class: "lbl" }, "day streak"), h("div", { class: "sub" }, "🧊×" + S.streak.freezes + " freezes")),
-        h("button", { class: "widget ringw", onclick: sessionSheet, "aria-label": `Today ${Math.floor(todayMs() / 60000)} of 10 minutes` }, ring(Math.min(1, todayMs() / 600000), "Daily 10", daily10() ? "✓" : Math.floor(todayMs() / 60000) + "′"), h("div", { class: "lbl" }, daily10() ? "Daily 10 ✅" : `${Math.floor(todayMs() / 60000)}/10 min today`)),
+        h("button", { class: "widget ringw", onclick: minutesSheet, "aria-label": `Today ${Math.floor(todayMs() / 60000)} minutes. Open minutes` }, minutesRing(todayMs()), h("div", { class: "lbl" }, `${Math.floor(todayMs() / 60000)} min today`)),
         h("button", { class: "widget ringw", onclick: progressScreen, "aria-label": "Spanish 2 readiness, open progress" }, ring(rd.frac, "Spanish 2 readiness"), h("div", { class: "lbl" }, "Spanish 2 ready"))),
       h("nav", { class: "apps", "aria-label": "Apps" },
-        appIcon("🐾", "Amigos", amigosScreen), appIcon("📜", "Lista", listaScreen), appIcon("💬", "Chats", storyLog), appIcon("📒", "Apuntes", notesScreen),
+        appIcon("🎮", "Juegos", () => gamesSheet()), appIcon("🐾", "Amigos", amigosScreen), appIcon("📜", "Lista", listaScreen), appIcon("💬", "Chats", storyLog), appIcon("📒", "Apuntes", notesScreen),
         appIcon("📊", "Progreso", progressScreen), appIcon("📸", "Fotos", fotosScreen), appIcon("📰", "Lectura", readingScreen), appIcon("⚙️", "Ajustes", settingsScreen)));
     setScreen(node, { cls: "home-bg" });
   }
@@ -3655,6 +3751,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       tasks = h("div", { class: "loc-tasks" },
         row("📚", "Practice", S.ch.complete[u] ? "Done — reviews keep coming automatically" : `${us.learned}/${us.total} learned (boss at ${pct(GATE_FRAC)})`, u === S.ch.unlocked && !S.ch.complete[u] ? h("button", { class: "btn small-btn", onclick: go(sessionSheet) }, "Play") : null),
         row("📇", "Flashcards", "Flip through this chapter's words — no score", h("button", { class: "btn small-btn", onclick: go(() => flashSheet(u)) }, "Cards")),
+        row("🎮", "Juegos", "Lotería & Parejas with this chapter's words", h("button", { class: "btn small-btn", onclick: go(() => gamesSheet(u)) }, "Play")),
         us.introduced >= 5 ? row("🔁", "Review this stop", `Just this chapter's words & phrases · ${us.mastered}/${us.total} mastered`, h("button", { class: "btn small-btn", onclick: go(() => reviewSheet(u)) }, "Review")) : null,
         P ? row("🧩", `Ana's puzzle: ${P.title}`, S.puzzles[u] ? "Solved ✓" : puzzleReady(u) ? "Ready!" : `Unlocks at ${pct(P.unlockAt)} learned`, puzzleReady(u) ? h("button", { class: "btn small-btn primary", onclick: go(() => runPuzzle(u)) }, "Solve") : null)
           : row("🧩", "Ana's puzzle", "Coming in the full version"),
@@ -3723,23 +3820,131 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   }
   function sessionSheet() {
     const go = (len, mins, daily) => { closeM(); startPlay(len, mins, daily); };
-    const done = daily10(), mins = Math.floor(todayMs() / 60000);
-    const locked = (title, sub) => h("div", { class: "choice-card locked", "aria-disabled": "true" }, h("b", null, "🔒 " + title), h("span", null, sub));
-    const body = done ? h("div", { class: "len-pick" },
-      h("p", { class: "daily-ok" }, "✅ Daily 10 done — streak safe. Extra practice:"), paceNote(),
-      h("button", { class: "choice-card", onclick: () => go(15, 5) }, h("b", null, "☕ Quick · ~5 min"), h("span", null, "A few reviews + something new.")),
-      h("button", { class: "choice-card speed", onclick: () => { closeM(); startSpeed(); } }, h("b", null, "⚡ Speed round · 5 min"), h("span", null, "Rapid-fire typing. Clears review fast.")),
-      h("button", { class: "choice-card charts", onclick: () => { closeM(); startCharts(); } }, h("b", null, "🏋️ Verb charts"), h("span", null, "Fill in whole conjugation charts for verbs you've met.")),
-      h("button", { class: "choice-card", onclick: () => go(35, 12) }, h("b", null, "🎧 Normal · ~10–12 min"), h("span", null, "Reviews + new stuff + story.")),
-      h("button", { class: "choice-card", onclick: () => go(55, 20) }, h("b", null, "🔥 Long · ~20 min"), h("span", null, "Lock in. Max progress.")),
-      h("p", { class: "small" }, "You can stop anytime — progress saves after every answer."))
-      : h("div", { class: "len-pick" },
-      h("div", { class: "daily-head" }, ring(Math.min(1, todayMs() / 600000), `${mins} of 10 minutes today`, mins + "′"), h("div", null, h("b", null, `Today: ${mins} / 10 min`), h("small", null, "10 minutes a day keeps your 🔥 streak and unlocks the extra modes."), paceNote())),
-      h("button", { class: "choice-card primary-card", onclick: () => go(35, 0, true) }, h("b", null, mins ? `🎯 Finish your Daily 10 · ${10 - mins} min left` : "🎯 Daily 10 · 10 min"), h("span", null, "Reviews + new stuff + story. Ends when you hit 10 minutes.")),
-      h("button", { class: "choice-card", onclick: () => go(55, 20) }, h("b", null, "🔥 Long · ~20 min"), h("span", null, "Lock in. Max progress.")),
-      locked("Quick · ⚡ Speed round · 🏋️ Verb charts", "Unlock after today's 10 minutes."),
+    const done = daily10(), ms = todayMs(), mins = Math.floor(ms / 60000), nudge = minutesNudge();
+    const card = (cls, emoji, title, sub, fn) => h("button", { class: "choice-card " + cls, onclick: () => { closeM(); fn(); } }, h("b", null, emoji + " " + title), h("span", null, sub));
+    const body = h("div", { class: "len-pick" },
+      h("div", { class: "daily-head" }, minutesRing(ms), h("div", null, h("b", null, done ? `✅ ${mins} min today — streak safe` : `Today: ${mins} / 10 min`), h("small", null, done ? "Keep going for the 🔥 Doble (20) and 💎 Triple (30) rings." : "Any mix counts — pick what sounds fun."), nudge ? h("small", { class: "pace-note" }, "🐱 " + nudge) : null, paceNote())),
+      card("primary-card", "🎯", done ? "Practice session · ~10 min" : mins ? `Daily 10 session · ${Math.max(1, 10 - mins)} min left` : "Daily 10 session", "Warm-up cards, then reviews + new words + story.", () => startPlay(35, 0, !done)),
+      card("games", "🎮", "Juegos", "Lotería, Parejas — tap-only, 2–4 min each.", () => gamesSheet()),
+      card("", "📇", "Flashcards", "Flip through this chapter's words. No score.", () => flashSheet(S.ch.unlocked)),
+      card("speed", "⚡", "Speed round · 5 min", "Swipe & tap, rapid-fire.", () => startSpeed()),
+      card("charts", "🏋️", "Verb charts", "Fill in whole conjugation charts.", () => startCharts()),
+      card("", "🔥", "Long session · ~20 min", "Lock in. Max progress.", () => startPlay(55, 20)),
       h("p", { class: "small" }, "Minutes add up across the day — stop anytime and pick up where you left off."));
-    const closeM = modal(done ? "Extra practice" : "Today's practice", body, [{ label: "Cancel" }]);
+    const closeM = modal(done ? "Keep going? 🔥" : "Today's practice", body, [{ label: "Cancel" }]);
+  }
+
+  /* ---------------- 🎮 Juegos: tap-only mini-games from her chapter words ---------------- */
+  function gamePool(u, n) {
+    const ok = id => { const it = ITEM[id]; return it && !it.base && it.t === "v" && it.e && fill(it.canonRaw).length <= 22; };
+    const units = [u, ...Array.from({ length: S.ch.unlocked }, (_, i) => S.ch.unlocked - i).filter(x => x !== u)];
+    const seenE = new Set(), out = [];
+    const add = ids => shuffle(ids).forEach(id => { if (out.length >= n) return; const e = ITEM[id].e; if (seenE.has(e)) return; seenE.add(e); out.push(id); });
+    units.forEach(x => add(UNIT_BASE[x].filter(id => ok(id) && st(id).intro)));
+    units.forEach(x => add(UNIT_BASE[x].filter(ok)));
+    return out;
+  }
+  function gameShell(title, onClose) {
+    const wrap = h("div", { class: "tip-sheet game", role: "dialog", "aria-label": title });
+    const box = h("div", { class: "tip-card game-card" }); wrap.append(box); $("#phone").append(wrap);
+    let last = Date.now();
+    const tickG = () => { const now = Date.now(), dt = Math.min(now - last, 45000); last = now; addMinutes(dt); };
+    wrap.addEventListener("click", tickG, true);
+    const close = () => { tickG(); save(); wrap.remove(); onClose && onClose(); };
+    return { wrap, box, close, tickG };
+  }
+  function gamesSheet(u) {
+    u = u || S.ch.unlocked;
+    const chips = h("div", { class: "chip-row" }, UNITS.filter(x => x.id <= S.ch.unlocked).map(x => h("button", { class: "chip" + (x.id === u ? " on" : ""), onclick: () => { closeM(); gamesSheet(x.id); } }, `${x.emoji} ${x.id}`)));
+    const best = (S.games || {})["parejas" + u];
+    const body = h("div", { class: "len-pick" },
+      h("p", { class: "small" }, `Words from Chapter ${u} · ${UNITS[u - 1].ch} (plus earlier ones). Every minute counts ⏱️`), chips,
+      h("button", { class: "choice-card games", onclick: () => { closeM(); loteria(u); } }, h("b", null, "🃏 Lotería"), h("span", null, "Mexican picture bingo. Churro calls a word — tap the picture. 4 in a row wins!")),
+      h("button", { class: "choice-card games", onclick: () => { closeM(); parejas(u); } }, h("b", null, "🧠 Parejas"), h("span", null, `Memory match: Spanish ↔ picture. ${best ? "Your best: " + best.t + "s" : "Beat the clock!"}`)));
+    const closeM = modal("🎮 Juegos", body, [{ label: "Close" }]);
+  }
+  function loteria(u) {
+    const ids = gamePool(u, 22);
+    if (ids.length < 16) { toast("Learn a few more words first, then come back 🃏"); return; }
+    const board = ids.slice(0, 16), decoys = ids.slice(16);
+    let deck = shuffle(board.concat(decoys)), k = -1, marked = new Set(), hide = false, won = false;
+    const G = gameShell("Lotería", () => home());
+    const caller = h("div", { class: "lot-caller", "aria-live": "polite" });
+    const grid = h("div", { class: "lot-grid", role: "grid" });
+    const word = id => fill(ITEM[id].canonRaw);
+    const lines = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15], [0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15], [0, 5, 10, 15], [3, 6, 9, 12], [0, 3, 12, 15]];
+    const cells = board.map((id, i) => h("button", { class: "lot-cell", "aria-label": ITEM[id].en, onclick: () => tapCell(i) }, h("span", { class: "lc-e", "aria-hidden": "true" }, ITEM[id].e), h("small", null, ITEM[id].en.replace(/^the /, ""))));
+    cells.forEach(c => grid.append(c));
+    function call() {
+      k++; if (k >= deck.length) return end(false);
+      const id = deck[k]; caller.innerHTML = "";
+      caller.append(h("div", { class: "ct-art", html: ART.svg("churro", { expr: "wow", outfit: S.outfit, size: 50 }) }), h("div", { class: "lot-word" }, h("small", null, `Carta ${k + 1}`), h("b", { lang: "es" }, hide ? "🔊 …" : "¡" + cap(word(id)) + "!")), audioBtn(word(id)));
+      if (S.settings.autoplay !== false) setTimeout(() => speak(word(id)), 150);
+    }
+    function tapCell(i) {
+      if (won) return; const id = board[i], cur = deck[k];
+      if (marked.has(i)) return;
+      if (id === cur) {
+        marked.add(i); cells[i].classList.add("marked"); cells[i].append(h("span", { class: "bean", "aria-hidden": "true" }, "🫘"));
+        try { record(id, "ok", { lv: 1, countable: isDue(id), tap: true }); } catch (x) {}
+        if (lines.some(L => L.every(j => marked.has(j)))) return end(true);
+        setTimeout(call, 450);
+      } else { cells[i].classList.add("shake"); setTimeout(() => cells[i].classList.remove("shake"), 450); }
+    }
+    function skip() {
+      if (won) return; const i = board.indexOf(deck[k]);
+      if (i >= 0 && !marked.has(i)) { cells[i].classList.add("hint"); setTimeout(() => cells[i].classList.remove("hint"), 900); toast("It was on your board! 👀 Marked it for you"); marked.add(i); cells[i].classList.add("marked"); cells[i].append(h("span", { class: "bean", "aria-hidden": "true" }, "🫘")); if (lines.some(L => L.every(j => marked.has(j)))) return end(true); }
+      setTimeout(call, 300);
+    }
+    function end(win) {
+      won = true; G.tickG(); gainXP(win ? 25 : 8); save();
+      if (win) celebrate("🃏", "¡LOTERÍA!", `+25 XP · ${k + 1} cards called`);
+      G.box.append(h("div", { class: "tip-btns" }, h("button", { class: "btn", onclick: () => { G.close(); } }, "Done"), h("button", { class: "btn primary", onclick: () => { G.wrap.remove(); loteria(u); } }, "Play again 🔁")));
+      caller.innerHTML = ""; caller.append(h("b", null, win ? "¡Lotería! 🎉" : "Out of cards — so close! 🙂"));
+    }
+    G.box.append(
+      h("div", { class: "fc-top" }, h("span", { class: "tip-kicker" }, "🃏 Lotería"), h("label", { class: "small" }, h("input", { type: "checkbox", onchange: ev => { hide = ev.target.checked; } }), " listen only"), h("button", { class: "icon-btn", "aria-label": "Close", onclick: () => G.close() }, "✕")),
+      caller, grid,
+      h("div", { class: "tip-btns" }, h("span", { class: "small" }, "Tap the picture for the word."), h("button", { class: "btn", onclick: skip }, "Not on my board ⏭")));
+    call();
+  }
+  function parejas(u) {
+    const ids = gamePool(u, 6);
+    if (ids.length < 6) { toast("Learn a few more words first, then come back 🧠"); return; }
+    const cards = shuffle(ids.flatMap(id => [{ id, side: "es" }, { id, side: "pic" }]));
+    let open = [], matched = 0, moves = 0, t0 = Date.now(), lock = false;
+    const G = gameShell("Parejas", () => home());
+    const info = h("div", { class: "small center" }, "Find the pairs: Spanish ↔ picture");
+    const grid = h("div", { class: "par-grid" });
+    const els = cards.map((c, i) => {
+      const it = ITEM[c.id];
+      const face = c.side === "es" ? h("span", { class: "pa-es", lang: "es" }, fill(it.canonRaw)) : h("span", null, h("span", { class: "lc-e", "aria-hidden": "true" }, it.e), h("small", null, it.en.replace(/^the /, "")));
+      const b = h("button", { class: "par-card", "aria-label": "Hidden card", onclick: () => flip(i) }, h("span", { class: "pa-back", "aria-hidden": "true" }, "🐾"), h("span", { class: "pa-face" }, face));
+      return b;
+    });
+    els.forEach(b => grid.append(b));
+    function flip(i) {
+      if (lock || open.includes(i) || els[i].classList.contains("done")) return;
+      els[i].classList.add("up"); open.push(i);
+      if (cards[i].side === "es") speak(fill(ITEM[cards[i].id].canonRaw));
+      if (open.length < 2) return;
+      moves++; const [a, b] = open;
+      if (cards[a].id === cards[b].id) {
+        els[a].classList.add("done"); els[b].classList.add("done"); open = []; matched++;
+        try { record(cards[a].id, "ok", { lv: 1, countable: isDue(cards[a].id), tap: true }); } catch (x) {}
+        info.textContent = `${matched} / 6 pairs · ${moves} moves`;
+        if (matched === 6) win();
+      } else { lock = true; setTimeout(() => { els[a].classList.remove("up"); els[b].classList.remove("up"); open = []; lock = false; }, 900); info.textContent = `${matched} / 6 pairs · ${moves} moves`; }
+    }
+    function win() {
+      const secs = Math.round((Date.now() - t0) / 1000); G.tickG();
+      S.games = S.games || {}; const key = "parejas" + u, prev = S.games[key];
+      const pb = !prev || secs < prev.t; if (pb) S.games[key] = { t: secs, m: moves };
+      gainXP(20); save();
+      celebrate("🧠", pb ? "New best time! 👑" : "¡Todas las parejas!", `${secs}s · ${moves} moves · +20 XP`);
+      G.box.append(h("div", { class: "tip-btns" }, h("button", { class: "btn", onclick: () => G.close() }, "Done"), h("button", { class: "btn primary", onclick: () => { G.wrap.remove(); parejas(u); } }, "Play again 🔁")));
+    }
+    G.box.append(h("div", { class: "fc-top" }, h("span", { class: "tip-kicker" }, "🧠 Parejas"), info, h("button", { class: "icon-btn", "aria-label": "Close", onclick: () => G.close() }, "✕")), grid);
   }
 
   /* ================================================================
@@ -3994,7 +4199,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     if (cfg.mode === "express") chat.add(bubble({ f: "churro", en: `${EXPRESS_N} typed questions. get ${EXPRESS_PASS} right and this chapter is done ✅ “No idea” is fine — those just go to your practice.` }));
 
     // active time; it goes into today's minutes as it happens, so the Daily 10 survives a closed app
-    function tick() { const now = Date.now(), dt = Math.min(now - R.last, 90000); R.active += dt; R.last = now; if (R.mode !== "place") { const T = today(), d = S.daily[T] || (S.daily[T] = { n: 0, c: 0, ms: 0 }); d.ms += dt; } }
+    function tick() { const now = Date.now(), dt = Math.min(now - R.last, 90000); R.active += dt; R.last = now; if (R.mode !== "place") addMinutes(dt); }
     function shouldStop() {
       if (cfg.daily) { if (todayMs() < 10 * 60000) return false; return !R.q.slice(R.i).some(x => x.kind === "intro" || (x.lv === 1 && x.countable) || (x.second && R.newIds.has(x.id))); }
       if (!R.mins) return false;
@@ -4071,6 +4276,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       let lv = e.lv || s.lv || 1;
       if (e.second && s.lv < 2) lv = 2;                         // missed the first check → word bank / letters instead of free typing
       if (strict() || e.probe || ITEM[e.id].t === "qa") return 3;
+      if (e.tapLv) return e.tapLv;
       if (R.ease > 0 && lv > 1) lv--;                               // comfort zone: a little more support for a few questions
       else if (lv === 3 && R.wrongRun >= 2) lv = 2;                // frustration guard: add support
       if (lv === 3 && rolling() < 0.65 && s.box < 2) lv = 2;
@@ -4122,9 +4328,20 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     }
 
     /* ----- a task ----- */
+    // tap-first: most questions are tapped (tiles, choices, swipe); typing is the occasional "boss move"
+    function tapFirst(e, it, lv) {
+      if (lv !== 3 || strict() || quickMode() || e.probe || e.tapLv || ["qa", "nl", "c"].includes(it.t)) return lv;
+      const typedP = R.mode === "speed" ? 0 : (peek(e.id) || {}).box >= 3 ? 0.45 : 0.3;
+      if (Math.random() < typedP) { e.boss = true; return 3; }
+      e.tap = true;
+      const short = it.t !== "s" || canon(it).split(" ").length <= 4;
+      if (["v", "n", "j", "s"].includes(it.t) && short && Math.random() < (R.mode === "speed" ? 0.7 : 0.45)) { e.swipe = true; e.tapLv = 1; }
+      else e.tapLv = (it.t === "s" || it.t === "l") ? 2 : 1;
+      return e.tapLv;
+    }
     async function showTask(e) {
       const it = ITEM[e.id]; currentItem = it; window.__cur = { it, e };
-      const lv = presentLevel(e);
+      const lv = tapFirst(e, it, presentLevel(e));
       const P = promptFor(it, lv);
       for (const m of P.pre) await chat.say(m, 450);
       let card;
@@ -4141,8 +4358,33 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       const c = R.mode === "cp" ? CHARS["boss" + R.unit] : P.sp ? CHARS[P.sp] : CHARS[it.t === "l" || it.t === "nl" ? (it.u >= 3 ? "mateo" : "vale") : (P.cloze ? "profe" : P.conj ? "churro" : it.q ? speakerFor(it) : "lucia")];
       chat.add(h("div", { class: "msg them" }, avatar(c), h("div", { class: "col" }, h("div", { class: "who" }, c.name), card)));
       chat.dock.innerHTML = "";
-      if (lv === 1) return composerMC(e, it, lv);
+      if (e.boss && lv === 3 && card.querySelector(".tag")) { const tg = card.querySelector(".tag"); tg.textContent = "⌨️ Boss move · type it (+bonus XP)"; tg.classList.add("tag-boss"); }
+      if (lv === 1) return e.swipe ? composerSwipe(e, it, lv, P.conj ? `${it.verb} → ${PERSONS[it.p]}` : fill(it.en)) : composerMC(e, it, lv);
       return composerType(e, it, lv);
+    }
+
+    function composerSwipe(e, it, lv, prompt) {
+      const opts = mcOptions(it), right = opts.find(o => o.right).text, wrongs = opts.filter(o => !o.right);
+      const showRight = !wrongs.length || Math.random() < 0.5, cand = showRight ? right : pick(wrongs).text;
+      let done = false, x0 = null;
+      const card = h("div", { class: "swipe-card", role: "group", "aria-label": `Does ${cand} match? Swipe right for yes, left for no` },
+        h("div", { class: "sw-q" }, prompt || ""), h("small", null, "=  is this right?"), h("div", { class: "sw-es", lang: "es" }, cand), h("div", { class: "sw-hint", "aria-hidden": "true" }, "👈 no  ·  sí 👉"));
+      const answer = yes => {
+        if (done) return; done = true; document.removeEventListener("keydown", keyh);
+        card.classList.add(yes ? "fly-r" : "fly-l");
+        const ok = yes === showRight;
+        chat.add(bubble({ f: "me", es: (yes ? "👉 sí — " : "👈 no — ") + cand }));
+        if (ok && !showRight) chat.add(bubble({ f: "churro", en: "yep, that one was off. the right one: " + right }));
+        setTimeout(() => resolve(e, it, lv, ok ? "ok" : "wrong", cand, {}), 260);
+      };
+      card.addEventListener("pointerdown", ev => { x0 = ev.clientX; try { card.setPointerCapture(ev.pointerId); } catch (x) {} });
+      card.addEventListener("pointermove", ev => { if (x0 == null) return; const dx = ev.clientX - x0; card.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`; card.classList.toggle("lean-r", dx > 30); card.classList.toggle("lean-l", dx < -30); });
+      card.addEventListener("pointerup", ev => { if (x0 == null) return; const dx = ev.clientX - x0; x0 = null; if (dx > 70) answer(true); else if (dx < -70) answer(false); else { card.style.transform = ""; card.classList.remove("lean-r", "lean-l"); } });
+      const keyh = ev => { if (ev.key === "ArrowRight") answer(true); if (ev.key === "ArrowLeft") answer(false); };
+      document.addEventListener("keydown", keyh);
+      chat.dock.append(h("div", { class: "dock-label" }, "Swipe 👉 if it's right, 👈 if it's wrong"), card,
+        h("div", { class: "sw-btns" }, h("button", { class: "btn sw-no", onclick: () => answer(false) }, "👈 No"), h("button", { class: "btn primary sw-yes", onclick: () => answer(true) }, "Sí 👉")),
+        helpRow(e, it, lv, null, true));
     }
 
     function composerMC(e, it, lv) {
@@ -4188,8 +4430,11 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       const hb = h("div", { class: "hintbox", hidden: true, "aria-live": "polite" });
       if (lv === 2) {
         if (it.t === "s" || it.t === "l") {
-          const bank = h("div", { class: "bank", role: "group", "aria-label": "Word bank" }, bankTokens(it).map(w => h("button", { class: "chip", type: "button", onclick: ev => { input.value = (input.value.trim() + " " + w).trim(); ev.currentTarget.disabled = true; input.focus(); } }, w)));
-          hb.hidden = true; chat.dock.append(h("div", { class: "dock-label" }, "Build it from the word bank — or just type"), bank);
+          const used = [];
+          const bank = h("div", { class: "bank", role: "group", "aria-label": "Word bank" }, bankTokens(it).map(w => h("button", { class: "chip", type: "button", onclick: ev => { input.value = (input.value.trim() + " " + w).trim(); ev.currentTarget.disabled = true; used.push(ev.currentTarget); if (!e.tap) input.focus(); } }, w)));
+          if (e.tap) { input.readOnly = true; input.setAttribute("inputmode", "none"); input.placeholder = "Tap the words in order…";
+            bank.append(h("button", { class: "chip undo", type: "button", "aria-label": "Undo last word", onclick: () => { const b = used.pop(); if (!b) return; b.disabled = false; input.value = input.value.trim().split(" ").slice(0, -1).join(" "); } }, "⌫")); }
+          hb.hidden = true; chat.dock.append(h("div", { class: "dock-label" }, e.tap ? "Tap the words in order 🧩" : "Build it from the word bank — or just type"), bank);
         } else if (it.t !== "nl") { hb.hidden = false; hb.innerHTML = `Hint: <span class="lh" lang="es">${esc(letterHint(it))}</span>`; }
       }
       const send = h("button", { class: "btn primary send", type: "button", "aria-label": "Send answer" }, "➤");
@@ -4220,7 +4465,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       };
       send.addEventListener("click", submit);
       input.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); submit(); } });
-      chat.dock.append(hb, h("div", { class: "input-row" }, input, mic, send), accentBar(input), helpRow(e, it, lv, input, false, hintState));
+      chat.dock.append(...[hb, h("div", { class: "input-row" }, input, e.tap ? null : mic, send), e.tap ? null : accentBar(input), helpRow(e, it, lv, input, false, hintState)].filter(Boolean));
       input.focus();
     }
 
@@ -4319,7 +4564,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       const correct = ["ok", "accent", "retryok", "hint", "gist"].includes(outcome) && !((outcome === "accent" || outcome === "gist") && S.settings.strict);
       let comeback = false;
       if (!quickMode()) {
-        const r = record(e.id, outcome, { lv, countable });
+        const r = record(e.id, outcome, { lv, countable, tap: !!e.tap });
         if (r.leveled) R.leveled.add(e.id);
         if (r.comeback && R.mode !== "bonus") { comeback = true; R.comebacks++; }
       }
@@ -4328,7 +4573,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       bumpRuns(correct); if (!e.easy) comfort(correct);
       const brave = !correct && outcome !== "idk" && lv === 3 && !!input;
       if (brave) R.braves++;
-      const xpg = (comeback ? 5 : 0) + (brave ? 2 : 0) + (outcome === "gist" ? 5 : outcome === "ok" ? (lv === 3 ? XP.unaided : XP.scaffold) : outcome === "accent" ? (lv === 3 && !S.settings.strict ? XP.accent : XP.scaffold) : (outcome === "hint" || outcome === "retryok") ? XP.helped : brave ? 0 : XP.effort);
+      const xpg = (e.boss && correct && lv === 3 ? 5 : 0) + (comeback ? 5 : 0) + (brave ? 2 : 0) + (outcome === "gist" ? 5 : outcome === "ok" ? (lv === 3 ? XP.unaided : XP.scaffold) : outcome === "accent" ? (lv === 3 && !S.settings.strict ? XP.accent : XP.scaffold) : (outcome === "hint" || outcome === "retryok") ? XP.helped : brave ? 0 : XP.effort);
       gainXP(R.mode === "bonus" ? Math.ceil(xpg / 2) : xpg, R);
       updMeter();
       save();
@@ -4817,8 +5062,10 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     const q = ids.map(id => ({ id, again: 0 }));
     const wrap = h("div", { class: "tip-sheet flash", role: "dialog", "aria-label": opts.title || "Flashcards" });
     const card = h("div", { class: "tip-card" }); const add = (...xs) => card.append(...xs.filter(x => x != null && x !== false)); wrap.append(card); $("#phone").append(wrap);
-    let i = 0, flipped = false, got = 0, shown = 0;
-    const close = fin => { wrap.remove(); opts.done && opts.done(fin); };
+    let i = 0, flipped = false, got = 0, shown = 0, last = Date.now();
+    const tickF = () => { const now = Date.now(), dt = Math.min(now - last, 60000); last = now; if (opts.count) addMinutes(dt); };
+    wrap.addEventListener("click", tickF, true);
+    const close = fin => { tickF(); save(); wrap.remove(); opts.done && opts.done(fin); };
     const face = id => { const it = ITEM[id]; return { es: it.t === "v" ? fill(it.canonRaw) : canon(it), en: fill(it.en), e: it.e || (it.t === "n" ? String(it.num) : ""), note: it.note }; };
     function render() {
       card.innerHTML = "";
@@ -4829,7 +5076,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
           h("div", { class: "tip-btns" }, opts.endBtn ? h("span") : h("button", { class: "btn ghost", onclick: () => { i = 0; got = 0; q.forEach(x => x.again = 0); q.sort(() => Math.random() - 0.5); render(); } }, "🔁 Again"), h("button", { class: "btn primary", onclick: () => close(true) }, opts.endBtn || "Done")));
         return;
       }
-      const c = q[i], f = face(c.id), enFirst = !!opts.enFirst;
+      const c = q[i], f = face(c.id), enFirst = true;   // English (with picture) first — Spanish first is too easy
       const front = enFirst ? h("div", { class: "fc-side" }, f.e ? h("div", { class: "fc-emoji", "aria-hidden": "true" }, f.e) : null, h("div", { class: "fc-en big" }, f.en))
         : h("div", { class: "fc-side" }, f.e ? h("div", { class: "fc-emoji", "aria-hidden": "true" }, f.e) : null, h("div", { class: "fc-es", lang: "es" }, f.es));
       const back = h("div", { class: "fc-side" }, f.e ? h("div", { class: "fc-emoji", "aria-hidden": "true" }, f.e) : null, h("div", { class: "fc-es", lang: "es" }, f.es), h("div", { class: "fc-en" }, f.en), f.note ? h("div", { class: "fc-note" }, "💡 " + f.note) : null);
@@ -4853,8 +5100,8 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       h("p", { class: "small" }, "Flip through the words and phrases — see them, hear them, say them out loud. No score, nothing to lose."),
       h("button", { class: "choice-card", onclick: () => go(met.length >= 4 ? met : all) }, h("b", null, `📇 Words I've met · ${met.length || all.length}`), h("span", null, "Shaky ones show up more.")),
       h("button", { class: "choice-card", onclick: () => go(all) }, h("b", null, `📚 Whole chapter · ${all.length}`), h("span", null, "Preview what's coming, too.")),
-      h("label", { class: "toggle-row" }, h("input", { type: "checkbox", onchange: ev => enFirst = ev.target.checked }), h("span", null, "Show English first (harder)")));
-    const go = ids => { closeM(); const sorted = ids.slice().sort((a, b) => (status(a) === "shaky" ? 0 : 1) - (status(b) === "shaky" ? 0 : 1) || Math.random() - 0.5).slice(0, 30); flashDeck(sorted, { title: `📇 ${UNITS[u - 1].ch}`, enFirst }); };
+      h("p", { class: "small" }, "English + picture first → say the Spanish out loud → flip to check. Counts toward today's minutes ⏱️"));
+    const go = ids => { closeM(); const sorted = ids.slice().sort((a, b) => (status(a) === "shaky" ? 0 : 1) - (status(b) === "shaky" ? 0 : 1) || Math.random() - 0.5).slice(0, 30); flashDeck(sorted, { title: `📇 ${UNITS[u - 1].ch}`, count: true }); };
     const closeM = modal(`Flashcards · Cap. ${u}`, body, [{ label: "Cancel" }]);
   }
   function flashSection() {
