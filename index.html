@@ -462,6 +462,31 @@ table.conj tr.vos td,.notes tr.vos td{color:var(--muted);font-style:italic;font-
 .par-card .pa-face>span{display:flex;flex-direction:column;align-items:center}
 .par-card .lc-e{font-size:1.7rem}.par-card small{font-size:.66rem;color:var(--muted)}.par-card .pa-es{font-size:.95rem;text-align:center}
 .choice-card.games{border-color:#cdbbef;background:#f6f1fd}
+.alb-page h2{font-size:1.05rem;margin:14px 0 6px}.alb-page h2 small{color:var(--muted);font-weight:600}
+.alb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.alb-st{position:relative;aspect-ratio:1/1;border-radius:16px;background:#fff;border:2px solid #e8c48d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;box-shadow:0 3px 0 #e8c48d}
+.alb-st .alb-e{font-size:2rem}.alb-st small{font-size:.72rem;text-align:center;line-height:1.1}
+.alb-st.empty{background:#f3ece0;border-style:dashed;box-shadow:none;color:#bba98a}.alb-st.empty .alb-e{font-size:1.5rem;font-weight:900}
+.alb-st.shiny{background:linear-gradient(135deg,#fff6d6,#f3e5ff,#d9f6f1);border-color:#c9a227;box-shadow:0 3px 0 #c9a227,0 0 12px rgba(201,162,39,.45)}
+.alb-st .alb-n{position:absolute;top:4px;right:6px;font-style:normal;font-size:.7rem;color:var(--muted)}
+.rain-target{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--mari-soft);border-radius:14px;padding:6px 10px;font-size:1.1rem;margin-bottom:6px}
+.rain-sky{position:relative;height:380px;background:linear-gradient(#dff1fb,#fdf6ea);border-radius:16px;overflow:hidden}
+.drop{position:absolute;top:-40px;width:30%;padding:8px 4px;border-radius:14px;background:#fff;border:2px solid #9ccbe6;font-weight:800;font-size:.95rem;animation:fall linear forwards;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+@keyframes fall{to{top:100%}}
+.drop.pop{background:#c9f2e9;border-color:var(--teal);transform:scale(1.25);opacity:0;transition:all .3s}
+.drop.nope{border-color:#e57373;animation-play-state:running}
+.rain-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.rain-end b{font-size:1.4rem}
+.bd-hud{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;margin:4px 0}.bd-hud .hot{color:#e65100;font-weight:900;animation:pop .3s both}
+.bd-stage{height:70px;border-radius:16px;background:linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b);display:flex;align-items:flex-end;justify-content:center;padding:8px;transition:transform .1s}
+.bd-stage.pulse{transform:scale(1.02)}.bd-stage.miss{filter:grayscale(.8)}
+.bd-eq{display:flex;gap:5px;align-items:flex-end;height:100%}.bd-eq i{display:block;width:10px;background:rgba(255,255,255,.85);border-radius:4px;animation:eq 0.65s ease-in-out infinite alternate}
+.bd-eq i:nth-child(odd){animation-duration:.45s}.bd-eq i:nth-child(3n){animation-duration:.8s}
+@keyframes eq{from{height:15%}to{height:95%}}
+.bd-stage{position:relative}.bd-flash{position:absolute;top:8px;left:0;right:0;text-align:center;color:#fff;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.4);animation:pop .3s both}
+.bd-dots{display:flex;justify-content:center;gap:10px;margin:8px 0}.bd-dots i{width:14px;height:14px;border-radius:50%;background:var(--track)}.bd-dots i.on{background:#e65100;transform:scale(1.25)}
+.bd-ask{text-align:center;font-weight:900;font-size:1.3rem;margin:6px 0 8px;min-height:1.6em}
+.bd-opts{display:grid;gap:8px}.bd-opt{padding:14px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:1.1rem}
+.bd-opt.right{background:#c9f2e9;border-color:var(--teal)}.bd-opt.wrong{background:#fde7e7;border-color:#e57373}
 .choice-card.locked{opacity:.55;border-style:dashed;cursor:default}
 .choice-card.primary-card{border:2px solid var(--marigold);background:var(--mari-soft)}
 .daily-head{display:flex;align-items:center;gap:12px;margin:0 0 6px}
@@ -3362,7 +3387,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   }
   function migrate(o) { const f = freshState(); for (const k in f) if (!(k in o)) o[k] = f[k]; for (const k in f.settings) if (!(k in o.settings)) o.settings[k] = f.settings[k]; return o; }
 
-  const APP_VERSION = "3.3 (Dec 5)";
+  const APP_VERSION = "3.4 (Dec 5)";
   /* ---------------- backups (code text; works anywhere copy/paste works) ---------------- */
   const b64 = bytes => { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s); };
   const unb64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
@@ -3634,7 +3659,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     if (laps > S.laps.n) {
       if (laps >= 1) updateStreak();
       const best = Math.max(0, ...Object.entries(S.daily).filter(([d]) => +d !== T).map(([, v]) => v.ms || 0));
-      for (let k = S.laps.n + 1; k <= laps; k++) { const L = LAPS[Math.min(k, 3)] || { n: `${k}× ring 👑`, e: "👑", xp: 50, msg: "okay you're unstoppable" }; if (L.xp) gainXP(L.xp); if (k >= 2) celebrate(L.e, k > 3 ? `${k}× anillo 👑` : L.n, L.msg + (L.xp ? ` · +${L.xp} XP` : "")); }
+      for (let k = S.laps.n + 1; k <= laps; k++) { setTimeout(() => awardSticker(k === 1 ? "Daily 10 ✅" : k === 2 ? "Doble anillo 🔥" : "Triple anillo 💎", k >= 3 ? 1 : k === 2 ? 0.25 : 0.08), 3400 * (k - S.laps.n)); const L = LAPS[Math.min(k, 3)] || { n: `${k}× ring 👑`, e: "👑", xp: 50, msg: "okay you're unstoppable" }; if (L.xp) gainXP(L.xp); if (k >= 2) celebrate(L.e, k > 3 ? `${k}× anillo 👑` : L.n, L.msg + (L.xp ? ` · +${L.xp} XP` : "")); }
       S.laps.n = laps;
       if (todayMs() > best && best >= LAP_MS && !S.laps.pb) { S.laps.pb = 1; celebrate("👑", "New personal best!", `${Math.floor(todayMs() / 60000)} minutes — your most ever`); }
       save();
@@ -3728,7 +3753,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
         h("button", { class: "widget ringw", onclick: minutesSheet, "aria-label": `Today ${Math.floor(todayMs() / 60000)} minutes. Open minutes` }, minutesRing(todayMs()), h("div", { class: "lbl" }, `${Math.floor(todayMs() / 60000)} min today`)),
         h("button", { class: "widget ringw", onclick: progressScreen, "aria-label": "Spanish 2 readiness, open progress" }, ring(rd.frac, "Spanish 2 readiness"), h("div", { class: "lbl" }, "Spanish 2 ready"))),
       h("nav", { class: "apps", "aria-label": "Apps" },
-        appIcon("🎮", "Juegos", () => gamesSheet()), appIcon("🐾", "Amigos", amigosScreen), appIcon("📜", "Lista", listaScreen), appIcon("💬", "Chats", storyLog), appIcon("📒", "Apuntes", notesScreen),
+        appIcon("🎮", "Juegos", () => gamesSheet()), appIcon("📒", "Álbum", albumScreen), appIcon("🐾", "Amigos", amigosScreen), appIcon("📜", "Lista", listaScreen), appIcon("💬", "Chats", storyLog), appIcon("📒", "Apuntes", notesScreen),
         appIcon("📊", "Progreso", progressScreen), appIcon("📸", "Fotos", fotosScreen), appIcon("📰", "Lectura", readingScreen), appIcon("⚙️", "Ajustes", settingsScreen)));
     setScreen(node, { cls: "home-bg" });
   }
@@ -3860,8 +3885,167 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     const body = h("div", { class: "len-pick" },
       h("p", { class: "small" }, `Words from Chapter ${u} · ${UNITS[u - 1].ch} (plus earlier ones). Every minute counts ⏱️`), chips,
       h("button", { class: "choice-card games", onclick: () => { closeM(); loteria(u); } }, h("b", null, "🃏 Lotería"), h("span", null, "Mexican picture bingo. Churro calls a word — tap the picture. 4 in a row wins!")),
-      h("button", { class: "choice-card games", onclick: () => { closeM(); parejas(u); } }, h("b", null, "🧠 Parejas"), h("span", null, `Memory match: Spanish ↔ picture. ${best ? "Your best: " + best.t + "s" : "Beat the clock!"}`)));
+      h("button", { class: "choice-card games", onclick: () => { closeM(); parejas(u); } }, h("b", null, "🧠 Parejas"), h("span", null, `Memory match: Spanish ↔ picture. ${best ? "Your best: " + best.t + "s" : "Beat the clock!"}`)),
+      h("button", { class: "choice-card games", onclick: () => { closeM(); beatDrop(u); } }, h("b", null, "🎵 Beat Drop"), h("span", null, `Tap the right word on the beat — combos build the song. ${(S.games || {}).beat ? "High score: " + S.games.beat : "Sound on! 🔊"}`)),
+      h("button", { class: "choice-card games", onclick: () => { closeM(); lluvia(u); } }, h("b", null, "🌧️ Lluvia de palabras"), h("span", null, `Catch the falling word that matches. 60 seconds. ${(S.games || {}).lluvia ? "Best: " + S.games.lluvia : ""}`)),
+      h("button", { class: "choice-card", onclick: () => { closeM(); albumScreen(); } }, h("b", null, "📒 Álbum de México"), h("span", null, `${Object.keys(S.stickers || {}).length} / 36 stickers collected`)));
     const closeM = modal("🎮 Juegos", body, [{ label: "Close" }]);
+  }
+  /* ---------------- 📒 Álbum de México: stickers with Spanish names ---------------- */
+  const STICKERS = [
+    { page: "Animales", items: [["🐺", "el coyote"], ["🐶", "el perro"], ["🐦", "la paloma"], ["🐕", "el xoloitzcuintle"], ["🦗", "el chapulín"], ["🦜", "el loro"], ["🦎", "el ajolote"], ["🐍", "la serpiente"], ["🐦", "el colibrí"]] },
+    { page: "Comida", items: [["🌮", "los tacos"], ["🌽", "el elote"], ["🥐", "el pan dulce"], ["🥭", "el mango"], ["🍦", "el helado"], ["🥛", "la horchata"], ["🫔", "el tamal"], ["🍲", "el pozole"], ["🍫", "el chocolate"]] },
+    { page: "Lugares", items: [["🏠", "Coyoacán"], ["🛒", "el mercado"], ["🏫", "la prepa"], ["💙", "la Casa Azul"], ["🌳", "Chapultepec"], ["🎺", "Garibaldi"], ["🛶", "Xochimilco"], ["☀️", "Teotihuacán"], ["🇲🇽", "el Zócalo"]] },
+    { page: "Fiesta", items: [["🪅", "la piñata"], ["🎏", "el papel picado"], ["🪇", "las maracas"], ["🎸", "la guitarra"], ["🤼", "la lucha libre"], ["💀", "la calavera"], ["🐉", "el alebrije"], ["🌺", "las flores"], ["🎆", "los fuegos artificiales"]] }
+  ];
+  const stickerList = () => STICKERS.flatMap((p, pi) => p.items.map(([e, es], i) => ({ id: pi * 9 + i, e, es, page: p.page })));
+  function awardSticker(why, shinyChance) {
+    S.stickers = S.stickers || {};
+    const all = stickerList(), missing = all.filter(x => !S.stickers[x.id]);
+    const st0 = missing.length && Math.random() < 0.8 ? pick(missing) : pick(all);
+    const shiny = Math.random() < (shinyChance || 0.08);
+    const cur = S.stickers[st0.id] || { n: 0 };
+    const isNew = !cur.n; cur.n++; if (shiny) cur.shiny = 1; S.stickers[st0.id] = cur;
+    if (!isNew && !shiny) gainXP(10);
+    save();
+    setTimeout(() => celebrate(st0.e + (shiny ? "✨" : ""), shiny ? "¡Sticker brillante! ✨" : isNew ? "¡Nuevo sticker! 📒" : "Repetido (+10 XP)", `${st0.es} · ${why}`), 400);
+    return st0;
+  }
+  function albumScreen() {
+    S.stickers = S.stickers || {};
+    const all = stickerList(), got = all.filter(x => S.stickers[x.id]).length;
+    setScreen(h("div", { class: "page" }, topbar("📒 Álbum de México"), h("div", { class: "pad" },
+      h("p", { class: "lead" }, `${got} / ${all.length} stickers`), h("p", { class: "small" }, "Earn stickers from games, rings (10 / 20 / 30 min) and practice sessions. Tap one to hear its name. ✨ = shiny!"),
+      STICKERS.map((p, pi) => h("section", { class: "alb-page" }, h("h2", null, p.page, h("small", null, ` · ${p.items.filter((_, i) => S.stickers[pi * 9 + i]).length}/9`)),
+        h("div", { class: "alb-grid" }, p.items.map(([e, es], i) => { const s = S.stickers[pi * 9 + i]; return s
+          ? h("button", { class: "alb-st" + (s.shiny ? " shiny" : ""), onclick: () => speak(es), "aria-label": es }, h("span", { class: "alb-e", "aria-hidden": "true" }, e), h("small", { lang: "es" }, es), s.n > 1 ? h("i", { class: "alb-n" }, "×" + s.n) : null)
+          : h("div", { class: "alb-st empty", "aria-label": "Not collected yet" }, h("span", { class: "alb-e" }, "?"), h("small", null, "#" + (pi * 9 + i + 1))); })))))));
+  }
+
+  /* ---------------- 🌧️ Lluvia de palabras ---------------- */
+  function lluvia(u) {
+    const ids = gamePool(u, 14);
+    if (ids.length < 8) { toast("Learn a few more words first, then come back 🌧️"); return; }
+    const G = gameShell("Lluvia de palabras", () => home());
+    let score = 0, target = null, t0 = Date.now(), over = false, spawnT = null, speed = 5200;
+    const sky = h("div", { class: "rain-sky" }), tgt = h("div", { class: "rain-target", "aria-live": "polite" }), info = h("div", { class: "small" }, "0 · 60s");
+    const word = id => fill(ITEM[id].canonRaw);
+    function newTarget() { target = pick(ids.filter(x => x !== target)); tgt.innerHTML = ""; tgt.append(h("span", { class: "lc-e" }, ITEM[target].e), h("b", null, ITEM[target].en.replace(/^the /, ""))); spawn(target); }
+    function spawn(id) {
+      if (over) return;
+      id = id || (Math.random() < 0.45 ? target : pick(ids));
+      const lane = Math.floor(Math.random() * 3);
+      const d = h("button", { class: "drop", style: `left:${4 + lane * 32}%;animation-duration:${speed}ms`, lang: "es" }, word(id));
+      d.addEventListener("click", () => {
+        if (over || d.classList.contains("pop")) return;
+        if (id === target) { score++; d.classList.add("pop"); speak(word(id)); try { record(id, "ok", { lv: 1, countable: isDue(id), tap: true }); } catch (x) {} speed = Math.max(2800, speed - 120); setTimeout(() => d.remove(), 300); [...sky.querySelectorAll(".drop")].forEach(x => { if (x !== d && x.textContent === word(id)) x.remove(); }); newTarget(); }
+        else { d.classList.add("nope"); setTimeout(() => d.classList.remove("nope"), 400); }
+      });
+      d.addEventListener("animationend", () => { if (id === target && !over && d.isConnected) { d.remove(); if (![...sky.querySelectorAll(".drop")].some(x => x.textContent === word(target))) spawn(target); } else d.remove(); });
+      sky.append(d);
+    }
+    const loop = () => { if (over) return; spawn(); const left = 60 - Math.floor((Date.now() - t0) / 1000); info.textContent = `${score} · ${Math.max(0, left)}s`; if (left <= 0) return end(); spawnT = setTimeout(loop, Math.max(650, speed / 4)); };
+    function end() {
+      over = true; clearTimeout(spawnT); G.tickG(); sky.innerHTML = "";
+      S.games = S.games || {}; const prev = S.games.lluvia || 0, pb = score > prev; if (pb) S.games.lluvia = score;
+      gainXP(15); save();
+      celebrate("🌧️", pb ? "New best! 👑" : "¡Tiempo!", `${score} words caught · +15 XP`);
+      if (score >= 5) awardSticker("Lluvia de palabras");
+      sky.append(h("div", { class: "rain-end" }, h("b", null, `${score} words caught`), h("small", null, `Best: ${Math.max(prev, score)}`)));
+      G.box.append(h("div", { class: "tip-btns" }, h("button", { class: "btn", onclick: () => G.close() }, "Done"), h("button", { class: "btn primary", onclick: () => { G.wrap.remove(); lluvia(u); } }, "Play again 🔁")));
+    }
+    const close0 = G.close; G.close = () => { over = true; clearTimeout(spawnT); close0(); };
+    G.box.append(h("div", { class: "fc-top" }, h("span", { class: "tip-kicker" }, "🌧️ Lluvia"), info, h("button", { class: "icon-btn", "aria-label": "Close", onclick: () => G.close() }, "✕")),
+      h("p", { class: "small center" }, "Tap the falling word that means:"), tgt, sky);
+    newTarget(); loop();
+  }
+
+  /* ---------------- 🎵 Beat Drop: tap the right word on the beat ---------------- */
+  let AC = null;
+  function beatAudio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; } catch (x) { return null; } }
+  function drum(ac, t, kind) {
+    const g = ac.createGain(); g.connect(ac.destination);
+    if (kind === "kick") { const o = ac.createOscillator(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12); g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25); o.connect(g); o.start(t); o.stop(t + 0.26); return; }
+    const len = kind === "hat" ? 0.04 : 0.15, buf = ac.createBuffer(1, Math.floor(ac.sampleRate * len), ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    const src = ac.createBufferSource(); src.buffer = buf; const f = ac.createBiquadFilter(); f.type = kind === "hat" ? "highpass" : "bandpass"; f.frequency.value = kind === "hat" ? 7000 : 1800;
+    g.gain.setValueAtTime(kind === "hat" ? 0.25 : 0.5, t); src.connect(f); f.connect(g); src.start(t);
+  }
+  function tone(ac, t, freq, dur, type, vol) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(freq, t); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.02); }
+  function beatQuestions(u, n) {
+    const verbs = Object.keys(S.items).filter(id => ITEM[id] && ITEM[id].t === "j" && st(id).intro);
+    const words = gamePool(u, 16);
+    const qs = [];
+    for (let k = 0; k < n; k++) {
+      if (verbs.length >= 5 && k % 2 === 0) {
+        const id = pick(verbs), it = ITEM[id], v = VERBS[it.verb], right = v.f[it.p];
+        const wrong = shuffle(v.f.filter((f, p) => p !== it.p && f !== right)).slice(0, 2);
+        qs.push({ id, ask: `${it.verb} → ${PERSONS[it.p].split(" / ")[0]}`, right, opts: shuffle([right, ...wrong]) });
+      } else if (words.length >= 3) {
+        const id = pick(words), right = fill(ITEM[id].canonRaw), wrong = shuffle(words.filter(x => x !== id)).slice(0, 2).map(x => fill(ITEM[x].canonRaw));
+        qs.push({ id, ask: `${ITEM[id].e} ${ITEM[id].en.replace(/^the /, "")}`, right, opts: shuffle([right, ...wrong]) });
+      }
+    }
+    return qs;
+  }
+  function beatDrop(u) {
+    const qs = beatQuestions(u, 16);
+    if (qs.length < 8) { toast("Learn a few more words first, then come back 🎵"); return; }
+    const ac = beatAudio();
+    const G = gameShell("Beat Drop", () => home());
+    const BPM = 92, beat = 60 / BPM, bar = beat * 4;
+    let k = -1, combo = 0, best = 0, score = 0, hits = 0, answered = false, over = false, timer = null, t0 = null, schedT = null, nextBeat = 0, beatN = 0;
+    const dots = h("div", { class: "bd-dots", "aria-hidden": "true" }, [0, 1, 2, 3].map(() => h("i")));
+    const askEl = h("div", { class: "bd-ask" }), opts = h("div", { class: "bd-opts" }), hud = h("div", { class: "bd-hud" }), stage = h("div", { class: "bd-stage" }, h("div", { class: "bd-eq", "aria-hidden": "true" }, [...Array(7)].map(() => h("i"))));
+    const setHud = () => { hud.innerHTML = ""; hud.append(h("span", null, `🎵 ${k + 1}/${qs.length}`), h("b", null, score + " pts"), h("span", { class: combo >= 3 ? "hot" : "" }, combo >= 2 ? `🔥 combo ×${combo}` : "")); };
+    function schedule() {
+      if (!ac || over) return;
+      while (nextBeat < ac.currentTime + 0.12) {
+        const b = beatN % 4;
+        drum(ac, nextBeat, (b === 0 || b === 2) ? "kick" : "hat");
+        drum(ac, nextBeat + beat / 2, "hat");
+        if (combo >= 3 && (b === 1 || b === 3)) drum(ac, nextBeat, "snare");
+        if (combo >= 6) tone(ac, nextBeat, [55, 55, 65.4, 49][Math.floor(beatN / 4) % 4] * (b === 3 ? 1.5 : 1), beat * 0.8, "triangle", 0.35);
+        if (combo >= 10) [0, 0.25, 0.5, 0.75].forEach((o, j) => tone(ac, nextBeat + o * beat, [440, 523.3, 659.3, 523.3][j] * ([1, 1, 1.189, 0.891][Math.floor(beatN / 4) % 4]), beat * 0.2, "square", 0.05));
+        nextBeat += beat; beatN++;
+      }
+      schedT = setTimeout(schedule, 25);
+    }
+    function lightDots() { if (over) return; const p = ((performance.now() - t0) / 1000) % bar; [...dots.children].forEach((d, i) => d.classList.toggle("on", Math.floor(p / beat) === i)); stage.classList.toggle("pulse", (p % beat) < 0.12); requestAnimationFrame(lightDots); }
+    function nextQ() {
+      if (over) return;
+      if (k >= 0 && !answered) { combo = 0; stage.classList.add("miss"); setTimeout(() => stage.classList.remove("miss"), 300); }
+      k++; if (k >= qs.length) return end();
+      answered = false; const q = qs[k]; askEl.textContent = q.ask; opts.innerHTML = "";
+      q.opts.forEach(o => opts.append(h("button", { class: "bd-opt", lang: "es", onclick: ev => pickOpt(ev.currentTarget, o) }, o)));
+      setHud();
+    }
+    function pickOpt(btn, o) {
+      if (answered || over) return; answered = true; const q = qs[k];
+      if (o === q.right) { combo++; hits++; best = Math.max(best, combo); score += 100 * Math.min(4, 1 + Math.floor(combo / 3)); btn.classList.add("right"); try { record(q.id, "ok", { lv: 1, countable: isDue(q.id), tap: true }); } catch (x) {} if (combo === 3 || combo === 6 || combo === 10) { const f = h("div", { class: "bd-flash" }, combo === 3 ? "🥁 drums unlocked!" : combo === 6 ? "🎸 bass unlocked!" : "🎹 melody unlocked!"); stage.append(f); setTimeout(() => f.remove(), 1400); } }
+      else { combo = 0; btn.classList.add("wrong"); [...opts.children].forEach(b => { if (b.textContent === q.right) b.classList.add("right"); }); if (ac) tone(ac, ac.currentTime, 110, 0.25, "sawtooth", 0.15); }
+      [...opts.children].forEach(b => b.disabled = true); setHud();
+    }
+    function end() {
+      over = true; clearInterval(timer); clearTimeout(schedT); G.tickG();
+      S.games = S.games || {}; const prev = S.games.beat || 0, pb = score > prev; if (pb) S.games.beat = score;
+      gainXP(20); save();
+      celebrate("🎵", pb ? "New high score! 👑" : "¡Qué ritmo!", `${score} pts · ${hits}/${qs.length} · best combo ×${best} · +20 XP`);
+      if (hits >= 8) awardSticker("Beat Drop");
+      askEl.textContent = `${hits}/${qs.length} on the beat · best combo ×${best}`; opts.innerHTML = "";
+      G.box.append(h("div", { class: "tip-btns" }, h("button", { class: "btn", onclick: () => G.close() }, "Done"), h("button", { class: "btn primary", onclick: () => { G.wrap.remove(); beatDrop(u); } }, "Play again 🔁")));
+    }
+    const close0 = G.close; G.close = () => { over = true; clearInterval(timer); clearTimeout(schedT); close0(); };
+    const start = () => {
+      startBtn.remove(); t0 = performance.now();
+      if (ac) { nextBeat = ac.currentTime + 0.05; schedule(); }
+      lightDots(); nextQ(); timer = setInterval(nextQ, bar * 1000);
+    };
+    const startBtn = h("button", { class: "btn primary big", onclick: start }, "▶ Drop the beat");
+    G.box.append(h("div", { class: "fc-top" }, h("span", { class: "tip-kicker" }, "🎵 Beat Drop"), h("button", { class: "icon-btn", "aria-label": "Close", onclick: () => G.close() }, "✕")),
+      hud, stage, dots, askEl, opts,
+      h("p", { class: "small center" }, "Tap the right Spanish before the 4 beats end. Combos add drums 🥁, bass 🎸 and melody 🎹."), startBtn);
+    setHud(); askEl.textContent = "Ready?";
   }
   function loteria(u) {
     const ids = gamePool(u, 22);
@@ -3898,7 +4082,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     }
     function end(win) {
       won = true; G.tickG(); gainXP(win ? 25 : 8); save();
-      if (win) celebrate("🃏", "¡LOTERÍA!", `+25 XP · ${k + 1} cards called`);
+      if (win) { celebrate("🃏", "¡LOTERÍA!", `+25 XP · ${k + 1} cards called`); awardSticker("Lotería"); }
       G.box.append(h("div", { class: "tip-btns" }, h("button", { class: "btn", onclick: () => { G.close(); } }, "Done"), h("button", { class: "btn primary", onclick: () => { G.wrap.remove(); loteria(u); } }, "Play again 🔁")));
       caller.innerHTML = ""; caller.append(h("b", null, win ? "¡Lotería! 🎉" : "Out of cards — so close! 🙂"));
     }
@@ -3941,7 +4125,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       S.games = S.games || {}; const key = "parejas" + u, prev = S.games[key];
       const pb = !prev || secs < prev.t; if (pb) S.games[key] = { t: secs, m: moves };
       gainXP(20); save();
-      celebrate("🧠", pb ? "New best time! 👑" : "¡Todas las parejas!", `${secs}s · ${moves} moves · +20 XP`);
+      celebrate("🧠", pb ? "New best time! 👑" : "¡Todas las parejas!", `${secs}s · ${moves} moves · +20 XP`); awardSticker("Parejas");
       G.box.append(h("div", { class: "tip-btns" }, h("button", { class: "btn", onclick: () => G.close() }, "Done"), h("button", { class: "btn primary", onclick: () => { G.wrap.remove(); parejas(u); } }, "Play again 🔁")));
     }
     G.box.append(h("div", { class: "fc-top" }, h("span", { class: "tip-kicker" }, "🧠 Parejas"), info, h("button", { class: "icon-btn", "aria-label": "Close", onclick: () => G.close() }, "✕")), grid);
