@@ -397,6 +397,7 @@ select{border:2px solid var(--line);border-radius:12px;padding:8px 10px;backgrou
 .tip-btns{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tip-dots{display:flex;gap:5px;justify-content:center;flex:1}.tip-dots i{width:7px;height:7px;border-radius:50%;background:var(--track)}.tip-dots i.on{background:var(--pink);width:18px;border-radius:99px}
 .truco{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}.truco p{margin:2px 0 0;font-size:.9rem}.tr-ic{flex:none}
+table.conj tr.vos td,.notes tr.vos td{color:var(--muted);font-style:italic;font-size:.88em}
 .fc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .fc-lead{font-weight:800;text-align:center;margin:2px 0 8px}
 .fc{display:block;width:100%;min-height:210px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 14px;box-shadow:0 6px 18px rgba(0,0,0,.06);cursor:pointer;animation:pop .3s both;text-align:center}
@@ -1004,6 +1005,184 @@ C(7, "Tú ___ mucho. (dormir)", "duermes", "You sleep a lot.", { tag: "boot", d:
 C(7, "La película ___ a las siete. (empezar)", "empieza", "The movie starts at seven.", { tag: "boot", d: ["empeza", "empiezan", "empezamos"] });
 C(7, "Nosotros ___ a casa a las seis. (volver)", "volvemos", "We come back home at six.", { tag: "boot", d: ["vuelvemos", "vuelven", "vuelvo"] });
 
+/* ---------------- UNIT 8 · Teotihuacán — ¿Cómo somos? (Reporteros, unidad preliminar: 2.1–2.2) ---------------- */
+UNITS.push({ id: 8, ch: "¿Cómo somos?", en: "What are we like?", topic: "Descriptions with ser, adjective agreement, likes & opinions", sp: "vale", level: "S2", emoji: "🔺" });
+V(8, "active", ["activo", "activa"], "🏃", { note: "Adjectives match the person: activo / activa / activos / activas." });
+V(8, "boring", ["aburrido", "aburrida"], "🥱", { note: "SER aburrido = boring (personality). ESTAR aburrido = bored (right now)." });
+V(8, "hard-working", ["trabajador", "trabajadora"], "💼", { note: "Ends in a consonant but still changes: trabajador / trabajadora / trabajadores / trabajadoras." });
+V(8, "intellectual", "intelectual", "🧐", { note: "Same for boys and girls. Plural: intelectuales." });
+V(8, "outgoing", ["extrovertido", "extrovertida"], "🗣️");
+V(8, "romantic", ["romántico", "romántica"], "💘");
+V(8, "silly / foolish", ["tonto", "tonta"], "🤪");
+V(8, "unfriendly / mean", ["antipático", "antipática"], "😠", { note: "The opposite of simpático." });
+V(8, "athletic", ["atlético", "atlética"], "🏅");
+V(8, "blond", ["rubio", "rubia"], "👱");
+V(8, "dark-haired / dark-skinned", ["moreno", "morena"], "🧑🏽");
+V(8, "tall", ["alto", "alta"], "🦒");
+V(8, "short (height)", ["bajo", "baja"], "🐭", { note: "Short in height = bajo. (Short in length = corto.)" });
+V(8, "pretty / quite", "bastante", "➕", { note: "Eres bastante rubio = You're kind of / pretty blond." });
+V(8, "kind of / somewhat", "algo", "🤏", { note: "Es algo divertido = It's kind of fun." });
+V(8, "awful", ["pésimo", "pésima"], "👎");
+V(8, "awesome", ["fenomenal"], "🤩");
+V(8, "great", ["formidable"], "👍");
+V(8, "delicious", ["delicioso", "deliciosa"], "😋");
+V(8, "horrible", "horrible", "🤢");
+V(8, "interesting", "interesante", "🤔");
+V(8, "It's all the same to me.", ["Me da igual."], "🤷");
+V(8, "chess", "el ajedrez", "♟️", { art: 1 });
+V(8, "animals", "los animales", "🐾", { art: 1 });
+V(8, "cars", "los carros", "🚗", { art: 1, note: "In Spain: los coches." });
+V(8, "Chinese food", "la comida china", "🥡", { art: 1 });
+V(8, "Italian food", "la comida italiana", "🍝", { art: 1 });
+V(8, "Mexican food", "la comida mexicana", "🌮", { art: 1 });
+V(8, "sports", "los deportes", "🏀", { art: 1 });
+V(8, "parties", "las fiestas", "🎉", { art: 1 });
+V(8, "fruit", "las frutas", "🍓", { art: 1 });
+V(8, "hamburgers", "las hamburguesas", "🍔", { art: 1 });
+V(8, "ice cream", "el helado", "🍦", { art: 1 });
+V(8, "adventure books", "los libros de aventuras", "📕", { art: 1 });
+V(8, "romance books", "los libros de amor", "📖", { art: 1 });
+V(8, "science fiction movies", "las películas de ciencia ficción", "🚀", { art: 1 });
+V(8, "horror movies", "las películas de terror", "👻", { art: 1 });
+V(8, "mystery movies", "las películas de misterio", "🕵️", { art: 1 });
+V(8, "vegetables", "las verduras", "🥦", { art: 1 });
+N(8, 101, "ciento uno");
+N(8, 102, "ciento dos");
+N(8, 150, "ciento cincuenta");
+S(8, "What are you like?", ["¿Cómo eres?", "¿Cómo eres tú?"], { tag: "ser" });
+S(8, "What's Paco like?", ["¿Cómo es Paco?"], { tag: "ser" });
+S(8, "What are they like?", ["¿Cómo son[ ellos| ellas|]?"], { tag: "ser" });
+S(8, "Paco is dark-haired. He is tall.", ["Paco es moreno. [Él |]es alto."], { tag: "agree" });
+S(8, "I'm short and athletic.", ["[Yo |]soy [baja y atlética|bajo y atlético]."], { tag: "agree", note: "Girls: baja y atlética. Boys: bajo y atlético." });
+S(8, "We are intelligent.", ["[Nosotros |Nosotras |]somos inteligentes."], { tag: "agree" });
+S(8, "They are romantic.", ["[Ellos |]son románticos.", "[Ellas |]son románticas."], { tag: "agree" });
+S(8, "Are you funny?", ["¿Eres [cómico|cómica]?", "¿Tú eres [cómico|cómica]?"], { tag: "ser" });
+S(8, "No, I'm not funny.", ["No, [yo |]no soy [cómico|cómica]."], { tag: "ser" });
+S(8, "My friends are hard-working.", ["Mis amigos son trabajadores.", "Mis amigas son trabajadoras."], { tag: "agree" });
+S(8, "My sister is pretty blond.", ["Mi hermana es bastante rubia."], { tag: "agree" });
+S(8, "He's a little silly.", ["[Él |]es un poco tonto."], { tag: "agree" });
+S(8, "She is also intelligent.", ["También [ella |]es inteligente.", "[Ella |]también es inteligente."] );
+S(8, "The class is boring.", ["La clase es aburrida."], { tag: "agree", note: "SER aburrido = boring. ESTAR aburrido = bored." });
+S(8, "How old is María?", ["¿Cuántos años tiene María?"]);
+S(8, "She's twenty-one years old.", ["[Ella |]tiene veintiún años."], { note: "Veintiuno drops the -o before a noun: veintiún años." });
+S(8, "When is your birthday?", ["¿Cuándo es tu cumpleaños?"]);
+S(8, "When is Ana's birthday?", ["¿Cuándo es el cumpleaños de Ana?"], { note: "Ana's birthday = el cumpleaños de Ana (no 's in Spanish)." });
+S(8, "It's November 24th.", ["Es el veinticuatro de noviembre."]);
+S(8, "Do you like hamburgers?", ["¿Te gustan las hamburguesas?"], { tag: "gustar" });
+S(8, "Yes, I like them a lot.", ["Sí, me gustan mucho."], { tag: "gustar" });
+S(8, "Do you like pizza or ice cream more?", ["¿Te gusta más la pizza o el helado?", "¿Qué te gusta más, la pizza o el helado?"], { tag: "gustar" });
+S(8, "I like ice cream more.", ["Me gusta más el helado.", "A mí me gusta más el helado."], { tag: "gustar" });
+S(8, "I like horror movies more.", ["Me gustan más las películas de terror.", "A mí me gustan más las películas de terror."], { tag: "gustar" });
+S(8, "What's chess like?", ["¿Cómo es el ajedrez?"]);
+S(8, "It's kind of fun.", ["Es algo divertido."]);
+S(8, "The pizza is really delicious.", ["La pizza es muy deliciosa."], { tag: "agree" });
+S(8, "The movie is awful.", ["La película es pésima."], { tag: "agree" });
+S(8, "Mystery movies are interesting.", ["Las películas de misterio son interesantes."], { tag: "agree" });
+S(8, "Sports are pretty good.", ["Los deportes son bastante buenos."], { tag: "agree" });
+C(8, "Mi hermana es ___ . (alto)", "alta", "My sister is tall.", { tag: "agree", d: ["alto", "altos", "altas"] });
+C(8, "Mis amigos son ___ . (simpático)", "simpáticos", "My friends are nice.", { tag: "agree", d: ["simpático", "simpáticas", "simpática"] });
+C(8, "Las chicas son ___ . (trabajador)", "trabajadoras", "The girls are hard-working.", { tag: "agree", d: ["trabajadores", "trabajadora", "trabajadors"] });
+C(8, "Ellos son ___ . (intelectual)", "intelectuales", "They are intellectual.", { tag: "agree", d: ["intelectuals", "intelectual", "intelectualos"] });
+C(8, "La pizza es ___ . (delicioso)", "deliciosa", "The pizza is delicious.", { tag: "agree", d: ["delicioso", "deliciosos", "deliciosas"] });
+C(8, "¿Te ___ los deportes?", "gustan", "Do you like sports?", { tag: "gustar", d: ["gusta", "gustas", "gusto"] });
+C(8, "Me ___ más la música.", "gusta", "I like music more.", { tag: "gustar", d: ["gustan", "gusto", "gustas"] });
+C(8, "¿Cómo ___ tú?", "eres", "What are you like?", { tag: "ser", d: ["es", "son", "estás"] });
+C(8, "¿Cómo ___ tus padres?", "son", "What are your parents like?", { tag: "ser", d: ["es", "eres", "están"] });
+C(8, "Tengo ___ años. (21)", "veintiún", "I'm 21 years old.", { d: ["veintiuno", "veinte y uno", "veintiuna"] });
+C(8, "El libro tiene ___ páginas. (100)", "cien", "The book has 100 pages.", { d: ["ciento", "cientos", "cien y"] });
+C(8, "La clase es ___ . (boring)", "aburrida", "The class is boring.", { tag: "agree", d: ["aburrido", "aburridas", "aburrida es"] });
+
+/* ---------------- UNIT 9 · El Zócalo — Mi rutina y mi ropa (reflexive verbs, llevar, clothes, colors) ---------------- */
+UNITS.push({ id: 9, ch: "Mi rutina y mi ropa", en: "My routine & my clothes", topic: "Reflexive verbs, daily routine, llevar, clothes & colors", sp: "gaby", level: "S2", emoji: "✨" });
+Object.assign(VERBS, {
+  llevar: { en: "to wear / to carry", f: ["llevo", "llevas", "lleva", "llevamos", "llevan"], type: "ar", vos: "lleváis" },
+  levantarse: { en: "to get up", f: ["me levanto", "te levantas", "se levanta", "nos levantamos", "se levantan"], type: "irr", vos: "os levantáis", tip: "Reflexive: me / te / se / nos / se ride along in front of a regular -ar verb. Levantarse = to get (yourself) up." },
+  despertarse: { en: "to wake up", f: ["me despierto", "te despiertas", "se despierta", "nos despertamos", "se despiertan"], type: "irr", stem: "e→ie", vos: "os despertáis", tip: "Reflexive AND a boot verb (e→ie): me despierto… but nos despertamos." },
+  acostarse: { en: "to go to bed", f: ["me acuesto", "te acuestas", "se acuesta", "nos acostamos", "se acuestan"], type: "irr", stem: "o→ue", vos: "os acostáis", tip: "Reflexive AND a boot verb (o→ue): me acuesto… but nos acostamos." },
+  ducharse: { en: "to shower", f: ["me ducho", "te duchas", "se ducha", "nos duchamos", "se duchan"], type: "irr", vos: "os ducháis", tip: "Reflexive: me / te / se / nos / se + regular -ar endings." },
+  lavarse: { en: "to wash (yourself)", f: ["me lavo", "te lavas", "se lava", "nos lavamos", "se lavan"], type: "irr", vos: "os laváis", tip: "Reflexive: me lavo las manos = I wash my hands (Spanish uses las, not mis)." },
+  cepillarse: { en: "to brush (hair / teeth)", f: ["me cepillo", "te cepillas", "se cepilla", "nos cepillamos", "se cepillan"], type: "irr", vos: "os cepilláis", tip: "Reflexive: me cepillo los dientes = I brush my teeth (los, not mis)." }
+});
+V(9, "to get up", "levantarse", "🌅");
+V(9, "to wake up", "despertarse", "⏰", { note: "Boot verb e→ie: me despierto." });
+V(9, "to go to bed", "acostarse", "🛏️", { note: "Boot verb o→ue: me acuesto." });
+J(9, "levantarse");
+S(9, "I get up at seven.", ["[Yo |]me levanto a las siete."], { tag: "refl" });
+S(9, "They get up at six in the morning.", ["[Ellos |Ellas |]se levantan a las seis de la mañana."], { tag: "refl" });
+S(9, "Churro gets up at seven in the morning.", ["Churro se levanta a las siete de la mañana."], { tag: "refl" });
+C(9, "Nosotros ___ a las siete. (levantarse)", "nos levantamos", "We get up at seven.", { tag: "refl", d: ["se levantamos", "nos levantan", "me levantamos"] });
+J(9, "despertarse");
+S(9, "I wake up at six.", ["[Yo |]me despierto a las seis."], { tag: "refl" });
+C(9, "¿A qué hora ___ despiertas?", "te", "What time do you wake up?", { tag: "refl", d: ["se", "me", "nos"] });
+V(9, "to shower", "ducharse", "🚿");
+V(9, "to wash (yourself)", "lavarse", "🧼");
+V(9, "the hands", "las manos", "🙌", { art: 1, note: "La mano ends in -o but is feminine!" });
+J(9, "ducharse");
+S(9, "You shower at night.", ["[Tú |]te duchas por la noche."], { tag: "refl" });
+C(9, "Tú ___ por la mañana. (ducharse)", "te duchas", "You shower in the morning.", { tag: "refl", d: ["se duchas", "te ducha", "me duchas"] });
+S(9, "We wash our hands a lot.", ["[Nosotros |]nos lavamos las manos mucho.", "[Nosotros |]nos lavamos mucho las manos."], { tag: "refl", note: "Body parts take el / la / los / las, not our: las manos." });
+V(9, "to wear", "llevar", "👕");
+V(9, "the T-shirt", "la camiseta", "👕", { art: 1 });
+V(9, "the pants", "los pantalones", "👖", { art: 1 });
+V(9, "the shoes", "los zapatos", "👟", { art: 1 });
+V(9, "black", ["negro", "negra"], "⚫");
+V(9, "blue", "azul", "🔵", { note: "Same for boys and girls. Plural: azules." });
+J(9, "llevar");
+S(9, "What are you wearing?", ["¿Qué llevas?", "¿Qué llevas hoy?"]);
+S(9, "I'm wearing a blue T-shirt.", ["[Yo |]llevo una camiseta azul."], { tag: "color", note: "The color goes AFTER the thing: una camiseta azul." });
+S(9, "We wear black shoes.", ["[Nosotros |]llevamos zapatos negros."], { tag: "color" });
+C(9, "Yo ___ una chaqueta. (llevar)", "llevo", "I'm wearing a jacket.", { d: ["lleva", "llevas", "me llevo"] });
+V(9, "the dress", "el vestido", "👗", { art: 1 });
+V(9, "red", ["rojo", "roja"], "🔴");
+V(9, "white", ["blanco", "blanca"], "⚪");
+S(9, "She's wearing a red dress.", ["[Ella |]lleva un vestido rojo."], { tag: "color" });
+J(9, "acostarse");
+S(9, "I go to bed.", ["[Yo |]me acuesto."], { tag: "refl" });
+C(9, "Yo ___ a las once. (acostarse)", "me acuesto", "I go to bed at eleven.", { tag: "refl", d: ["me acosto", "se acuesta", "me acuestas"] });
+V(9, "to brush (hair / teeth)", "cepillarse", "🪥");
+V(9, "the teeth", "los dientes", "🦷", { art: 1 });
+V(9, "the hair", "el pelo", "💁", { art: 1 });
+J(9, "cepillarse");
+J(9, "lavarse");
+S(9, "I brush my teeth.", ["[Yo |]me cepillo los dientes."], { tag: "refl", note: "los dientes, not mis dientes." });
+S(9, "She brushes her hair.", ["[Ella |]se cepilla el pelo."], { tag: "refl" });
+C(9, "Ella ___ el pelo. (secarse)", "se seca", "She dries her hair.", { tag: "refl", d: ["me seca", "se seco", "te seca"] });
+V(9, "to dry (yourself)", "secarse", "🧴");
+V(9, "to shave", "afeitarse", "🪒");
+V(9, "to get ready / to get dressed up", "arreglarse", "💅");
+V(9, "to bathe", "bañarse", "🛁");
+V(9, "to hurry up", "darse prisa", "🏃‍♀️");
+V(9, "to put on makeup", "maquillarse", "💄");
+V(9, "to comb (your hair)", "peinarse", "💇");
+V(9, "the blouse", "la blusa", "👚", { art: 1 });
+V(9, "the boots", "las botas", "🥾", { art: 1 });
+V(9, "the socks", "los calcetines", "🧦", { art: 1 });
+V(9, "the shirt", "la camisa", "👔", { art: 1 });
+V(9, "the jacket", "la chaqueta", "🧥", { art: 1 });
+V(9, "the skirt", "la falda", "👗", { art: 1 });
+V(9, "the baseball cap", "la gorra", "🧢", { art: 1 });
+V(9, "the shorts", ["los pantalones cortos", "los shorts"], "🩳", { art: 1 });
+V(9, "the pajamas", "el pijama", "😴", { art: 1, note: "El pijama is singular in Spanish." });
+V(9, "the sweater", "el suéter", "🧶", { art: 1 });
+V(9, "yellow", ["amarillo", "amarilla"], "🟡");
+V(9, "orange (color)", ["anaranjado", "anaranjada"], "🟠");
+V(9, "brown", ["café", "marrón"], "🟤", { note: "In Mexico café is common; marrón is used too." });
+V(9, "gray", "gris", "🩶", { note: "Plural: grises." });
+V(9, "purple", ["morado", "morada"], "🟣");
+V(9, "pink", ["rosado", "rosada"], "🩷", { note: "Rosa is also common." });
+V(9, "green", "verde", "🟢", { note: "Plural: verdes." });
+S(9, "I put on makeup.", ["[Yo |]me maquillo."], { tag: "refl" });
+S(9, "You guys shave in the bathroom.", ["Ustedes se afeitan en el baño."], { tag: "refl" });
+S(9, "I get ready for the party.", ["[Yo |]me arreglo para la fiesta."], { tag: "refl" });
+S(9, "My jacket is green.", ["Mi chaqueta es verde."], { tag: "color" });
+S(9, "I need white socks.", ["Necesito calcetines blancos."], { tag: "color" });
+S(9, "Do you like the purple skirt?", ["¿Te gusta la falda morada?"], { tag: "color" });
+S(9, "The pants are gray.", ["Los pantalones son grises."], { tag: "color" });
+C(9, "Mis hermanas llevan faldas ___ . (rojo)", "rojas", "My sisters wear red skirts.", { tag: "color", d: ["rojo", "roja", "rojos"] });
+C(9, "Él lleva una gorra ___ . (blanco)", "blanca", "He's wearing a white cap.", { tag: "color", d: ["blanco", "blancas", "blancos"] });
+C(9, "Los zapatos son ___ . (negro)", "negros", "The shoes are black.", { tag: "color", d: ["negro", "negras", "negra"] });
+C(9, "Las camisetas son ___ . (azul)", "azules", "The T-shirts are blue.", { tag: "color", d: ["azul", "azulas", "azuls"] });
+
 /* ---------------- Story scenes ---------------- */
 /* message: {f, es|en, tr?}. f="lucia" with en = plain English line.
    choice: {choice:[{es, tr, ok, r:{f,es|en,tr}}]} ; wrong options get Lucía's nudge */
@@ -1175,6 +1354,26 @@ const READINGS = {
       { q: "¿Cuándo está cerrada la avenida para los carros?", tr: "When is the avenue closed to cars?", o: ["Los domingos por la mañana", "Los lunes por la noche", "Nunca"], a: 0 },
       { q: "¿Qué hacen muchas personas?", tr: "What do many people do?", o: ["Duermen", "Corren, caminan o andan en bicicleta", "Comen pizza"], a: 1 },
       { q: "¿Qué le gusta hacer a Valeria?", tr: "What does Valeria like to do?", o: ["Cocinar", "Nadar", "Andar en bicicleta"], a: 2 }] }
+  ,8: { title: "Mis amigos de Teotihuacán", lines: [
+    ["Hoy estoy en Teotihuacán con mis amigos.", "Today I'm in Teotihuacán with my friends."],
+    ["Valeria es alta, morena y muy extrovertida.", "Valeria is tall, dark-haired and very outgoing."],
+    ["Diego es bastante atlético, pero un poco perezoso por la mañana.", "Diego is pretty athletic, but a little lazy in the morning."],
+    ["A Valeria le gustan las películas de terror. A Diego le gusta más el ajedrez.", "Valeria likes horror movies. Diego likes chess more."],
+    ["¿Y la pirámide? ¡Es fenomenal!", "And the pyramid? It's awesome!"]],
+    qs: [
+      { q: "¿Cómo es Valeria?", tr: "What is Valeria like?", o: ["Baja y tímida", "Alta y extrovertida", "Rubia y seria"], a: 1 },
+      { q: "¿Qué le gusta más a Diego?", tr: "What does Diego like more?", o: ["El ajedrez", "Las películas de terror", "El helado"], a: 0 },
+      { q: "¿Cómo es la pirámide?", tr: "What's the pyramid like?", o: ["Pésima", "Aburrida", "Fenomenal"], a: 2 }] }
+  ,9: { title: "La rutina de Gabriela", lines: [
+    ["Gabriela se despierta a las seis de la mañana.", "Gabriela wakes up at six in the morning."],
+    ["Se ducha, se maquilla y se arregla para el trabajo.", "She showers, puts on makeup and gets ready for work."],
+    ["Hoy lleva una chaqueta morada y botas negras.", "Today she's wearing a purple jacket and black boots."],
+    ["Por la noche, se cepilla los dientes y se acuesta a las once.", "At night, she brushes her teeth and goes to bed at eleven."],
+    ["Pero esta noche no se acuesta temprano: ¡hay fiesta en el Zócalo!", "But tonight she isn't going to bed early: there's a party at the Zócalo!"]],
+    qs: [
+      { q: "¿A qué hora se despierta Gabriela?", tr: "What time does Gabriela wake up?", o: ["A las seis", "A las ocho", "A las once"], a: 0 },
+      { q: "¿Qué lleva hoy?", tr: "What is she wearing today?", o: ["Un vestido rojo", "Una chaqueta morada", "Una gorra verde"], a: 1 },
+      { q: "¿Por qué no se acuesta temprano esta noche?", tr: "Why isn't she going to bed early tonight?", o: ["Porque está enferma", "Porque hay fiesta en el Zócalo", "Porque tiene examen"], a: 1 }] }
   ,7: { title: "Un domingo en Xochimilco", lines: [
     ["Xochimilco está en el sur de la Ciudad de México.", "Xochimilco is in the south of Mexico City."],
     ["Tiene muchos canales y trajineras de muchos colores.", "It has lots of canals and very colorful boats."],
@@ -1194,6 +1393,8 @@ const WRITING = {
   3: { pic: "🎒 📚 ✏️ 🧮", prompt: "Describe what's in your backpack and what you study.", model: "En mi mochila hay un cuaderno, un lápiz y una calculadora. Estudio español y matemáticas.", check: ["Used hay (there is/are)", "Used un/una correctly (un cuaderno, una calculadora)", "Conjugated an -ar verb for yo (estudio)", "Languages written in lowercase"] },
   4: { pic: "👨‍👩‍👧 🐈", prompt: "Describe a family member or a pet: name, age, and two personality traits.", model: "Mi gato se llama Churro. Tiene tres años. Es perezoso y muy simpático.", check: ["Used se llama for the name", "Used TENER for age", "Used SER for personality", "Adjectives match gender (simpático/simpática)"] },
   5: { pic: "🏠 😴 📚", prompt: "Say where you are right now, how you feel, and describe the place.", model: "Estoy en casa. Estoy cansada pero contenta. Mi casa es grande y bonita.", check: ["Used ESTAR for location", "Used ESTAR for feelings", "Used SER to describe what the place is like", "Adjectives match gender"] },
+  9: { pic: "⏰ 🚿 👕 🛏️", prompt: "Describe your morning routine (3 reflexive verbs with times) and what you're wearing today.", model: "Me despierto a las seis y media. Me ducho y me cepillo los dientes. Hoy llevo una camiseta azul y unos pantalones negros.", check: ["Used me + verb (me levanto, me ducho…)", "Used a las + time", "Used llevo + clothing", "Colors come after the clothing and match it"] },
+  8: { pic: "🧑‍🤝‍🧑 🍦 🎬 🔺", prompt: "Describe yourself and a friend (2 adjectives each), then say what you like more and give an opinion.", model: "Soy bastante trabajadora y un poco tímida. Mi amigo Diego es alto y muy cómico. Me gustan más las películas de misterio. ¡Son fenomenales!", check: ["Used soy / es / son for descriptions", "Adjectives match (-o / -a / -s)", "Used me gusta(n) más…", "Gave an opinion: es fenomenal / pésimo / algo divertido…"] },
   7: { pic: "🛶 🌺 🌮 📅", prompt: "Make a plan: say what you want to do this weekend, one thing you're going to do, and one thing you have to do.", model: "Este fin de semana quiero ir a Xochimilco. Voy a comer tacos con mis amigos. Tengo que estudiar el domingo.", check: ["Used quiero + infinitive (boot verb: quiero, not quero)", "Used voy a + infinitive for a plan", "Used tengo que + infinitive", "Used a time word (este fin de semana, mañana, el sábado…)"] },
   6: { pic: "🎸 🎤 🚲 😴", prompt: "Say two things you like to do on weekends and one thing you don't.", model: "Los fines de semana me gusta escuchar música y andar en bicicleta. No me gusta correr.", check: ["Used me gusta + infinitive", "Used no me gusta for the negative", "Used los fines de semana", "Used gustan only with plural nouns"] }
 };
@@ -1217,6 +1418,10 @@ const FOTOS = [
   { u: 5, e: "💜", es: "Jacarandas", en: "Every spring, jacaranda trees turn Mexico City's streets purple." },
   { u: 6, e: "🚲", es: "Domingo en Reforma", en: "On Sunday mornings, part of Paseo de la Reforma closes to cars so people can bike, run and skate." },
   { u: 6, e: "🎺", es: "Plaza Garibaldi", en: "Plaza Garibaldi is famous for mariachi bands you can hire to play a song on the spot." },
+  { u: 8, e: "☀️", es: "La Pirámide del Sol", en: "The Pyramid of the Sun is one of the largest pyramids in the Americas — about 65 meters tall — and visitors climb its steep stone steps to the top." },
+  { u: 8, e: "🐍", es: "Quetzalcóatl", en: "The Temple of the Feathered Serpent at Teotihuacán is covered in carved serpent heads that were once painted in bright colors." },
+  { u: 9, e: "🇲🇽", es: "El Zócalo", en: "The Zócalo is one of the largest city squares in the world. The Aztec city of Tenochtitlan once stood right here." },
+  { u: 9, e: "🎄", es: "Diciembre en el Zócalo", en: "In December the Zócalo fills with lights, music and holiday events — one of the busiest times of the year." },
   { u: 7, e: "🛶", es: "Trajineras", en: "Each trajinera in Xochimilco has a name painted in bright letters on its arch — often a woman's name." },
   { u: 7, e: "🦎", es: "El ajolote", en: "Axolotls are critically endangered in the wild; local farmers in Xochimilco help protect them with traditional chinampa farming." },
   { u: 7, e: "🌽", es: "Las chinampas", en: "Chinampas are 'floating gardens' — farm plots built in the lake by the Aztecs, still used in Xochimilco today." },
@@ -1283,12 +1488,41 @@ const NOTES = {
 <h3>Ir + a + infinitive = the near future</h3><table><tr><td>yo</td><td>voy</td><td>nosotros</td><td>vamos</td></tr><tr><td>tú</td><td>vas</td><td>ellos / ustedes</td><td>van</td></tr><tr><td>él / ella / usted</td><td>va</td><td></td><td></td></tr></table>
 <p><i>Voy a estudiar.</i> = I'm going to study. <i>¿Qué vas a hacer?</i> = What are you going to do? Don't forget the <b>a</b>.</p>
 <h3>Verb + infinitive</h3><p>After querer, poder, preferir and tener que, the second verb stays in the infinitive: <i>Quiero comer. Puedo ir. Tengo que trabajar.</i></p>
-<h3>Conmigo / contigo</h3><p>with me = <b>conmigo</b> · with you = <b>contigo</b> (one word each).</p>`
+<h3>Conmigo / contigo</h3><p>with me = <b>conmigo</b> · with you = <b>contigo</b> (one word each).</p>`,
+  8: `<h3>Adjectives match</h3><table><tr><th></th><th>one</th><th>more than one</th></tr>
+<tr><td>boy / masculine</td><td>alt<b>o</b></td><td>alt<b>os</b></td></tr><tr><td>girl / feminine</td><td>alt<b>a</b></td><td>alt<b>as</b></td></tr></table>
+<p>Ends in <b>-e</b> or most consonants? Same for both: inteligente(s), intelectual(es). But <b>trabajador → trabajadora</b>. A mixed group uses the -os form.</p>
+<h3>Describing = ser</h3><table><tr><td>¿Cómo eres?</td><td>Soy alto y cómico.</td></tr><tr><td>¿Cómo es Paco?</td><td>Es moreno.</td></tr><tr><td>¿Cómo son ellos?</td><td>Son románticos.</td></tr><tr><td>¿Cómo son ustedes?</td><td>Somos inteligentes. (asked about “you guys” → answer with “we”)</td></tr></table>
+<p><b>Recognize only:</b> in Spain, “you guys” is <i>vosotros</i>: ¿Cómo <b>sois</b>? You don't need to use it — just know it when you see it.</p>
+<h3>Ser aburrido vs. estar aburrido</h3><p><b>Es</b> aburrido = he's boring. <b>Está</b> aburrido = he's bored.</p>
+<h3>Gustar más</h3><p>¿Te gusta más la pizza o el helado? → <b>Me gusta más</b> el helado. · plural thing → <b>me gustan más</b> las películas. · Don't care? <b>Me da igual.</b></p>
+<h3>Opinions</h3><p>Es pésimo (awful) · fenomenal (awesome) · formidable (great) · muy delicioso · horrible · algo divertido (kind of fun) · bastante bueno / malo. Adjectives still match: la pizza es delicios<b>a</b>.</p>
+<h3>Bigger numbers</h3><p>100 = <b>cien</b> · 101 = <b>ciento</b> uno · 102 = ciento dos · 150 = ciento cincuenta. Age 21: tengo <b>veintiún</b> años (veintiuno drops the -o before a noun).</p>`,
+  9: `<h3>Reflexive verbs: the pronoun rides along</h3><table><tr><th></th><th>levantarse</th><th>despertarse (e→ie)</th><th>acostarse (o→ue)</th></tr>
+<tr><td>yo</td><td><b>me</b> levanto</td><td><b>me</b> despierto</td><td><b>me</b> acuesto</td></tr>
+<tr><td>tú</td><td><b>te</b> levantas</td><td><b>te</b> despiertas</td><td><b>te</b> acuestas</td></tr>
+<tr><td>él / ella / usted</td><td><b>se</b> levanta</td><td><b>se</b> despierta</td><td><b>se</b> acuesta</td></tr>
+<tr><td>nosotros</td><td><b>nos</b> levantamos</td><td><b>nos</b> despertamos</td><td><b>nos</b> acostamos</td></tr>
+<tr class="vos"><td>vosotros (Spain — recognize only)</td><td>os levantáis</td><td>os despertáis</td><td>os acostáis</td></tr>
+<tr><td>ellos / ustedes</td><td><b>se</b> levantan</td><td><b>se</b> despiertan</td><td><b>se</b> acuestan</td></tr></table>
+<p>The -se at the end of the infinitive moves to the front and changes to match the person. Body parts use el / los, not my: <i>me cepillo <b>los</b> dientes</i>, <i>nos lavamos <b>las</b> manos</i>.</p>
+<h3>Llevar = to wear</h3><p>llevo, llevas, lleva, llevamos, llevan (Spain: vosotros lleváis). <i>¿Qué llevas hoy? — Llevo una chaqueta morada.</i></p>
+<h3>Colors match too — and go after the noun</h3><p>una falda roj<b>a</b> · unos zapatos negr<b>os</b> · las camisetas azul<b>es</b>. Azul, verde, gris, café only add -s/-es for plural.</p>`
 };
 
 /* ---------------- Spanish-first: characters ask, you reply (any true answer works) ---------------- */
 const YN = v => `^(si|no)( (yo )?(no )?${v})?`;
 const QA = [
+  { u: 8, f: "vale", q: "¿Cómo eres?", tr: "What are you like?", rx: ["^(yo )?soy \\w+"], model: "Soy bastante extrovertida y un poco tonta. 😄" },
+  { u: 8, f: "diego", q: "¿Te gusta más la pizza o el helado?", tr: "Do you like pizza or ice cream more?", rx: ["^(a mi )?me gusta(n)? mas", "^me da igual", "^(la pizza|el helado)"], model: "Me gusta más la pizza." },
+  { u: 8, f: "mateo", q: "¿Cómo es tu mejor amigo o amiga?", tr: "What's your best friend like?", rx: ["^(mi mejor amig[oa] )?es \\w+", "^(el|ella) es \\w+"], model: "Es alta, simpática y muy graciosa." },
+  { u: 8, f: "gaby", q: "¿Cómo son las películas de terror?", tr: "What are horror movies like?", rx: ["^(las peliculas de terror )?son \\w+", "^(me|no me) gustan"], model: "Son pésimas. ¡No me gustan!" },
+  { u: 8, f: "lucia", q: "¿Te gustan los deportes?", tr: "Do you like sports?", rx: [YN("me gustan( mucho| nada| un poco)?"), "^(si|no) (a mi )?(no )?me gustan"], model: "Sí, me gustan mucho." },
+  { u: 9, f: "gaby", q: "¿A qué hora te levantas?", tr: "What time do you get up?", rx: ["^(yo )?me levanto( a las? \\w+)?", "^a las? \\w+"], model: "Me levanto a las siete." },
+  { u: 9, f: "vale", q: "¿Qué llevas hoy?", tr: "What are you wearing today?", rx: ["^(hoy )?(yo )?llevo \\w+"], model: "Llevo una camiseta azul y pantalones negros." },
+  { u: 9, f: "diego", q: "¿Te duchas por la mañana o por la noche?", tr: "Do you shower in the morning or at night?", rx: ["^(yo )?me ducho", "^por la (manana|noche)"], model: "Me ducho por la mañana." },
+  { u: 9, f: "mateo", q: "¿Cuál es tu color favorito?", tr: "What's your favorite color?", rx: ["^(mi color favorito es |es )?(el )?(amarillo|anaranjado|azul|blanco|cafe|marron|gris|morado|negro|rojo|rosado|rosa|verde|naranja)"], model: "Mi color favorito es el morado." },
+  { u: 9, f: "lucia", q: "¿A qué hora te acuestas?", tr: "What time do you go to bed?", rx: ["^(yo )?me acuesto( a las? \\w+)?", "^a las? \\w+"], model: "Me acuesto a las diez y media." },
   { u: 1, f: "gaby", q: "¿Cómo te llamas?", tr: "What's your name?", rx: ["^(yo )?me llamo \\w+", "^mi nombre es \\w+", "^soy \\w+"], model: "Me llamo {name}." },
   { u: 1, f: "vale", q: "¿Cómo estás?", tr: "How are you?", rx: ["^(yo )?(estoy )?(muy |super |bastante )?(bien|mal|regular|mas o menos|asi asi|cansad[oa]|feliz|excelente|fatal|genial)"], model: "Estoy bien, gracias. ¿Y tú?" },
   { u: 1, f: "gaby", q: "¿De dónde eres?", tr: "Where are you from?", rx: ["^(yo )?soy de \\w+"], model: "Soy de los Estados Unidos." },
@@ -1337,6 +1571,11 @@ if (typeof module !== "undefined") module.exports = CONTENT;
   C.CHARS.churro = { name: "Churro", art: "churro", color: "#f8ac5a", role: "your tutor (via MichiTraductor)" };
   C.CHARS.lucia.role = "classmate";
   C.CHARS.coco = { name: "Coco", art: "coyote", color: "#c99a6e", role: "a shy coyote" };
+  C.CHARS.quetzi = { name: "Quetzi", art: "serpiente", color: "#2e7d32", role: "a feathered serpent" };
+  C.CHARS.chuy = { name: "Chuy", art: "colibri", color: "#00897b", role: "a hummingbird" };
+  C.CHARS.lupe = { name: "Lupe", av: "👩🏽", color: "#8e24aa", role: "Ana's friend" };
+  C.CHARS.itzel = { name: "Itzel", av: "🧭", color: "#ef6c00", role: "tour guide" };
+  C.CHARS.rocio = { name: "Rocío", av: "🎤", color: "#c2185b", role: "TV reporter" };
   C.CHARS.palomita = { name: "Paloma", art: "paloma", color: "#b0bec5", role: "a bold pigeon" };
   C.CHARS.xochi = { name: "Xochi", art: "xolo", color: "#8d6e63", role: "a xolo dog" };
   C.CHARS.brinco = { name: "Brinco", art: "chapulin", color: "#7cb342", role: "a grasshopper" };
@@ -1357,8 +1596,8 @@ if (typeof module !== "undefined") module.exports = CONTENT;
     { id: 5, n: 5, u: 5, name: "Bosque de Chapultepec", area: "Chapultepec", short: "Chapultepec", x: 96, y: 200, animal: "chapulin" },
     { id: 6, n: 6, u: 6, name: "Plaza Garibaldi", area: "Centro", short: "Garibaldi", x: 200, y: 98, animal: "loro" },
     { id: 7, n: 7, u: 7, name: "Xochimilco", area: "Xochimilco", short: "Xochimilco", x: 258, y: 414, animal: "ajolote", via: [328, 228] },
-    { id: 8, n: 8, u: null, name: "Teotihuacán", area: "Estado de México", short: "Teotihuacán", x: 300, y: 70, animal: "serpiente", soon: true, s2: true, via: [350, 236] },
-    { id: 9, n: 9, u: null, name: "El Zócalo", area: "Centro", short: "Zócalo", x: 190, y: 172, animal: "colibri", soon: true, s2: true }
+    { id: 8, n: 8, u: 8, name: "Teotihuacán", area: "Estado de México", short: "Teotihuacán", x: 300, y: 70, animal: "serpiente", s2: true, via: [350, 236] },
+    { id: 9, n: 9, u: 9, name: "El Zócalo", area: "Centro", short: "Zócalo", x: 190, y: 172, animal: "colibri", s2: true }
   ];
 
   C.LISTA = [
@@ -1392,6 +1631,8 @@ if (typeof module !== "undefined") module.exports = CONTENT;
     3: { name: "Profe Ramírez", av: "👨🏽‍🏫", who: "pop quiz time", meter: "Calificación", intro: ["Saquen una hoja. Examen sorpresa. 📝", "Take out a sheet of paper. Pop quiz."], win: ["¡Excelente trabajo! 👏", "Excellent work!"], lose: ["Hay que estudiar un poco más. Mañana otra vez.", "A little more studying. Again tomorrow."] },
     4: { name: "La guía del museo", av: "👩🏽‍🎨", who: "the museum guide at the Casa Azul", meter: "Pase VIP", intro: ["Bienvenida a la Casa Azul. ¿Lista para hablar de familias?", "Welcome to the Blue House. Ready to talk about families?"], win: ["¡Bravo! Eres una experta.", "Bravo! You're an expert."], lose: ["Casi. Puedes volver mañana.", "Almost. You can come back tomorrow."] },
     5: { name: "El metro en hora pico", av: "🚇", who: "rush hour on the metro", meter: "Ruta", intro: ["Hora pico. Mucha gente. ¿Dónde está la salida? 😵", "Rush hour. Lots of people. Where's the exit?"], win: ["¡Llegaste! Estás en Chapultepec. 🌳", "You made it! You're in Chapultepec."], lose: ["Te perdiste... ¡pero mañana llegas!", "You got lost... but tomorrow you'll make it!"] },
+    8: { name: "Itzel la guía", av: "🧭", who: "the Teotihuacán tour guide who quizzes every visitor before they climb", meter: "Escalones", intro: ["¡Bienvenidos a Teotihuacán! Antes de subir: ¿cómo son ustedes? 🔺", "Welcome to Teotihuacán! Before you climb: what are you all like?"], win: ["¡Fenomenal! Pueden subir la pirámide. ☀️", "Awesome! You can climb the pyramid."], lose: ["Casi. Descansen un poco y suban otra vez. 💪", "Almost. Rest a little and climb again."] },
+    9: { name: "Rocío la reportera", av: "🎤", who: "the TV reporter interviewing people live in the Zócalo", meter: "Rating", intro: ["¡Hola! Estamos en vivo desde el Zócalo. ¿Cómo es tu rutina? 🎤", "Hi! We're live from the Zócalo. What's your routine like?"], win: ["¡Excelente entrevista! Eres una estrella. ⭐", "Excellent interview! You're a star."], lose: ["Corte a comerciales… ¡intentamos otra vez! 📺", "Cut to commercials… let's try again!"] },
     7: { name: "Don Beto el remero", av: "🛶", who: "the trajinera captain who only takes passengers with a plan", meter: "Remos", intro: ["¡Súbanse! Pero primero, díganme: ¿qué quieren hacer hoy?", "All aboard! But first, tell me: what do you want to do today?"], win: ["¡Excelente! Vamos a navegar todo el día. 🌺", "Excellent! We're going to sail all day."], lose: ["Casi. ¿Quieres intentar otra vez?", "Almost. Want to try again?"] },
     6: { name: "Duelo de mariachis", av: "🎺", who: "a sing-off with the mariachis", meter: "Aplausos", intro: ["¿Te gusta cantar? ¡Vamos a ver! 🎶", "Do you like to sing? Let's see!"], win: ["¡Ajúa! Toda la plaza aplaude para ti. 👏", "Ajúa! The whole plaza applauds for you."], lose: ["¡Buen intento! Mañana cantamos otra vez.", "Nice try! We'll sing again tomorrow."] }
   };
@@ -1403,6 +1644,8 @@ if (typeof module !== "undefined") module.exports = CONTENT;
     3: [{ f: "vale", t: "The profe is looking right at you. Say" }, { f: "mateo", t: "Mateo whispers: how do you say" }, { f: "churro", t: "A pigeon stole your notes 🐦 From memory, say" }, { f: "lucia", t: "Lucía passes you a note: how do you say" }],
     4: [{ f: "gaby", t: "Gabriela is showing you family photos. Say" }, { f: "diego", t: "Diego wants you to describe someone. Say" }, { f: "churro", t: "At the Casa Azul, the guide asks you to say" }],
     5: [{ f: "vale", t: "Valeria lost you in the park 😰 Text her" }, { f: "churro", t: "A grasshopper hops by and stares. Tell him" }, { f: "gaby", t: "Gabriela calls to check on you. Tell her" }],
+    8: [{ f: "vale", t: "On the bus to Teotihuacán, Valeria asks: how do you say" }, { f: "diego", t: "Diego is describing everyone on the tour. Say" }, { f: "itzel", t: "Itzel the guide points at you. Say" }],
+    9: [{ f: "gaby", t: "Gabriela is planning the morning. Say" }, { f: "vale", t: "Valeria is picking outfits 👗 Say" }, { f: "rocio", t: "A TV reporter in the Zócalo asks you to say" }],
     7: [{ f: "vale", t: "On the trajinera, Valeria asks: how do you say" }, { f: "ajo", t: "Ajo pops out of the water 🦎 Tell him" }, { f: "diego", t: "Diego is making weekend plans. Say" }, { f: "mateo", t: "Mateo texts about the weekend. Reply" }],
     6: [{ f: "mateo", t: "Mateo is writing lyrics. Help him say" }, { f: "vale", t: "At Garibaldi, Valeria shouts: how do you say" }, { f: "churro", t: "A parrot will repeat whatever you say 🦜 Say" }]
   };
@@ -1488,6 +1731,39 @@ if (typeof module !== "undefined") module.exports = CONTENT;
     { f: "churro", en: "welcome to Spanish 2 ✨ first new grammar: BOOT verbs. quiero, puedo, juego, pido… the stem changes in every form EXCEPT nosotros. draw a boot around them and it clicks 👢" },
     { f: "churro", en: "plus voy a + verb = what you're GOING to do. that's how you make plans. vamos 🛶" }
   ];
+  C.SCENES[8] = [
+    { sys: "🚌 Excursión a Teotihuacán · about 50 km north of the city" },
+    { f: "churro", en: "Ana's list #8: «Sube la Pirámide del Sol» = climb the Pyramid of the Sun. today's Spanish 2 vibe: describing people + what you like. aka gossip in Spanish 👀" },
+    { f: "vale", es: "{name}, ¿cómo es tu mejor amiga en Oregón?", tr: "{name}, what's your best friend in Oregon like?" },
+    { choice: [
+      { es: "Es muy simpática y bastante graciosa. 😄", tr: "She's very nice and pretty witty.", ok: 1, r: { f: "vale", es: "¡Qué padre! Quiero conocerla.", tr: "How cool! I want to meet her." } },
+      { es: "Está simpática y graciosa.", tr: "She is (estar) nice and witty.", r: { f: "churro", en: "what someone's LIKE = ser. estar is for moods & places. try again" } },
+      { es: "Es muy simpático y bastante graciosos.", tr: "(adjectives don't match)", r: { f: "churro", en: "adjectives match the person: amiga → simpática, graciosa. try again" } }
+    ] },
+    { f: "diego", es: "¿Te gustan más las películas de terror o de ciencia ficción? 🍿", tr: "Do you like horror or science fiction movies more?" },
+    { choice: [
+      { es: "Me gustan más las de ciencia ficción. 🚀", tr: "I like science fiction ones more.", ok: 1, r: { f: "diego", es: "¡Yo también! Son fenomenales.", tr: "Me too! They're awesome." } },
+      { es: "Me da igual. 🤷", tr: "It's all the same to me.", ok: 1, r: { f: "diego", es: "Jaja, ¡qué respuesta! 😂", tr: "Haha, what an answer!" } },
+      { es: "Me gusta más las películas.", tr: "(gusta doesn't match)", r: { f: "churro", en: "películas = more than one → gustan. try again" } }
+    ] },
+    { f: "churro", en: "new stuff here: adjectives that MATCH (alto → alta → altos → altas), ¿cómo es / eres / son?, and opinions — es fenomenal, es pésimo, me da igual. vamos 🔺" }
+  ];
+  C.SCENES[9] = [
+    { sys: "📍 El Zócalo · diciembre · the biggest plaza in Mexico City, getting ready for the holidays 🎄" },
+    { f: "gaby", es: "{name}, mañana hay una fiesta en el Zócalo. ¿A qué hora te levantas?", tr: "{name}, tomorrow there's a party at the Zócalo. What time do you get up?" },
+    { choice: [
+      { es: "Me levanto a las siete.", tr: "I get up at seven.", ok: 1, r: { f: "gaby", es: "Perfecto. Salimos a las ocho. 🙂", tr: "Perfect. We leave at eight." } },
+      { es: "Levanto a las siete.", tr: "I lift (something) at seven.", r: { f: "churro", en: "without «me» it means you LIFT something at seven. lift what? 😹 reflexive verbs need me / te / se. try again" } },
+      { es: "Se levanto a las siete.", tr: "(wrong pronoun)", r: { f: "churro", en: "yo → ME levanto. se is for él / ella / ellos. try again" } }
+    ] },
+    { f: "vale", es: "¿Y qué vas a llevar? 👗👕", tr: "And what are you going to wear?" },
+    { choice: [
+      { es: "Voy a llevar una chaqueta morada y mis botas negras.", tr: "I'm going to wear a purple jacket and my black boots.", ok: 1, r: { f: "vale", es: "¡Qué bonito! 💜", tr: "So pretty!" } },
+      { es: "Voy a llevar una chaqueta morado.", tr: "(color doesn't match)", r: { f: "churro", en: "chaqueta is feminine → morada. colors match too! try again" } },
+      { es: "Voy a lleva una chaqueta.", tr: "(needs the infinitive)", r: { f: "churro", en: "after voy a → the infinitive: llevar. try again" } }
+    ] },
+    { f: "churro", en: "last chapter of Act 1 ✨ reflexive verbs (me levanto, te duchas, se acuesta — the me / te / se rides along with the verb), clothes, and colors that match. and Gabriela is acting… suspicious. 👀" }
+  ];
   // Chapters 3–6 keep their scenes; Churro takes over Lucía's tutor lines.
   [3, 4, 5, 6].forEach(n => C.SCENES[n].forEach(st => {
     if (st.f === "lucia" && st.en) st.f = "churro";
@@ -1501,7 +1777,9 @@ if (typeof module !== "undefined") module.exports = CONTENT;
     4: [["A Ana le gustaba mucho Frida. ¿Y a ti?", "Ana really liked Frida. And you?"]],
     5: [["Estoy cerca, {name}. Más cerca de lo que piensas. 🙂", "I'm close, {name}. Closer than you think."]],
     6: [["Ana cantaba en Garibaldi también. 🎶", "Ana used to sing at Garibaldi too."], ["(continuará…)", "(to be continued…)"]],
-    7: [["Siete de diez. ¿Vas a ir a Teotihuacán? 🔺", "Seven of ten. Are you going to go to Teotihuacán?"], ["Ana quiere conocerte. Muy pronto. 🙂", "Ana wants to meet you. Very soon."]]
+    7: [["Siete de diez. ¿Vas a ir a Teotihuacán? 🔺", "Seven of ten. Are you going to go to Teotihuacán?"], ["Ana quiere conocerte. Muy pronto. 🙂", "Ana wants to meet you. Very soon."]],
+    8: [["Ocho de diez. Ya casi. 🔺", "Eight of ten. Almost there."], ["El Zócalo es el último lugar. Lleva algo bonito. 😉", "The Zócalo is the last place. Wear something nice."]],
+    9: [["Nueve de diez… y el número diez es un secreto. 🤫", "Nine of ten… and number ten is a secret."], ["Esta noche, en el Zócalo. Busca la chaqueta morada. 💜", "Tonight, at the Zócalo. Look for the purple jacket."]]
   };
 
   /* ---------------- Ana's puzzles (one per location) ----------------
@@ -1642,7 +1920,63 @@ if (typeof module !== "undefined") module.exports = CONTENT;
       { piece: 7 },
       { animal: "ajolote" },
       { f: "churro", en: "seven pieces 🗺️ Teotihuacán is next. Ana is close. I can feel it in my whiskers. 🐾" }
+    ] }    ,8: { title: "La amiga de Ana", sub: "Ana's friend", unlockAt: 0.2, steps: [
+      { f: "churro", en: "Teotihuacán. hundreds of steps up the Pirámide del Sol. Ana left a clue at the top… I'll wait down here. cats don't do stairs. 🐈" },
+      { sys: "☀️ Top of the Pirámide del Sol · wind, sun, and a lot of tourists taking selfies" },
+      { letter: "Pista de Ana", lines: [["Mi amiga Lupe trabaja aquí arriba.", "My friend Lupe works up here."], ["Es alta y morena.", "She's tall and dark-haired."], ["Es muy extrovertida — ¡habla con todos!", "She's very outgoing — she talks to everyone!"], ["No es tímida y no es seria. 😄", "She isn't shy and she isn't serious."]] },
+      { choice: [
+        { es: "Una chica baja y rubia que lee en silencio 📖", r: { f: "churro", en: "Ana said ALTA y MORENA. and extrovertida — this one is quiet. try again" } },
+        { es: "Una chica alta y morena que habla con todos 🗣️", ok: 1, r: { f: "lupe", es: "¡Hola! ¿Tú eres {name}? Ana me habla mucho de ti. 😄", tr: "Hi! Are you {name}? Ana talks about you a lot." } },
+        { es: "Un chico alto y pelirrojo que duerme 😴", r: { f: "churro", en: "Ana said mi AMIGA — a girl. and he's asleep. try again" } }
+      ] },
+      { f: "lupe", es: "Ana dice que eres muy simpático o simpática. ¿Cómo eres tú?", tr: "Ana says you're very nice. What are you like?" },
+      { choice: [
+        { es: "Soy inteligente y un poco intelectual. 🤓", ok: 1, r: { f: "lupe", es: "¡Igual que Ana! 😂", tr: "Just like Ana!" } },
+        { es: "Soy inteligentes y un poco intelectuales.", r: { f: "churro", en: "you're ONE person: no -s. try again" } },
+        { es: "Estoy inteligente.", r: { f: "churro", en: "what you're LIKE = ser, not estar. try again" } }
+      ] },
+      { sys: "🐍 Something green and gold slides out from between the stones…" },
+      { animalIntro: "serpiente", text: "A small feathered serpent — green and gold, like the carvings on the old temple — curls up on a warm stone and blinks at you." },
+      { f: "quetzi", es: "Sssss… ¿Te gusta más el helado o la pizza? 🍦🍕", tr: "Do you like ice cream or pizza more?" },
+      { choice: [
+        { es: "Me gusta más el helado. 🍦", ok: 1, r: { f: "quetzi", es: "¡A mí también! Es delicioso. 🐍", tr: "Me too! It's delicious." } },
+        { es: "Me gustan más el helado.", r: { f: "churro", en: "one thing (el helado) → gusta, not gustan. try again" } },
+        { es: "Me da igual. 🤷", ok: 1, r: { f: "quetzi", es: "Sssss… respuesta diplomática. Me gusta. 🐍", tr: "A diplomatic answer. I like it." } }
+      ] },
+      { type: 1, ask: "Quetzi: «¿Cómo es Teotihuacán?» — say “It's awesome.”", accept: ["Es fenomenal", "Es formidable", "Teotihuacán es fenomenal", "Teotihuacán es formidable"], hint: "awesome = fenomenal (or formidable)." },
+      { f: "quetzi", es: "Ana me dio esto para ti. Ssss… 📜", tr: "Ana gave me this for you." },
+      { piece: 8 },
+      { animal: "serpiente" },
+      { f: "churro", en: "eight pieces 🗺️ one stop left: the Zócalo. and Gabriela keeps smiling at her phone… suspicious. 👀" }
+    ] },
+    9: { title: "El secreto de Ana", sub: "Ana's secret", unlockAt: 0.2, needComplete: true, steps: [
+      { f: "churro", en: "the Zócalo at night ✨ lights everywhere. Ana's list #9: «Mira el Zócalo de noche». the last piece is here somewhere." },
+      { f: "anon", es: "Estoy aquí. Busca a la persona que lleva una chaqueta morada y una gorra verde. 👀", tr: "I'm here. Look for the person wearing a purple jacket and a green cap." },
+      { choice: [
+        { es: "Una señora con chaqueta morada y gorra verde 💜💚", ok: 1, r: { f: "churro", en: "that's her. wait… that face. I know that face. 😼" } },
+        { es: "Un señor con chaqueta verde y gorra morada", r: { f: "churro", en: "close — but the colors are swapped. chaqueta MORADA, gorra VERDE. try again" } },
+        { es: "Una chica con vestido rojo y botas negras", r: { f: "churro", en: "vestido rojo ≠ chaqueta morada. try again" } }
+      ] },
+      { sys: "The woman in the purple jacket turns around…" },
+      { f: "gaby", es: "¡Sorpresa, {name}! Yo soy la persona de los mensajes. 😅", tr: "Surprise! I'm the person who's been sending the messages." },
+      { f: "gaby", es: "Ana vivió con nosotros el año pasado. Ella escribió la lista y yo mandé los mensajes. 💜", tr: "Ana lived with us last year. She wrote the list and I sent the messages." },
+      { f: "churro", en: "wait. GABRIELA was the mystery texter?? she feeds me AND runs a spy network. respect. 🫡" },
+      { f: "gaby", es: "Pero falta algo… Mira quién está aquí. ✨", tr: "But something is missing… Look who's here." },
+      { f: "ana", es: "¡Hola, {name}! ¡Por fin! Soy Ana. 🎉", tr: "Hi, {name}! Finally! I'm Ana." },
+      { f: "ana", es: "Vine para las fiestas de diciembre. ¿Cómo es tu rutina aquí?", tr: "I came for the December holidays. What's your routine like here?" },
+      { type: 1, ask: "Tell Ana: “I get up at seven.”", accept: ["[Yo |]me levanto a las siete[ de la mañana|]"], hint: "levantarse → yo ME levanto." },
+      { type: 1, ask: "Ana is very dressed up. Ask her: “What are you wearing?”", accept: ["¿Qué llevas[ hoy|]?"], hint: "llevar → tú llevas." },
+      { f: "ana", es: "¡Llevo mi vestido favorito! Y tú hablas muy bien español. 💖", tr: "I'm wearing my favorite dress! And you speak Spanish really well." },
+      { f: "ana", es: "El número diez de mi lista era un secreto: «Conoce a Ana». ¡Lo hiciste! 📜✔️", tr: "Number ten on my list was a secret: 'Meet Ana.' You did it!" },
+      { flag: "anaMet" },
+      { animalIntro: "colibri", text: "A hummingbird zips between the lights and hovers right in front of you, wings humming like a tiny motor." },
+      { f: "chuy", es: "¡Bzzz! Soy Chuy. Ana me pidió darte la última pieza. 🌺", tr: "Bzzz! I'm Chuy. Ana asked me to give you the last piece." },
+      { piece: 9 },
+      { animal: "colibri" },
+      { sys: "🗺️ Ana's map is complete. Act 1: done." },
+      { f: "churro", en: "Acto 1: ¡completo! 🎉 you went from «Hola» to telling Ana about your morning routine. I'm… not crying. it's the lights. 😿✨ Act 2 is coming — a whole new map." }
     ] }
+
 
   };
 })(CONTENT);
@@ -2093,7 +2427,9 @@ const INTRO = (function () {
     4: ["la familia y las descripciones", "family and descriptions"],
     5: ["los lugares, los sentimientos y ser vs. estar", "places, feelings and ser vs. estar"],
     6: ["los pasatiempos, gustar y los verbos -er/-ir", "free time, gustar and -er/-ir verbs"],
-    7: ["los verbos de cambio de raíz y los planes con ir a", "boot verbs and making plans with ir a"]
+    7: ["los verbos de cambio de raíz y los planes con ir a", "boot verbs and making plans with ir a"],
+    8: ["cómo somos: descripciones, gustos y opiniones", "what we're like: descriptions, likes and opinions"],
+    9: ["la rutina diaria, la ropa y los colores", "daily routine, clothes and colors"]
   };
   function locScenes(o) {
     const C = CONTENT, l = o.loc, L = C.LISTA[l.n - 1], B = C.BOSSES[l.u], T = TOPIC_ES[l.u];
@@ -2464,6 +2800,9 @@ function why(it, res) {
   if (tag === "gustar") out.push("Gusta + one thing or an action (infinitive). Gustan + plural things. Me / te / le / nos / les shows WHO likes it.");
   if (tag === "agree") out.push("Adjectives match the noun: -o for masculine, -a for feminine, add -s / -es for plural. Words ending in -e (or most consonants) don't change for gender.");
   if (tag === "art") out.push("el / los = masculine, la / las = feminine. un / una = a, an. Most -o nouns are masculine, most -a nouns feminine.");
+  if (tag === "ser") out.push("What someone or something is LIKE uses ser: ¿Cómo eres? Soy… · ¿Cómo es? Es… · ¿Cómo son? Son…");
+  if (tag === "refl") out.push("Reflexive verbs carry a little pronoun: me levanto, te levantas, se levanta, nos levantamos, se levantan. The pronoun matches the person.");
+  if (tag === "color") out.push("Colors go AFTER the noun and match it: una camiseta roja, unos zapatos negros. Azul, verde, gris only change for plural: azules, verdes, grises.");
   if (tag === "boot") out.push("Boot verb: the stem changes (e→ie, o→ue, e→i, u→ue) in every form EXCEPT nosotros — quiero / queremos, puedo / podemos. The endings stay regular.");
   if (tag === "ira") out.push("ir a + infinitive = going to do something: voy, vas, va, vamos, van + a + verb. Don't forget the a: Voy a comer.");
   if (tag === "poss") out.push("mi / tu / su + one thing; mis / tus / sus + plural. nuestro / nuestra / nuestros / nuestras matches the thing owned.");
@@ -2979,7 +3318,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   }
   function migrate(o) { const f = freshState(); for (const k in f) if (!(k in o)) o[k] = f[k]; for (const k in f.settings) if (!(k in o.settings)) o.settings[k] = f.settings[k]; return o; }
 
-  const APP_VERSION = "3.1 (Dec 3)";
+  const APP_VERSION = "3.2 (Dec 4)";
   /* ---------------- backups (code text; works anywhere copy/paste works) ---------------- */
   const b64 = bytes => { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s); };
   const unb64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
@@ -3244,7 +3583,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
   const LOCS = CONTENT.LOCS, PUZZLES = CONTENT.PUZZLES, BOSSES = CONTENT.BOSSES, ANIMALS = CONTENT.ANIMALS, LISTA = CONTENT.LISTA;
   const locOf = u => LOCS.find(l => l.u === u);
   const locDone = l => !!(l.u && S.ch.complete[l.u] && S.puzzles[l.u]);
-  function puzzleReady(u) { const P = PUZZLES[u]; return !!(P && !S.puzzles[u] && u <= S.ch.unlocked && (S.ch.complete[u] || unitStats(u).gate >= P.unlockAt)); }
+  function puzzleReady(u) { const P = PUZZLES[u]; return !!(P && !S.puzzles[u] && u <= S.ch.unlocked && (S.ch.complete[u] || (!P.needComplete && unitStats(u).gate >= P.unlockAt))); }
   function proveReady(u) { return u === S.ch.unlocked && !S.ch.complete[u] && S.proveTry[u] !== today(); }
   function firstPuzzle() { for (let u = 1; u <= S.ch.unlocked; u++) if (puzzleReady(u)) return u; return 0; }
   function gainXP(n, R) { const up = addXP(n); if (R) { R.xp = (R.xp || 0) + n; if (up) R.levelUps.push(up); } else if (up) setTimeout(() => levelUpModal(up), 400); return n; }
@@ -3337,7 +3676,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
       h("div", { class: "pieces-grid" }, Array.from({ length: 9 }, (_, i) => h("div", { class: "piece" + (S.pieces.includes(i + 1) ? " got" : "") }, S.pieces.includes(i + 1) ? "" : "?"))));
     setScreen(h("div", { class: "page" }, topbar("La lista de Ana 📜"), h("div", { class: "pad" },
       h("div", { class: "letter-card" }, h("div", { class: "lc-title" }, "10 cosas para hacer en la Ciudad de México"), h("div", { class: "small" }, "— Ana"),
-        h("ol", { class: "lista" }, LISTA.map(([es, en], i) => { const l = LOCS[i], d = l && locDone(l); return h("li", { class: d ? "done" : "" }, h("span", { class: "chk", "aria-hidden": "true" }, d ? "✔" : ""), h("span", null, h("b", { lang: "es" }, es), h("br"), h("small", null, en))); }))),
+        h("ol", { class: "lista" }, LISTA.map(([es, en], i) => { const l = LOCS[i], d = i === 9 ? !!S.anaMet : l && locDone(l); if (i === 9 && S.anaMet) { es = "Conoce a Ana."; en = "Meet Ana."; } return h("li", { class: d ? "done" : "" }, h("span", { class: "chk", "aria-hidden": "true" }, d ? "✔" : ""), h("span", null, h("b", { lang: "es" }, es), h("br"), h("small", null, en))); }))),
       h("h2", null, `Pedazos del mapa · ${S.pieces.length}/9`), pieces,
       h("p", { class: "small" }, "Each place on the list hides a piece of Ana's map. Somewhere on the full map is an ✗…"))));
   }
@@ -3520,6 +3859,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
         await new Promise(r => { chat.dock.innerHTML = ""; const b = h("button", { class: "btn primary big", onclick: r }, "Seguir →"); chat.dock.append(b); b.focus(); });
       }
       else if (st.animalIntro) { chat.add(h("div", { class: "animal-card intro-a" }, h("div", { html: ART.svg(st.animalIntro, { size: 130, expr: st.animalIntro === "perro" ? "sleepy" : "normal" }) }), h("p", null, st.text))); await sleep(900); }
+      else if (st.flag) { S[st.flag] = today(); save(); }
       else if (st.piece) {
         if (!S.pieces.includes(st.piece)) S.pieces.push(st.piece);
         chat.add(h("div", { class: "reward-card" }, h("div", { class: "rc-big", "aria-hidden": "true" }, "🗺️"), h("b", null, `Pedazo del mapa #${st.piece}`), h("small", null, `Ana's map: ${S.pieces.length}/9 pieces`)));
@@ -3705,7 +4045,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
         const v = VERBS[it.verb];
         card = h("div", { class: "card intro" }, h("div", { class: "tag" }, "✨ New verb"),
           h("div", { class: "es-big", lang: "es" }, it.verb, " ", audioBtn(it.verb)), h("div", { class: "en" }, v.en),
-          h("table", { class: "conj" }, v.f.map((f, p) => h("tr", null, h("td", null, PERSONS[p]), h("td", { lang: "es" }, h("b", null, f)), h("td", null, audioBtn(f))))),
+          h("table", { class: "conj" }, (() => { const rows = v.f.map((f, p) => h("tr", null, h("td", null, PERSONS[p]), h("td", { lang: "es" }, h("b", null, f)), h("td", null, audioBtn(f)))); if (v.vos) rows.splice(4, 0, h("tr", { class: "vos" }, h("td", null, "vosotros (Spain)"), h("td", { lang: "es" }, v.vos), h("td", null, h("small", null, "just recognize it")))); return rows; })()),
           h("div", { class: "note" }, v.type === "irr" ? v.tip : `Regular -${v.type} pattern: ${ENDINGS[v.type].map(x => "-" + x).join(", ")}`));
       } else {
         const es = it.t === "c" ? fullSentence(it) : canon(it);
@@ -4324,6 +4664,26 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
     return h("figure", { class: "lp-fig" }, h("div", { class: "lp", "aria-hidden": "true" }, h("i", { class: "lp-floor" }), ...obj, ch), cap1 ? h("figcaption", null, h("b", { lang: "es" }, cap1), cap2 ? h("small", null, cap2) : null) : null);
   }
   const LESSONS = {
+    concordancia: { e: "🎯", title: "Adjectives that match", es: "La concordancia", units: [8], cards: [
+      { h: "Adjectives match the person", table: [["Paco es alto.", "one boy → -o"], ["Lupe es alta.", "one girl → -a"], ["Ellos son altos.", "boys / mixed group → -os"], ["Ellas son altas.", "girls → -as"]], note: "The adjective copies the person's gender and number." },
+      { h: "Some don't change for gender", ex: [["inteligente → inteligentes", "ends in -e: just add -s"], ["intelectual → intelectuales", "consonant: add -es"], ["trabajador → trabajadora", "exception: -or words DO change"]], note: "azul, verde, gris work the same way: azules, verdes, grises." },
+      { h: "¿Cómo es…? = What's … like?", frame: ["¿Cómo", "[es / eres / son]", "[persona]?"], ex: [["¿Cómo eres?", "What are you like?"], ["Soy bastante extrovertida.", "I'm pretty outgoing."], ["¿Cómo son ustedes?", "What are you guys like?"], ["Somos inteligentes.", "We're intelligent. (answer with we)"]], note: "In Spain you'll also see vosotros: ¿Cómo sois? Just recognize it." },
+      { h: "Opinions match too", ex: [["La pizza es deliciosa.", "la → -a"], ["El ajedrez es algo divertido.", "el → -o"], ["Las películas son pésimas.", "las → -as"]], note: "Me gusta más… / Me gustan más… · Me da igual = It's all the same to me." }],
+      practice: [
+        { ask: "She is tall and athletic.", a: ["[Ella |]es alta y atlética."] },
+        { ask: "They (boys) are hard-working.", a: ["[Ellos |]son trabajadores."] },
+        { ask: "The pizza is delicious.", a: ["La pizza es deliciosa."] },
+        { ask: "I like horror movies more.", a: ["[A mí |]me gustan más las películas de terror."] }] },
+    reflexivos: { e: "🪥", title: "Reflexive verbs: my routine", es: "Los verbos reflexivos", units: [9], cards: [
+      { h: "The -se moves to the front", table: [["levantarse", "to get up"], ["me levanto", "I get up"], ["te levantas", "you get up"], ["se levanta", "he / she gets up"], ["nos levantamos", "we get up"], ["se levantan", "they get up"]], note: "Take -se off the end, put me / te / se / nos / se in front, then conjugate like a normal -ar verb." },
+      { h: "Why the little word?", ex: [["Me lavo.", "I wash (myself)."], ["Lavo el carro.", "I wash the car."], ["Me levanto.", "I get (myself) up."], ["Levanto la mano.", "I raise my hand."]], note: "Reflexive = you do it to yourself. Without me/te/se, you're doing it to something else." },
+      { h: "Some are boot verbs too", ex: [["me despierto · nos despertamos", "despertarse e→ie"], ["me acuesto · nos acostamos", "acostarse o→ue"]], note: "Same boot rule as chapter 7: the stem changes except for nosotros." },
+      { h: "Body parts: el / los, not my", ex: [["Me cepillo los dientes.", "I brush my teeth."], ["Nos lavamos las manos.", "We wash our hands."], ["Se seca el pelo.", "She dries her hair."]], note: "The me / nos / se already says whose — so Spanish uses los / las instead of mis." }],
+      practice: [
+        { ask: "I get up at seven.", a: ["[Yo |]me levanto a las siete."] },
+        { ask: "We go to bed at ten.", a: ["[Nosotros |]nos acostamos a las diez."] },
+        { ask: "You shower at night.", a: ["[Tú |]te duchas por la noche."] },
+        { ask: "She brushes her teeth.", a: ["[Ella |]se cepilla los dientes."] }] },
     donde: { e: "📦", title: "Where is Churro? Location words", es: "¿Dónde está Churro?", units: [5], cards: [
       { h: "Location uses estar", pics: [["encima", "encima de la mesa", "on top of the table"], ["debajo", "debajo de la mesa", "under the table"], ["lado", "al lado de la mesa", "next to the table"]], note: "Where something is → estar: Churro está encima de la mesa." },
       { h: "In front, behind, inside", pics: [["delante", "delante de la caja", "in front of the box"], ["detras", "detrás de la caja", "behind the box"], ["dentro", "dentro de la caja", "inside the box"]], note: "They all end in de: delante de, detrás de, dentro de." },
@@ -4389,7 +4749,7 @@ if (typeof module !== "undefined") module.exports = { setS: x => S = x, getS: ()
         { ask: "the girls", a: ["las chicas"] },
         { ask: "the tall boy", a: ["el chico alto"] }] }
   };
-  const TIP_TO_LESSON = k => k === "frames" ? "frames" : (k === "smallwords" || k === "order") ? "orden" : (k.startsWith("conj-") && VERBS[k.slice(5)] && (VERBS[k.slice(5)].stem || k === "conj-ir")) ? "botas" : k.startsWith("conj") ? "verbos" : (k === "article" || k === "agree") ? "genero" : (k === "accent-q" || k === "punct") ? "preguntas" : null;
+  const TIP_TO_LESSON = k => k === "frames" ? "frames" : (k === "smallwords" || k === "order") ? "orden" : (k.startsWith("conj-") && VERBS[k.slice(5)] && /se$/.test(k.slice(5))) ? "reflexivos" : (k.startsWith("conj-") && VERBS[k.slice(5)] && (VERBS[k.slice(5)].stem || k === "conj-ir")) ? "botas" : k.startsWith("conj") ? "verbos" : (k === "article" || k === "agree") ? "genero" : (k === "accent-q" || k === "punct") ? "preguntas" : null;
   function lessonForUnit(u) { return Object.keys(LESSONS).find(id => LESSONS[id].units.includes(u) && !(S.lessons || {})[id]) || null; }
   function frameEl(parts) { return h("div", { class: "frame" }, parts.map((p, i) => h("span", { class: /^\[|^\(/.test(p) ? "slot" : "fixed", style: `animation-delay:${0.2 * i}s`, lang: "es" }, p.replace(/^\[|\]$/g, "")))); }
   window.LESSONS_DBG = LESSONS;
